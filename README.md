@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. The reader interface is in Russian. The separately hosted Sites prototype remains a reference for the product design.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. The reader interface is in Russian. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
 
 ## Run locally
 
@@ -31,9 +31,9 @@ Select the gallery construction period or arch foundation, then open the buildin
 
 ![Gallery card with its construction period and arch foundation on one axis](docs/object-card.png)
 
-## Publish a review build
+## Compare a change with the original atlas
 
-Run `npm run check` and `npm run build:pages`. The second command produces a static release for the repository path `/CONTINUUM/`, including direct entries for the welcome page, atlas, and demo. Publish the contents of `dist/` at the root of the `gh-pages` branch. Keep application changes in their source branches. Each new release updates the same reader URL.
+Use the original site's welcome screen, architecture silhouettes, style hierarchy and compact object timeline to evaluate reader-facing changes. The two-cathedral view in this repository exercises the shared time coordinate and source-backed dates. Use local builds to test that implementation. For a repository-path build, run `npm run build:pages`.
 
 ## Verify a change
 
