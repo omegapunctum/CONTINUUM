@@ -15,6 +15,8 @@ Open the address printed by Vite. You can also open `/atlas` directly and follow
 
 ## Read the timeline
 
+Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing the gallery card returns to the current atlas range.
+
 Select a mark with a pointer, or use Tab and Enter. The details below the timeline show the selected item's name, temporal meaning, and date. The construction period, the portal's possible installation window, and the spire's two candidate foundation years use identical outer coordinates to demonstrate three different readings. All objects and dates in this example are fictional.
 
 ![Architecture timeline with a construction interval, event window, alternative years and single-year events](docs/atlas.png)

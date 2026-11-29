@@ -12,8 +12,10 @@ CONT-003 adds a gallery card with one local axis for two explicitly linked recor
 
 Browser checks against the production build covered 320, 390, and 1200 px, touch and keyboard selection, dismissal, focus restoration, unchanged page scroll and atlas ruler, and reopening from the active atlas mark.
 
-## Next task — CONT-004: Pan and zoom the atlas
+CONT-004 introduces a bounded, movable atlas viewport. Wheel and drag pan the visible dates. Modifier-wheel and pinch zoom around the interaction point. Buttons support keyboard navigation. Mark positions and adaptive year ticks share the same projection. The renderer clips continuous intervals and only shows discrete candidates present in the viewport. The object card retains its own scale.
 
-Give the global atlas a movable year range and smooth zoom anchored to the pointer. Keep the ruler and marks aligned to the same linear coordinate. Verify that a reader can navigate to a non-default range, inspect a building, and return to the same range and selection on desktop and mobile.
+Ten tests cover date semantics, viewport limits, anchored zoom and responsive ruler density. Chromium interaction checks covered mouse-wheel and touch input, zoom, keyboard navigation, and reopening the atlas at the same range after inspecting the building at 320, 390 and 1200 px. The input checks used emulated touch, with physical iOS testing still open.
 
-Source attribution for competing dates, open-ended construction periods, and publication of a reviewed Airtable dataset remain open before importing real records.
+## Next task — CONT-005: Trace one real building from source to card
+
+Use the editorial Airtable records for Chartres Cathedral to identify one documented construction phase and one separately dated event. Preserve stable identifiers, original dating, and source references. Check the records against the source before including a small read-only fixture. The atlas and card must agree on each date and communicate any uncertainty in the same way.
