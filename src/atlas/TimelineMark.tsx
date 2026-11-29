@@ -7,9 +7,9 @@ export const kindLabels = {
   alternatives: 'Варианты датировки события', period: 'Период работ',
 };
 
-export function TimelineMark({ item, selected, onSelect, range, detailsId, compact = false }: {
+export function TimelineMark({ item, selected, onSelect, range, detailsId, label, compact = false }: {
   item: TimelineEntry; selected: boolean; onSelect: () => void;
-  range: readonly [number, number]; detailsId: string; compact?: boolean;
+  range: readonly [number, number]; detailsId: string; label?: string; compact?: boolean;
 }) {
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const date = item.dating;
@@ -26,11 +26,11 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, compa
     date.kind === 'period' && right === last && date.end.precision === 'circa' && 'soft-end'].filter(Boolean).join(' ');
   return <button className={className} style={{left: percent(left) + '%', width: percent(right) - percent(left) + '%'}}
     type="button" aria-pressed={selected} aria-controls={detailsId}
-    aria-label={[item.label, kindLabels[date.kind], entryDate(item)].join(', ')} onClick={onSelect}>
+    aria-label={[label ?? item.label, kindLabels[date.kind], entryDate(item)].join(', ')} onClick={onSelect}>
     {candidates
       ? candidates.map(year => <span className="candidate" aria-hidden="true" key={year}
         style={{left: (single ? 50 : yearToX(year, left, right, 100)) + '%'}} />)
       : <span className="ink" aria-hidden="true" />}
-    {!compact && <span className="mark-label">{item.shortLabel ?? item.label}</span>}
+    {!compact && <span className="mark-label">{label ?? item.shortLabel ?? item.label}</span>}
   </button>;
 }

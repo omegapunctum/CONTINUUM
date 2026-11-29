@@ -27,6 +27,8 @@ Historical references: [cathedral chronology](https://www.cathedrale-chartres.or
 
 Eleven tests, type checking, lint and production build passed locally. Chromium at 320, 390 and 1200 px covered both dates, selection of the coincident point and period, source link, dialog return and the synthetic route. Touch input was emulated.
 
-## Next task — CONT-006: Compare two Gothic buildings on one axis
+CONT-006 compares Chartres and Amiens on one linear axis. The overview uses only the two main construction campaigns. Selecting a building opens its own chronology. Amiens currently uses source-backed local IDs: the architecture table has no Amiens row in this snapshot. Its structural campaign (1220–1269) and roof frame (1284–1305) follow the [Centre des monuments nationaux](https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument). The approximately ten years of calendar overlap do not establish uninterrupted work at either site.
 
-Choose a second cathedral with a sourced construction campaign in the editorial base. Display both buildings in the same time window and verify that each card opens only its own records. Use the comparison to decide which details belong on the global atlas and which belong inside a building.
+## Next task — CONT-007: Reconcile the Amiens records in Airtable
+
+Check for existing canonical identifiers and link both sourced claims to the building. Preserve the current local IDs as a crosswalk, then verify that updating the published data leaves card selection and dating intact.

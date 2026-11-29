@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and explore Chartres Cathedral at `/atlas`. The reader interface is in Russian. The separately hosted Sites prototype remains a reference for the product design.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. The reader interface is in Russian. The separately hosted Sites prototype remains a reference for the product design.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open the address printed by Vite. You can also open `/atlas` directly and follow
 
 Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing a building card returns to the current atlas range.
 
-The default atlas pairs the 1194 fire with the rebuilding of the main Gothic structure through approximately 1230. The card links the selected record to the cathedral’s published chronology. Both views share the same records and dating. The day of the fire is shown in the caption while its mark stays on the year axis.
+The default atlas compares the main structural campaigns on one ruler, from 1194 to approximately 1230 at Chartres and from 1220 to 1269 at Amiens. Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The day of the fire is shown in the caption while its mark stays on the year axis.
 
 ![Chartres Cathedral with the fire selected on its local timeline](docs/chartres-card.png)
 
@@ -30,6 +30,10 @@ Open `/atlas/demo` to compare dating conventions on fictional records. Select a 
 Select the gallery construction period or arch foundation, then open the building card. The card places both records on one axis. Selecting a mark changes its caption inside the card. Close the card to resume at the original atlas selection.
 
 ![Gallery card with its construction period and arch foundation on one axis](docs/object-card.png)
+
+## Publish a review build
+
+Run `npm run check` and `npm run build:pages`. The second command produces a static release for the repository path `/CONTINUUM/`, including direct entries for the welcome page, atlas, and demo. Publish the contents of `dist/` at the root of the `gh-pages` branch. Keep application changes in their source branches. Each new release updates the same reader URL.
 
 ## Verify a change
 
