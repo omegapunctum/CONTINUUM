@@ -13,6 +13,7 @@ function Welcome() {
 
 const path = window.location.pathname.replace(/\/$/, '');
 const root = document.getElementById('root')!;
-if (path === '/atlas') document.title = 'Архитектура · CONTINUUM';
-createRoot(root).render(path === '/atlas' ? <Atlas /> : path === '' ? <Welcome /> :
+const isAtlas = path === '/atlas' || path === '/atlas/demo';
+if (isAtlas) document.title = 'Архитектура · CONTINUUM';
+createRoot(root).render(isAtlas ? <Atlas demo={path === '/atlas/demo'} /> : path === '' ? <Welcome /> :
   <main className="welcome"><div><h1>Страница не найдена</h1><a href="/">На главную</a></div></main>);

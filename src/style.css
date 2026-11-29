@@ -83,3 +83,7 @@ html:has(.object-card[open]) { overflow: hidden; }
 .navigation button:nth-child(3) { margin-left: .6rem; }
 .navigation button:enabled:is(:hover, :focus-visible) { color: var(--gold); background: #202322; }
 .navigation button:disabled { opacity: .35; cursor: default; }
+
+.atlas h1 + .sheet { margin-top: 1rem; }
+.object-rail .mark.single { z-index: 1; }
+.date-source { display: inline-block; margin-top: .6rem; padding-block: .25rem; color: var(--quiet); font-size: .82rem; text-underline-offset: 3px; }
