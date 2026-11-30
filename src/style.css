@@ -87,3 +87,15 @@ html:has(.object-card[open]) { overflow: hidden; }
 .atlas h1 + .sheet { margin-top: 1rem; }
 .object-rail .mark.single { z-index: 1; }
 .date-source { display: inline-block; margin-top: .6rem; padding-block: .25rem; color: var(--quiet); font-size: .82rem; text-underline-offset: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.subject-lane { position: relative; padding-block: .4rem; border-top: 1px solid var(--rule); }
+.subject-lane h2 { margin: 0 0 .3rem; color: var(--quiet); font: 500 .82rem/1.5 system-ui,sans-serif; }
+.subject-lane .track { height: 55px; }
+.subject-lane .mark { min-width: 0; }
+.subject-lane .mark.single { min-width: 44px; }
+.object-symbol { position: absolute; left: 0; bottom: 12px; width: 44px; height: 34px; transform: translateX(-50%); }
+.single .object-symbol { left: 50%; }
+.mark:is(:hover,:focus-visible) .object-symbol { scale: 1.12; transform-origin: left bottom; }
+@media(prefers-reduced-motion:no-preference){.object-symbol { transition: scale .18s ease; }}
+.related-object { display: block; margin-top: .65rem; padding: .5rem 0; min-height: 44px; text-align: left; color: var(--gold); background: none; border: 0; }

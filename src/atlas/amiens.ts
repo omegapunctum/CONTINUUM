@@ -1,9 +1,9 @@
-import type { Building } from './records';
+import type { AtlasObject } from './records';
 
 const url = 'https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument';
 const locator = 'La plus vaste église gothique de France';
 
-export const amiens: Building = {
+export const amiens: AtlasObject = {
   id: 'amiens-notre-dame',
   label: 'Амьенский собор',
   entries: [

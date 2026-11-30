@@ -1,11 +1,28 @@
-import type { Building } from './records';
+import type { AtlasObject } from './records';
 
 // Read-only editorial snapshot. Entry IDs are the architecture table's source rows.
 // The building ID is the stable ARTEMIS identifier linked by both rows.
 const chronology = 'https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/';
 
-export const chartres: Building = {
-  id: 'dc4b7dde-e7b6-4a71-8bf2-0b7056266635',
+// One installation claim is shared by the artwork and its host's chronology.
+const hostId = 'dc4b7dde-e7b6-4a71-8bf2-0b7056266635';
+export const westRose: AtlasObject = {
+  id: 'chartres-west-rose',
+  label: 'Западная роза Шартрского собора',
+  artwork: { hostId, medium: 'Витраж' },
+  entries: [{
+    id: 'chartres-west-rose-installation',
+    label: 'Установка западной розы',
+    dating: { kind: 'event', when: { precision: 'circa', year: 1215 } },
+    source: {
+      url: 'https://www.cathedrale-chartres.org/wp-content/uploads/2025/11/Fiche-KT-Francais.pdf',
+      locator: 'La Rose ouest', originalDate: 'vers 1215',
+    },
+  }],
+};
+
+export const chartres: AtlasObject = {
+  id: hostId,
   label: 'Шартрский собор',
   entries: [
     {
@@ -27,5 +44,6 @@ export const chartres: Building = {
       source: { url: chronology, locator: '1194', originalDate: '1194 : Le 10 juin',
         displayDate: '10 июня 1194 года' },
     },
+    westRose.entries[0],
   ],
 };

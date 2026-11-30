@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. The reader interface is in Russian. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. At `/atlas`, the architecture and art lanes share one ruler. Readers can compare the building campaigns at Chartres and Amiens with the installation of the west rose at Chartres. The reader interface is in Russian. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Open the address printed by Vite. You can also open `/atlas` directly and follow
 
 Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing a building card returns to the current atlas range.
 
-The default atlas compares the main structural campaigns on one ruler, from 1194 to approximately 1230 at Chartres and from 1220 to 1269 at Amiens. Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The day of the fire is shown in the caption while its mark stays on the year axis.
+The default atlas compares the main structural campaigns on one ruler, from 1194 to approximately 1230 at Chartres and from 1220 to 1269 at Amiens. Select a silhouette to inspect a building, or select the rose in the art lane to inspect the stained glass. Inside a card, follow the link between Chartres and its west rose. The installation is the same dated claim in both chronologies. Closing the card restores the original atlas position. The card links each record to its published source. Both views share the same records and dating. The day of the fire is shown in the caption while its mark stays on the year axis.
 
 ![Chartres Cathedral with the fire selected on its local timeline](docs/chartres-card.png)
 
@@ -33,7 +33,7 @@ Select the gallery construction period or arch foundation, then open the buildin
 
 ## Compare a change with the original atlas
 
-Use the original site's welcome screen, architecture silhouettes, style hierarchy and compact object timeline to evaluate reader-facing changes. The two-cathedral view in this repository exercises the shared time coordinate and source-backed dates. Use local builds to test that implementation. For a repository-path build, run `npm run build:pages`.
+Use the original site's welcome screen, architecture silhouettes, style hierarchy and compact object timeline to evaluate reader-facing changes. The architecture and art view in this repository exercises the shared time coordinate and source-backed dates. Use local builds to test that implementation. For a repository-path build, run `npm run build:pages`.
 
 ## Verify a change
 

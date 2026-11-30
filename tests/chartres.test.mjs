@@ -18,3 +18,13 @@ test('Chartres retains the campaign boundary and separately sourced fire at its 
     assert.ok(entry.source.originalDate && entry.source.locator);
   }
 });
+
+test('the west rose has its own identity and shares its installation claim with the host', async () => {
+  const { westRose } = await import('../src/atlas/chartres.ts');
+  assert.notEqual(westRose.id, chartres.id);
+  assert.equal(westRose.artwork.hostId, chartres.id);
+  const [installation] = westRose.entries;
+  assert.equal(chartres.entries.find(entry => entry.id === installation.id), installation);
+  assert.deepEqual(installation.dating, { kind: 'event', when: { precision: 'circa', year: 1215 } });
+  assert.ok(installation.source.url && installation.source.locator);
+});

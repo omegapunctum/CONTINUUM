@@ -1,4 +1,4 @@
-import type { Building, TimelineEntry } from './records';
+import type { AtlasObject, TimelineEntry } from './records';
 
 // Synthetic interface fixtures. Three examples share coordinates so readers can
 // compare a duration, a possible window and discrete candidate dates.
@@ -7,7 +7,7 @@ const construction: TimelineEntry = { id: 'example-gallery', label: 'Строи�
   } };
 const arch: TimelineEntry = { id: 'example-arch', label: 'Закладка арки', dating: { kind: 'event', when: { precision: 'exact', year: 4 } } };
 
-export const gallery: Building = {
+export const gallery: AtlasObject = {
   id: 'building-gallery', label: 'Галерея', entries: [construction, arch],
 };
 
