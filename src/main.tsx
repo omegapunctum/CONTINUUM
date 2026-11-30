@@ -15,6 +15,6 @@ const relativePath = window.location.pathname.slice(import.meta.env.BASE_URL.len
 const path = ('/' + relativePath).replace(/\/$/, '');
 const root = document.getElementById('root')!;
 const isAtlas = path === '/atlas' || path === '/atlas/demo';
-if (isAtlas) document.title = 'Архитектура · CONTINUUM';
+if (isAtlas) document.title = path === '/atlas/demo' ? 'Демонстрация · CONTINUUM' : 'Архитектура и искусство · CONTINUUM';
 createRoot(root).render(isAtlas ? <Atlas demo={path === '/atlas/demo'} /> : path === '' ? <Welcome /> :
   <main className="welcome"><div><h1>Страница не найдена</h1><a href={import.meta.env.BASE_URL}>На главную</a></div></main>);

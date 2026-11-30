@@ -29,6 +29,10 @@ Eleven tests, type checking, lint and production build passed locally. Chromium 
 
 CONT-006 compares Chartres and Amiens on one linear axis. The overview uses only the two main construction campaigns. Selecting a building opens its own chronology. Amiens currently uses source-backed local IDs: the architecture table has no Amiens row in this snapshot. Its structural campaign (1220–1269) and roof frame (1284–1305) follow the [Centre des monuments nationaux](https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument). The approximately ten years of calendar overlap do not establish uninterrupted work at either site.
 
-## Next task — Bring the cathedral comparison into the existing atlas
+CONT-007 brings the first cross-topic example from the concept Site into the React atlas. The Chartres west rose appears in the art lane below the two cathedral campaigns. A single circa-1215 installation claim appears on the shared axis and in both object histories. The cathedral's [visitor guide](https://www.cathedrale-chartres.org/wp-content/uploads/2025/11/Fiche-KT-Francais.pdf) supports the installation and its setting. The artwork uses the concept Site ID. An editorial Airtable crosswalk for it is still pending.
 
-The original CONTINUUM Site, version 17 (source commit `2387b9f6f6784a692b8d60e08bd4c7066bfa5db4`), is the product baseline. Its atlas already has a Chartres entry, architectural silhouettes, style selection, and an object timeline. Use the existing catalog and card when adding Amiens. Check that both campaigns can be compared in the Gothic period and that selecting either silhouette opens the correct building at desktop and phone widths. Reconcile the Amiens identifiers with Airtable as part of that change.
+Type checking, lint, all 12 tests, production and repository-path builds passed locally. Chromium checks at 320 and 390 px with emulated touch and at 1200 px with keyboard input covered related-object navigation, source dating, focus return and preservation of the atlas range. Physical iOS testing remains open.
+
+## Next task — Compare a second documented building and artwork
+
+Bring the Hall of Mirrors and its ceiling from the concept Site into the same two lanes. Check their separate dates and verify that readers can navigate from the Gothic period to Versailles without losing their place when inspecting either object.

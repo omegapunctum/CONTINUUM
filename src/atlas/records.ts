@@ -8,7 +8,8 @@ export type TimelineEntry = {
   source?: { url: string; locator: string; originalDate: string; displayDate?: string };
 };
 
-export type Building = {
+export type AtlasObject = {
+  artwork?: { hostId: string; medium: string };
   id: string;
   label: string;
   entries: readonly [TimelineEntry, ...TimelineEntry[]];
