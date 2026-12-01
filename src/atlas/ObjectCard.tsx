@@ -49,7 +49,7 @@ export function ObjectCard({ building, initialEntry }: { building: Building; ini
         <p>{entryDate(active)}</p>
       </div>
       {active.source && <a className="date-source" href={active.source.url} target="_blank" rel="noreferrer">
-        Хронология собора · {active.source.locator} ↗
+        Источник · {active.source.locator} ↗
       </a>}
     </dialog>
   </>;
