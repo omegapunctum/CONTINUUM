@@ -42,6 +42,7 @@ Run `npm run check` for type checking, ESLint, domain tests, and a production bu
 ## Development
 
 - [Development status and next task](docs/next.md)
+- [Chartres crosswalk with the shared ARTEMIS export](docs/chartres-crosswalk.md)
 - [Application architecture and temporal model](docs/architecture.md)
 - [Repository instructions](AGENTS.md)
 - [Product concept](https://chatgpt.com/space/page_f28789fc18f481919b4e47013357f878) and [shared data architecture](https://chatgpt.com/space/page_4c04c65a847c8191894d6687b4d7afe3)
