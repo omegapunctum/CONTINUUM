@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and explore a synthetic architectural ensemble at `/atlas`. The reader interface is in Russian. The separately hosted Sites prototype remains a reference for the product design.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and explore Chartres Cathedral at `/atlas`. The reader interface is in Russian. The separately hosted Sites prototype remains a reference for the product design.
 
 ## Run locally
 
@@ -15,9 +15,15 @@ Open the address printed by Vite. You can also open `/atlas` directly and follow
 
 ## Read the timeline
 
-Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing the gallery card returns to the current atlas range.
+Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing a building card returns to the current atlas range.
 
-Select a mark with a pointer, or use Tab and Enter. The details below the timeline show the selected item's name, temporal meaning, and date. The construction period, the portal's possible installation window, and the spire's two candidate foundation years use identical outer coordinates to demonstrate three different readings. All objects and dates in this example are fictional.
+The default atlas pairs the 1194 fire with the rebuilding of the main Gothic structure through approximately 1230. The card links the selected record to the cathedral’s published chronology. Both views share the same records and dating. The day of the fire is shown in the caption while its mark stays on the year axis.
+
+![Chartres Cathedral with the fire selected on its local timeline](docs/chartres-card.png)
+
+### Synthetic examples
+
+Open `/atlas/demo` to compare dating conventions on fictional records. Select a mark with a pointer, or use Tab and Enter. The details below the timeline show the selected item's name, temporal meaning, and date. The construction period, the portal's possible installation window, and the spire's two candidate foundation years use identical outer coordinates to demonstrate three different readings. All objects and dates in this example are fictional.
 
 ![Architecture timeline with a construction interval, event window, alternative years and single-year events](docs/atlas.png)
 

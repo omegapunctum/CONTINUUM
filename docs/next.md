@@ -16,6 +16,17 @@ CONT-004 introduces a bounded, movable atlas viewport. Wheel and drag pan the vi
 
 Ten tests cover date semantics, viewport limits, anchored zoom and responsive ruler density. Chromium interaction checks covered mouse-wheel and touch input, zoom, keyboard navigation, and reopening the atlas at the same range after inspecting the building at 320, 390 and 1200 px. The input checks used emulated touch, with physical iOS testing still open.
 
-## Next task — CONT-005: Trace one real building from source to card
+CONT-005 makes Chartres Cathedral the first historical subject at `/atlas`. The synthetic gallery remains available at `/atlas/demo`. This is a version-controlled read-only snapshot of two rows from the architecture table, both linked to ARTEMIS object `dc4b7dde-e7b6-4a71-8bf2-0b7056266635`. Both views read the same entries. Source links and locators belong to each assertion.
 
-Use the editorial Airtable records for Chartres Cathedral to identify one documented construction phase and one separately dated event. Preserve stable identifiers, original dating, and source references. Check the records against the source before including a small read-only fixture. The atlas and card must agree on each date and communicate any uncertainty in the same way.
+| Editorial row | Meaning | Dating decision |
+| --- | --- | --- |
+| `recrOgPC0vot999OS` | Rebuilding the main Gothic structure | 1194 to approximately 1230. The older Features range ends in 1252 with no established basis for this phase. UNESCO's overview describes 26 years of reconstruction. The published date here follows the cathedral's chronology linked by the editorial row. |
+| `recvQL2KSWpE4jMNP` | Fire in the Romanesque cathedral | The editorial coordinate is 1194. The cathedral dates the fire to June 10. The caption preserves the day without implying within-year precision for the construction period. |
+
+Historical references: [cathedral chronology](https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/) and [UNESCO overview](https://whc.unesco.org/en/list/81/).
+
+Eleven tests, type checking, lint and production build passed locally. Chromium at 320, 390 and 1200 px covered both dates, selection of the coincident point and period, source link, dialog return and the synthetic route. Touch input was emulated.
+
+## Next task — CONT-006: Compare two Gothic buildings on one axis
+
+Choose a second cathedral with a sourced construction campaign in the editorial base. Display both buildings in the same time window and verify that each card opens only its own records. Use the comparison to decide which details belong on the global atlas and which belong inside a building.

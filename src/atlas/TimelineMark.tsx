@@ -1,6 +1,6 @@
 import { describeDating } from '../domain/dating';
 import { yearToX } from '../domain/time';
-import type { Example } from './example';
+import { entryDate, type TimelineEntry } from './records';
 
 export const kindLabels = {
   event: 'Событие', window: 'Возможное время события',
@@ -8,12 +8,12 @@ export const kindLabels = {
 };
 
 export function TimelineMark({ item, selected, onSelect, range, detailsId, compact = false }: {
-  item: Example; selected: boolean; onSelect: () => void;
+  item: TimelineEntry; selected: boolean; onSelect: () => void;
   range: readonly [number, number]; detailsId: string; compact?: boolean;
 }) {
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const date = item.dating;
-  const { first, last, text } = describeDating(date);
+  const { first, last } = describeDating(date);
   const candidates = date.kind === 'alternatives'
     ? [...new Set(date.years)].filter(year => year >= range[0] && year <= range[1]) : undefined;
   if (last < range[0] || first > range[1] || candidates?.length === 0) return null;
@@ -26,11 +26,11 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, compa
     date.kind === 'period' && right === last && date.end.precision === 'circa' && 'soft-end'].filter(Boolean).join(' ');
   return <button className={className} style={{left: percent(left) + '%', width: percent(right) - percent(left) + '%'}}
     type="button" aria-pressed={selected} aria-controls={detailsId}
-    aria-label={[item.label, kindLabels[date.kind], text].join(', ')} onClick={onSelect}>
+    aria-label={[item.label, kindLabels[date.kind], entryDate(item)].join(', ')} onClick={onSelect}>
     {candidates
       ? candidates.map(year => <span className="candidate" aria-hidden="true" key={year}
         style={{left: (single ? 50 : yearToX(year, left, right, 100)) + '%'}} />)
       : <span className="ink" aria-hidden="true" />}
-    {!compact && <span className="mark-label">{item.label}</span>}
+    {!compact && <span className="mark-label">{item.shortLabel ?? item.label}</span>}
   </button>;
 }

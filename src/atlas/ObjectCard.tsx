@@ -1,10 +1,10 @@
 import { useId, useRef, useState } from 'react';
 import { describeDating } from '../domain/dating';
 import { formatYear } from '../domain/time';
-import type { Building, Example } from './example';
+import { entryDate, type Building, type TimelineEntry } from './records';
 import { TimelineMark, kindLabels } from './TimelineMark';
 
-export function ObjectCard({ building, initialEntry }: { building: Building; initialEntry: Example }) {
+export function ObjectCard({ building, initialEntry }: { building: Building; initialEntry: TimelineEntry }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [active, setActive] = useState(initialEntry);
@@ -46,8 +46,11 @@ export function ObjectCard({ building, initialEntry }: { building: Building; ini
       <div className="object-detail" id={detailsId} aria-live="polite" aria-atomic="true">
         <p>{kindLabels[active.dating.kind]}</p>
         <h3>{active.label}</h3>
-        <p>{describeDating(active.dating).text}</p>
+        <p>{entryDate(active)}</p>
       </div>
+      {active.source && <a className="date-source" href={active.source.url} target="_blank" rel="noreferrer">
+        Хронология собора · {active.source.locator} ↗
+      </a>}
     </dialog>
   </>;
 }
