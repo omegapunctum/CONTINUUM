@@ -29,6 +29,12 @@ Eleven tests, type checking, lint and production build passed locally. Chromium 
 
 CONT-006 compares Chartres and Amiens on one linear axis. The overview uses only the two main construction campaigns. Selecting a building opens its own chronology. Amiens currently uses source-backed local IDs: the architecture table has no Amiens row in this snapshot. Its structural campaign (1220–1269) and roof frame (1284–1305) follow the [Centre des monuments nationaux](https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument). The approximately ten years of calendar overlap do not establish uninterrupted work at either site.
 
-## Next task — Bring the cathedral comparison into the existing atlas
+## Integrated architecture baseline
 
-The original CONTINUUM Site, version 17 (source commit `2387b9f6f6784a692b8d60e08bd4c7066bfa5db4`), is the product baseline. Its atlas already has a Chartres entry, architectural silhouettes, style selection, and an object timeline. Use the existing catalog and card when adding Amiens. Check that both campaigns can be compared in the Gothic period and that selecting either silhouette opens the correct building at desktop and phone widths. Reconcile the Amiens identifiers with Airtable as part of that change.
+PRs #2–6 are integrated in dependency order. The architecture atlas compares Chartres and Amiens. The synthetic dating examples remain available at `/atlas/demo/`. Node 22.16.0 verification covers a clean install, type checking, lint, 11 tests, and both build commands. Chromium smoke checks at 320, 390 and 1200 px cover direct route reload, both cathedral cards, the selected record's source link, return to the same viewport and focus, and the demo. Mobile input was emulated.
+
+The [six-claim crosswalk](chartres-crosswalk.md) identifies which ARTEMIS export fields the reader already preserves and where the model needs an extension. The art layer in #7 is a separate experiment. Amiens uses temporary identifiers pending editorial reconciliation.
+
+## Next task — Read all six Chartres claims from the shared packet
+
+Implement [KB-03, issue #8](https://github.com/omegapunctum/CONTINUUM/issues/8). Give the spire's two source accounts separate evidence within one period claim and preserve the original event roles and precision in the card.
