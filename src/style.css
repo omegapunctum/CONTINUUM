@@ -87,3 +87,23 @@ html:has(.object-card[open]) { overflow: hidden; }
 .atlas h1 + .sheet { margin-top: 1rem; }
 .object-rail .mark.single { z-index: 1; }
 .date-source { display: inline-block; margin-top: .6rem; padding-block: .25rem; color: var(--quiet); font-size: .82rem; text-underline-offset: 3px; }
+
+.local-ranges { display: flex; align-items: center; }
+.local-ranges .object-rail { flex-basis: 0; }
+.folded .object-rail { height: 76px; }
+.folded .mark { height: 38px; }
+.folded .mark.event { top: 38px; }
+.folded .mark.event .ink { top: 8px; }
+.folded .mark.period .ink { top: 30px; }
+.folded .mark.period::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+  transform: translateX(-50%); width: max(100%, 38px);
+}
+.folded .mark.disputed-start .ink { top: 23px; height: 3px; }
+.folded .mark.disputed-start .second-account { top: 32px; }
+.axis-break { position: relative; flex: 0 0 52px; text-align: center; color: var(--quiet); }
+.axis-break small {
+  position: absolute; bottom: 150%; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: .72rem;
+}
+.folded .mark[aria-pressed=true] { background: #d9c4a41a; border-radius: 4px; }

@@ -33,8 +33,14 @@ CONT-006 compares Chartres and Amiens on one linear axis. The overview uses only
 
 PRs #2–6 are integrated in dependency order. The architecture atlas compares Chartres and Amiens. The synthetic dating examples remain available at `/atlas/demo/`. Node 22.16.0 verification covers a clean install, type checking, lint, 11 tests, and both build commands. Chromium smoke checks at 320, 390 and 1200 px cover direct route reload, both cathedral cards, the selected record's source link, return to the same viewport and focus, and the demo. Mobile input was emulated.
 
-The [six-claim crosswalk](chartres-crosswalk.md) identifies which ARTEMIS export fields the reader already preserves and where the model needs an extension. The art layer in #7 is a separate experiment. Amiens uses temporary identifiers pending editorial reconciliation.
+The [six-claim crosswalk](chartres-crosswalk.md) records the field mapping from ARTEMIS. The art layer in #7 is a separate experiment. Amiens uses temporary identifiers pending editorial reconciliation.
 
-## Next task — Read all six Chartres claims from the shared packet
+## Shared Chartres chronology
 
-Implement [KB-03, issue #8](https://github.com/omegapunctum/CONTINUUM/issues/8). Give the spire's two source accounts separate evidence within one period claim and preserve the original event roles and precision in the card.
+KB-03 connects the card to the pinned ARTEMIS v1 packet. All six claims and seven dated accounts retain their identities and evidence. The overview still selects the main campaign. The local scale folds the gap between 1260 and 1506 and uses one selectable pair of strokes for the spire. This projection supports alternative starts with a shared end. Other interval disagreements need a separate design.
+
+On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium checks covered all six selections at 320 and 390 px with emulated touch and at 1200 px with keyboard input, plus both source links, focus and viewport restoration, Amiens and the demo. Physical phone testing remains open.
+
+## Next task — Match the Gothic overview to the concept atlas
+
+Use the existing cathedral silhouettes and a compact style heading. Verify that style focus preserves each campaign's position and that both buildings open their own chronology.

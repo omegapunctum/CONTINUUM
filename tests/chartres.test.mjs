@@ -1,6 +1,10 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chartres } from '../src/atlas/chartres.ts';
+import packet from '../src/atlas/chartres-v1.json' with { type: 'json' };
+import { localRanges } from '../src/atlas/localRanges.ts';
+import { chartres, projectChartres } from '../src/atlas/chartres.ts';
 import { describeDating } from '../src/domain/dating.ts';
 import { entryDate } from '../src/atlas/records.ts';
 
@@ -17,4 +21,46 @@ test('Chartres retains the campaign boundary and separately sourced fire at its 
     assert.equal(new URL(entry.source.url).hostname, 'www.cathedrale-chartres.org');
     assert.ok(entry.source.originalDate && entry.source.locator);
   }
+});
+
+test('the pinned ARTEMIS packet projects six claims and seven dated accounts without changing IDs', () => {
+  const bytes = readFileSync(new URL('../src/atlas/chartres-v1.json', import.meta.url));
+  const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+  assert.equal(blob, 'ce7beb89360887e19913bd573fdd7607ab6d7838');
+  assert.equal(chartres.id, packet.subject.id);
+  assert.deepEqual(projectChartres(structuredClone(packet)), chartres);
+  assert.equal(chartres.entries.length, 6);
+  const claims = new Map(chartres.entries.map(entry => [entry.claimId, entry]));
+  for (const claim of packet.claims) {
+    const entry = claims.get(claim.id);
+    assert.equal(entry.id, claim.input_record);
+    assert.equal(entry.subject, claim.subject);
+    assert.equal(entry.role, claim.role);
+    const accounts = [entry, ...entry.otherAccounts];
+    assert.equal(accounts.length, claim.dates.length);
+    claim.dates.forEach((date, i) => {
+      const { source, dating } = accounts[i];
+      assert.equal(source.url, date.source);
+      assert.equal(source.locator, date.locator);
+      if (date.date) assert.equal(source.originalDate, date.date);
+      const { first, last } = describeDating(dating);
+      assert.deepEqual([first, last], [date.start, date.end ?? date.start]);
+    });
+  }
+  assert.equal(claims.get('choir-in-use').role, 'attested_in_use');
+  assert.equal(entryDate(claims.get('consecration')), '17 октября 1260 года');
+  assert.equal(entryDate(claims.get('north-spire')), '1506 — 1513 или 1507 — 1513');
+  assert.deepEqual(localRanges(chartres.entries), [[1194, 1260], [1506, 1513]]);
+  const spanning = { dating: { kind: 'period', start: { year: 1250, precision: 'exact' },
+    end: { year: 1513, precision: 'exact' } } };
+  assert.deepEqual(localRanges([...chartres.entries, spanning]), [[1194, 1513]]);
+});
+
+test('duplicate identities and conflicting interval ends cannot be silently collapsed', () => {
+  const duplicate = structuredClone(packet);
+  duplicate.claims[1].input_record = duplicate.claims[0].input_record;
+  assert.throws(() => projectChartres(duplicate), /duplicate/);
+  const changed = structuredClone(packet);
+  changed.claims.at(-1).dates[1].end++;
+  assert.throws(() => projectChartres(changed), /shared end/);
 });
