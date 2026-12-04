@@ -7,9 +7,9 @@ export const kindLabels = {
   alternatives: 'Варианты датировки события', period: 'Период работ',
 };
 
-export function TimelineMark({ item, selected, onSelect, range, detailsId, label, compact = false }: {
+export function TimelineMark({ item, selected, onSelect, range, detailsId, label, symbol, compact = false }: {
   item: TimelineEntry; selected: boolean; onSelect: () => void;
-  range: readonly [number, number]; detailsId: string; label?: string; compact?: boolean;
+  range: readonly [number, number]; detailsId: string; label?: string; symbol?: string; compact?: boolean;
 }) {
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const date = item.dating;
@@ -34,6 +34,8 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
     {compact && item.otherAccounts?.map(account =>
       <span className="ink second-account" key={account.source.url} aria-hidden="true"
         style={{left: yearToX(describeDating(account.dating).first, first, last, 100) + '%'}} />)}
-    {!compact && <span className="mark-label">{label ?? item.shortLabel ?? item.label}</span>}
+    {!compact && (symbol
+      ? <img className="art-symbol" src={symbol} alt="" />
+      : <span className="mark-label">{label ?? item.shortLabel ?? item.label}</span>)}
   </button>;
 }

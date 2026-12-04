@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { formatYear, yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
 import { amiens } from './amiens';
-import { chartres } from './chartres';
+import { chartresWithWestRose, westRose } from './westRose';
+import roseIcon from './symbols/rose-window.svg';
 import { ObjectCard } from './ObjectCard';
 import { TimelineMark, kindLabels } from './TimelineMark';
 import { examples, gallery } from './example';
@@ -10,7 +11,7 @@ import { examples, gallery } from './example';
 import { rulerYears, type YearRange } from '../domain/viewport';
 import { useAtlasNavigation } from './useAtlasNavigation';
 
-const cathedrals = [chartres, amiens];
+const cathedrals = [chartresWithWestRose, amiens];
 const historical = {
   title: 'Готические соборы', context: 'Франция',
   entries: cathedrals.map(building => building.entries[0]),
@@ -23,8 +24,11 @@ const demonstration = {
 export function Atlas({ demo = false }: { demo?: boolean }) {
   const { title, context, entries, initialRange, bounds } = demo ? demonstration : historical;
   const [active, setActive] = useState<TimelineEntry>(entries[0]);
-  const buildings = demo ? [gallery] : cathedrals;
-  const building = buildings.find(candidate => candidate.entries.some(entry => entry.id === active.id));
+  const object = demo ? (gallery.entries.includes(active) ? gallery : undefined)
+    : active === westRose.entries[0] ? westRose
+    : cathedrals.find(candidate => candidate.entries[0] === active);
+  const related = object === westRose ? chartresWithWestRose
+    : object?.id === westRose.hostId ? westRose : undefined;
   const { plot, width, range, step } = useAtlasNavigation(initialRange, bounds);
   const ticks = rulerYears(range, width);
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
@@ -41,6 +45,14 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
           {entries.map((item, index) => <div className="track" key={item.id}>
             <TimelineMark label={demo ? undefined : cathedrals[index].label} range={range} detailsId="selection" item={item} selected={active.id === item.id} onSelect={() => setActive(item)} />
           </div>)}
+          {!demo && <section className="art-lane" aria-labelledby="art-heading">
+            <h2 id="art-heading">Искусство</h2>
+            <div className="track">
+              <TimelineMark label={westRose.label} symbol={roseIcon} range={range} detailsId="selection"
+                item={westRose.entries[0]} selected={active === westRose.entries[0]}
+                onSelect={() => setActive(westRose.entries[0])} />
+            </div>
+          </section>}
           <div className="ruler" aria-label="Годы">
             {ticks.map(year => <span key={year} style={{left: percent(year) + '%'}}>{formatYear(year)}</span>)}
           </div>
@@ -53,11 +65,11 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
         </div>
       </section>
       <div id="selection" aria-live="polite" aria-atomic="true">
-        <span>{demo ? kindLabels[active.dating.kind] : building?.label}</span>
+        <span>{demo ? kindLabels[active.dating.kind] : object?.label}</span>
         <h2>{active.label}</h2><p>{entryDate(active)}</p>
       </div>
-      {building &&
-        <ObjectCard key={building.id} building={building} initialEntry={active} />}
+      {object &&
+        <ObjectCard key={object.id} object={object} related={related} initialEntry={active} />}
     </main>
   </>;
 }
