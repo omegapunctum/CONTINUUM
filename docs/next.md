@@ -45,7 +45,7 @@ On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium 
 
 The first art lane adds the west rose below the cathedrals on the same ruler. Its circa-1215 installation is one editorial event displayed in both cards, separate from the untouched ARTEMIS packet. Both cards can open at that event from the related-object button. Dismissing the card returns to the atlas selection and viewport; the cathedral's folded scale and both sourced spire dates remain available. This integrates the west rose from #7 without taking on the separate Gothic overview redesign.
 
-Verification: Node 22.16.0, 14 tests, lint, type checking, and both builds. Chromium passed the card round trip, both spire source links, selection and viewport restoration, Amiens, and the demo at 320 and 390 px with emulated touch and at 1200 px with a keyboard. Physical iOS remains untested.
+Verification: Node 22.16.0, 14 tests, lint, type checking, and both builds. Chromium passed the card round trip, both spire source links, selection and viewport restoration, Amiens, and the demo at 320 and 390 px with emulated touch and at 1200 px with a keyboard. Direct taps at 320 and 390 px also verify that the choir and rose marks remain separately selectable. Physical iOS remains untested.
 
 ## Next task — Match the Gothic overview to the concept atlas
 

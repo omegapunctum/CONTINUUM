@@ -15,6 +15,7 @@ export function ObjectCard({ object, related, initialEntry }: {
   const [active, setActive] = useState(initialEntry);
   const isArtwork = 'hostId' in current;
   const next = current === object ? related : object;
+  const artEntries = !isArtwork && next && 'hostId' in next ? next.entries : undefined;
   const titleId = useId();
   const detailsId = useId();
   const ranges = localRanges(current.entries);
@@ -46,7 +47,7 @@ export function ObjectCard({ object, related, initialEntry }: {
           onClick={() => dialog.current?.close()}>×</button>
       </div>
       <div className="object-axis" role="group" aria-label={isArtwork ? 'Хронология произведения' : 'Хронология здания'}>
-        <div className={'local-ranges' + (ranges.length > 1 ? ' folded' : '')}>
+        <div className={['local-ranges', ranges.length > 1 && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break"
               role="img" aria-label={`Разрыв шкалы между ${ranges[index - 1][1]} и ${from} годами`}
@@ -59,7 +60,7 @@ export function ObjectCard({ object, related, initialEntry }: {
                 <TimelineMark key={entry.id} item={entry}
                   range={singleYear ? [first - 1, last + 1] : [from, to]}
                   selected={active.id === entry.id} detailsId={detailsId}
-                  compact onSelect={() => setActive(entry)} />)}
+                  compact artRow={artEntries?.includes(entry)} onSelect={() => setActive(entry)} />)}
             </div>
           </Fragment>)}
         </div>
