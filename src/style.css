@@ -107,3 +107,19 @@ html:has(.object-card[open]) { overflow: hidden; }
   white-space: nowrap; font-size: .72rem;
 }
 .folded .mark[aria-pressed=true] { background: #d9c4a41a; border-radius: 4px; }
+
+.art-lane { position: relative; padding-top: .35rem; border-top: 1px solid var(--rule); }
+.art-lane h2 { margin: 0 0 .3rem; color: var(--quiet); font: 500 .82rem/1.5 system-ui,sans-serif; }
+.art-lane .track { height: 55px; }
+.art-symbol { position: absolute; left: 50%; bottom: 13px; width: 42px; height: 33px; transform: translateX(-50%); }
+.art-lane .mark[aria-pressed=true] .art-symbol { filter: brightness(1.25); }
+.related-object { display: block; margin-top: .65rem; padding: .5rem 0; min-height: 44px; text-align: left; color: var(--gold); background: none; border: 0; }
+
+/* Reserve a separate vertical touch target for the related art, not a new year coordinate. */
+.with-art { --original-rail-height: 44px; }
+.with-art.folded { --original-rail-height: 76px; }
+.with-art .object-rail { height: calc(var(--original-rail-height) + 44px); }
+.with-art .object-rail::before { inset-block-start: calc(var(--original-rail-height) / 2); }
+.with-art .mark.local-art { top: var(--original-rail-height); height: 44px; }
+.with-art .mark.local-art .ink { top: 50%; }
+.with-art .axis-break { align-self: flex-start; top: calc(var(--original-rail-height) / 2); transform: translateY(-50%); }

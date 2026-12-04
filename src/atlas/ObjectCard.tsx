@@ -1,41 +1,53 @@
-import { Fragment, useId, useRef, useState } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { describeDating } from '../domain/dating';
 import { localRanges } from './localRanges';
 import { formatYear } from '../domain/time';
-import { entryDate, type Building, type TimelineEntry } from './records';
+import { entryDate, type AtlasObject, type TimelineEntry } from './records';
 import { TimelineMark, kindLabels } from './TimelineMark';
 
-export function ObjectCard({ building, initialEntry }: { building: Building; initialEntry: TimelineEntry }) {
+export function ObjectCard({ object, related, initialEntry }: {
+  object: AtlasObject; related?: AtlasObject; initialEntry: TimelineEntry;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [current, setCurrent] = useState(object);
   const [active, setActive] = useState(initialEntry);
+  const isArtwork = 'hostId' in current;
+  const next = current === object ? related : object;
+  const artEntries = !isArtwork && next && 'hostId' in next ? next.entries : undefined;
   const titleId = useId();
   const detailsId = useId();
-  const ranges = localRanges(building.entries);
+  const ranges = localRanges(current.entries);
   const first = ranges[0][0];
   const last = ranges[ranges.length - 1][1];
   const singleYear = first === last;
   const axisYear = (year: number) => first >= 1000 ? String(year) : formatYear(year);
   const accounts = [active, ...(active.otherAccounts ?? [])];
 
+  useLayoutEffect(() => {
+    if (dialog.current?.open) heading.current?.focus({ preventScroll: true });
+  }, [current]);
+
   function open() {
+    setCurrent(object);
     setActive(initialEntry);
     dialog.current?.showModal();
   }
 
   return <>
     <button className="card-opener" type="button" aria-haspopup="dialog" ref={opener} onClick={open}>
-      О здании <span aria-hidden="true">↗</span>
+      {'hostId' in object ? 'О произведении' : 'О здании'} <span aria-hidden="true">↗</span>
     </button>
     <dialog className="object-card" ref={dialog} aria-labelledby={titleId}
       onClose={() => opener.current?.focus({ preventScroll: true })}>
       <div className="card-heading">
-        <h2 id={titleId}>{building.label}</h2>
+        <h2 id={titleId} ref={heading} tabIndex={-1}>{current.label}</h2>
         <button type="button" className="close-card" aria-label="Закрыть карточку"
           onClick={() => dialog.current?.close()}>×</button>
       </div>
-      <div className="object-axis" role="group" aria-label="Хронология здания">
-        <div className={'local-ranges' + (ranges.length > 1 ? ' folded' : '')}>
+      <div className="object-axis" role="group" aria-label={isArtwork ? 'Хронология произведения' : 'Хронология здания'}>
+        <div className={['local-ranges', ranges.length > 1 && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break"
               role="img" aria-label={`Разрыв шкалы между ${ranges[index - 1][1]} и ${from} годами`}
@@ -44,11 +56,11 @@ export function ObjectCard({ building, initialEntry }: { building: Building; ini
               <small>{axisYear(ranges[index - 1][1])}–{axisYear(from)}</small>
             </span>}
             <div className="object-rail" style={{ flexGrow: Math.max(1, to - from) }}>
-              {building.entries.map(entry =>
+              {current.entries.map(entry =>
                 <TimelineMark key={entry.id} item={entry}
                   range={singleYear ? [first - 1, last + 1] : [from, to]}
                   selected={active.id === entry.id} detailsId={detailsId}
-                  compact onSelect={() => setActive(entry)} />)}
+                  compact artRow={artEntries?.includes(entry)} onSelect={() => setActive(entry)} />)}
             </div>
           </Fragment>)}
         </div>
@@ -69,6 +81,12 @@ export function ObjectCard({ building, initialEntry }: { building: Building; ini
             (source.displayDate ?? describeDating(dating).text) + ' · ' + (source.title ?? source.locator)} ↗︎
         </a>
       </div>)}
+      {next && <button className="related-object" type="button" onClick={() => {
+        // The artwork and its host share the installation entry.
+        const shared = next.entries.find(entry => current.entries.includes(entry));
+        setActive(shared ?? next.entries[0]);
+        setCurrent(next);
+      }}>{isArtwork ? 'К собору' : 'К витражу'} · {next.label}</button>}
     </dialog>
   </>;
 }

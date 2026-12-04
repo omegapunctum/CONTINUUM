@@ -19,6 +19,8 @@ Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + whe
 
 The default atlas compares the main structural campaigns on one ruler, from 1194 to approximately 1230 at Chartres and from 1220 to 1269 at Amiens. Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The Chartres card reads six claims from a pinned ARTEMIS snapshot. The fire and consecration retain day precision. Select the paired strokes at the north spire to compare both sourced periods. A labeled break folds the gap between displayed records.
 
+The art lane below the cathedrals shows Chartres's west rose on the same ruler at its approximate installation date. Its card and the cathedral card link to each other at that shared event. The rose is an editorial supplement; the six imported records are unchanged.
+
 ![Chartres Cathedral with both north spire dates selected on its local timeline](docs/chartres-card.png)
 
 ### Synthetic examples

@@ -23,6 +23,9 @@ export type Building = {
   entries: readonly [TimelineEntry, ...TimelineEntry[]];
 };
 
+export type Artwork = Building & { hostId: string };
+export type AtlasObject = Building | Artwork;
+
 export function entryDate(entry: TimelineEntry): string {
   return [entry, ...(entry.otherAccounts ?? [])]
     .map(account => account.source?.displayDate ?? describeDating(account.dating).text)
