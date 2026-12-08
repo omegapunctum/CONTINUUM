@@ -2,6 +2,8 @@
 
 CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. The reader interface is in Russian. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
 
+The repository build is available on [Render](https://op-continuum.onrender.com/atlas/). Render builds the main branch with `npm ci && npm run build` and serves `dist/`. The build writes entry pages for the atlas and the demo so direct links and refreshes work on static hosting.
+
 ## Run locally
 
 Use Node.js 22.16.0, as pinned in `.nvmrc`.
