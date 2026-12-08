@@ -1,23 +1,21 @@
-import type { Building } from './records';
+import packet from './architecture-pilot.json' with { type: 'json' };
+import type { Building, TimelineEntry } from './records';
 
-const url = 'https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument';
-const locator = 'La plus vaste église gothique de France';
+const subject = packet.subjects.find(item => item.aliases?.includes('amiens-notre-dame'));
+if (!subject) throw new Error('Missing Amiens subject');
 
-export const amiens: Building = {
-  id: 'amiens-notre-dame',
-  label: 'Амьенский собор',
-  entries: [
-    {
-      id: 'amiens-main-structure',
-      label: 'Строительство основного корпуса',
-      dating: { kind: 'period', start: { year: 1220, precision: 'exact' }, end: { year: 1269, precision: 'exact' } },
-      source: { url, locator, originalDate: '1220 … 1269' },
-    },
-    {
-      id: 'amiens-roof-frame',
-      label: 'Установка стропильной конструкции',
-      dating: { kind: 'period', start: { year: 1284, precision: 'exact' }, end: { year: 1305, precision: 'exact' } },
-      source: { url, locator, originalDate: 'entre 1284 et 1305' },
-    },
-  ],
-};
+const entries = subject.claims.map((claim): TimelineEntry => {
+  if (claim.kind !== 'period' || claim.end === undefined ||
+      claim.start_precision !== 'Точно' || claim.end_precision !== 'Точно') {
+    throw new Error('Unexpected dating in the Amiens editorial packet');
+  }
+  return {
+    id: claim.id, label: claim.label, role: claim.role, subject: claim.subject,
+    dating: { kind: 'period', start: { year: claim.start, precision: 'exact' },
+      end: { year: claim.end, precision: 'exact' } },
+    source: claim.source,
+  };
+});
+const [main, ...parts] = entries;
+if (!main || main.role !== 'construction') throw new Error('Missing Amiens overview campaign');
+export const amiens: Building = { id: subject.id, label: subject.label, entries: [main, ...parts] };
