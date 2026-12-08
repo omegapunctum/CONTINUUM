@@ -41,6 +41,14 @@ KB-03 connects the card to the pinned ARTEMIS v1 packet. All six claims and seve
 
 On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium checks covered all six selections at 320 and 390 px with emulated touch and at 1200 px with keyboard input, plus both source links, focus and viewport restoration, Amiens and the demo. Physical phone testing remains open.
 
-## Next task — Match the Gothic overview to the concept atlas
+## Previous design proposal — Match the Gothic overview to the concept atlas
 
 Use the existing cathedral silhouettes and a compact style heading. Verify that style focus preserves each campaign's position and that both buildings open their own chronology.
+
+## KB-04 editorial pilot
+
+The Amiens card now reads its two CMN claims from the editorial snapshot. The previous building and entry keys are aliases. Its stable draft UUID is separate from production ARTEMIS Features. The snapshot also preserves Cologne's interruption and the three attributed descriptions of the Maison Carrée dating window. The broader DRAC wording has no precise upper year. The ARTEMIS overview previously used 1473 for Cologne; the workshop dates the interruption to around 1520.
+
+Run `node scripts/export-architecture-pilot.mjs /tmp/architecture-pilot` to reproduce the offline point and timeline projections. The points are modern references. The Cologne and Nîmes projections are data deliverables, with no new reader route. Production ARTEMIS still uses its reviewed export.
+
+**Next task:** resolve the six remaining untyped editorial rows, beginning with the regnal bounds recorded for Khufu's pyramid.

@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "subjects": [
+    {
+      "id": "0e38f9d1-5c22-48ae-89dc-0937f48b1204",
+      "label": "Амьенский собор",
+      "aliases": [
+        "amiens-notre-dame",
+        "Cathédrale Notre-Dame",
+        "Amiens Cathedral"
+      ],
+      "authority": "https://pop.culture.gouv.fr/notice/merimee/PA00116046",
+      "classification": "Gothic cathedral",
+      "city": "Amiens",
+      "coordinates": [
+        2.3016666666666663,
+        49.894999999999996
+      ],
+      "point_source": "https://whc.unesco.org/en/list/162/maps/",
+      "feature_status": "editorial draft",
+      "claims": [
+        {
+          "id": "recOZMNvvAaXayvrD",
+          "subject": "Основной корпус",
+          "label": "Строительство основного корпуса",
+          "role": "construction",
+          "kind": "period",
+          "start": 1220,
+          "end": 1269,
+          "start_precision": "Точно",
+          "end_precision": "Точно",
+          "source": {
+            "url": "https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument",
+            "locator": "La plus vaste église gothique de France !, §2",
+            "originalDate": "1220 … 1269"
+          },
+          "legacy_id": "amiens-main-structure"
+        },
+        {
+          "id": "recCoq6AbS2AdoW3C",
+          "subject": "Кровельный каркас",
+          "label": "Установка стропильной конструкции",
+          "role": "installation",
+          "kind": "period",
+          "start": 1284,
+          "end": 1305,
+          "start_precision": "Точно",
+          "end_precision": "Точно",
+          "source": {
+            "url": "https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument",
+            "locator": "La plus vaste église gothique de France !, §2",
+            "originalDate": "entre 1284 et 1305"
+          },
+          "legacy_id": "amiens-roof-frame"
+        }
+      ]
+    },
+    {
+      "id": "47080747-1fb1-4dff-aaa7-5d777ef079b2",
+      "label": "Кёльнский собор",
+      "city": "Köln",
+      "classification": "Gothic cathedral",
+      "coordinates": [
+        6.9583,
+        50.9413
+      ],
+      "point_source": "Airtable Features recVumBiBORgMCqvj",
+      "claims": [
+        {
+          "id": "recBtqlW8yNtyaAzo",
+          "subject": "Готический собор",
+          "label": "Средневековый этап строительства",
+          "role": "construction",
+          "kind": "period",
+          "start": 1248,
+          "end": 1520,
+          "start_precision": "Точно",
+          "end_precision": "Около",
+          "source": {
+            "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf",
+            "locator": "Daten zur Geschichte der Kölner Dombauhütte, p. 1: 1248 / um 1520",
+            "originalDate": "15. August 1248 / um 1520"
+          }
+        },
+        {
+          "id": "recE56W8QqvWx66kp",
+          "subject": "Хор",
+          "label": "Освящение части здания",
+          "role": "consecration",
+          "kind": "event",
+          "start": 1322,
+          "start_precision": "Точно",
+          "source": {
+            "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf",
+            "locator": "Daten zur Geschichte der Kölner Dombauhütte, p. 1: 1322",
+            "originalDate": "27. September 1322"
+          }
+        },
+        {
+          "id": "recgqb8ZRJJ0BrTnu",
+          "subject": "Незавершённый готический собор",
+          "label": "Перерыв в достройке",
+          "role": "construction_hiatus",
+          "kind": "period",
+          "start": 1520,
+          "end": 1842,
+          "start_precision": "Около",
+          "end_precision": "Точно",
+          "source": {
+            "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf",
+            "locator": "Daten zur Geschichte der Kölner Dombauhütte, p. 1: um 1520 / 1842",
+            "originalDate": "um 1520 / 4. September 1842"
+          }
+        },
+        {
+          "id": "recdUVbo880NLk304",
+          "subject": "Готический собор",
+          "label": "Завершение строительства",
+          "role": "completion_campaign",
+          "kind": "period",
+          "start": 1842,
+          "end": 1880,
+          "start_precision": "Точно",
+          "end_precision": "Точно",
+          "source": {
+            "url": "https://www.dombaumeisterev.de/en/cathedral/cologne-cathedral",
+            "locator": "Building History, §2",
+            "originalDate": "1842 … 1880"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e5e19f09-054f-4e38-9733-58355ca6768a",
+      "label": "Мезон Карре",
+      "city": "Nîmes",
+      "classification": "Roman temple",
+      "coordinates": [
+        4.3561,
+        43.838
+      ],
+      "point_source": "Airtable Features reck9qzEmWLIKlKxW",
+      "claims": [
+        {
+          "id": "recrt3SWaDfB3lBtr",
+          "subject": "Храм Мезон Карре",
+          "label": "Датировка в пределах века",
+          "role": "dating_window",
+          "kind": "window",
+          "start": 1,
+          "end": 100,
+          "start_precision": "Век",
+          "end_precision": "Век",
+          "source": {
+            "url": "https://whc.unesco.org/en/list/1569/",
+            "locator": "Outstanding Universal Value, Brief synthesis",
+            "originalDate": "1st century CE"
+          },
+          "additional_accounts": [
+            {
+              "kind": "window",
+              "earliest": 2,
+              "latest": 5,
+              "url": "https://whc.unesco.org/archive/2023/whc23-45com-inf8B1-en.pdf#page=611",
+              "locator": "The Maison Carrée of Nîmes, Description and history",
+              "originalDate": "between the 2nd and 5th year CE"
+            },
+            {
+              "kind": "textual_window",
+              "url": "https://www.culture.gouv.fr/regions/drac-occitanie/actualites/actualite-a-la-une/la-maison-carree-de-nimes-inscrite-au-patrimoine-mondial-de-l-unesco",
+              "locator": "DRAC Occitanie, description of the temple",
+              "originalDate": "10 avant J.-C. … le tout début du Ier siècle de notre ère",
+              "historical_earliest": "10 BCE",
+              "latest": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
