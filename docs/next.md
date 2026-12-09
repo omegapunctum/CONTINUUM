@@ -45,6 +45,12 @@ On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium 
 
 The root build now includes static entries for the welcome page, atlas and demo. The GitHub Pages build uses the same generator with the repository base path.
 
-## Next task — Match the Gothic overview to the concept atlas
+## Gothic overview
 
-Use the existing cathedral silhouettes and a compact style heading. Verify that style focus preserves each campaign's position and that both buildings open their own chronology.
+The site prototype's Chartres symbol and a flat-towered Amiens variant identify the two campaigns. Both are schematic building identifiers. The line beneath each symbol retains the visible work interval. The centered Gothic heading toggles emphasis for this shared style. Hover and keyboard focus reveal the caption. Selection opens the existing reader flow on touch and desktop.
+
+Type checking, lint, 13 tests and both static builds passed. Chromium checks at 320, 390 and 1200 px covered symbol loading, stable interval positions when toggling emphasis, both building cards, return to the same range, and the synthetic demo. Desktop hover and emulated touch were checked. Physical iOS testing remains open.
+
+## Next task — Compare architecture and art on the same ruler
+
+Reconcile the existing Chartres west rose integration PR with the illustrated overview. Verify that each layer retains its own date semantics and opens the correct object.
