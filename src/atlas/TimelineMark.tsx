@@ -1,3 +1,4 @@
+import { useLanguage } from '../language';
 import { describeDating } from '../domain/dating';
 import { yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
@@ -11,6 +12,7 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
   item: TimelineEntry; selected: boolean; onSelect: () => void;
   range: readonly [number, number]; detailsId: string; label?: string; symbol?: string; compact?: boolean; artRow?: boolean;
 }) {
+  const { language, t } = useLanguage();
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const date = item.dating;
   const { first, last } = describeDating(date);
@@ -26,7 +28,7 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
     date.kind === 'period' && right === last && date.end.precision === 'circa' && 'soft-end'].filter(Boolean).join(' ');
   return <button className={className} style={{left: percent(left) + '%', width: percent(right) - percent(left) + '%'}}
     type="button" aria-pressed={selected} aria-controls={detailsId}
-    aria-label={[label ?? item.label, item.role === 'attested_in_use' ? 'Свидетельство использования' : kindLabels[date.kind], entryDate(item)].join(', ')} onClick={onSelect}>
+    aria-label={[t(label ?? item.label), t(item.role === 'attested_in_use' ? 'Свидетельство использования' : kindLabels[date.kind]), entryDate(item, language)].join(', ')} onClick={onSelect}>
     {candidates
       ? candidates.map(year => <span className="candidate" aria-hidden="true" key={year}
         style={{left: (single ? 50 : yearToX(year, left, right, 100)) + '%'}} />)
@@ -35,6 +37,6 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
       <span className="ink second-account" key={account.source.url} aria-hidden="true"
         style={{left: yearToX(describeDating(account.dating).first, first, last, 100) + '%'}} />)}
     {symbol && <img className="object-symbol" src={symbol} alt="" draggable={false} />}
-    {!compact && !symbol && <span className="mark-label">{label ?? item.shortLabel ?? item.label}</span>}
+    {!compact && !symbol && <span className="mark-label">{t(label ?? item.shortLabel ?? item.label)}</span>}
   </button>;
 }

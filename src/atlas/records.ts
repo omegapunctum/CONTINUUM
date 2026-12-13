@@ -1,3 +1,4 @@
+import type { Language } from '../domain/time.ts';
 import { describeDating, type Dating } from '../domain/dating.ts';
 
 export type DatedAccount = {
@@ -23,14 +24,18 @@ export type Building = {
   entries: readonly [TimelineEntry, ...TimelineEntry[]];
 };
 
-export type Artwork = Building & { hostId: string; medium: string; description: string };
+export type Artwork = Building & { hostId?: string; medium: string };
 
-export function entryDate(entry: TimelineEntry): string {
+export function entryDate(entry: TimelineEntry, language: Language = 'ru'): string {
   return [entry, ...(entry.otherAccounts ?? [])]
-    .map(account => {
-      if (account.source?.displayDate) return account.source.displayDate;
-      const { first, text } = describeDating(account.dating);
-      return first >= 1000 ? text.replaceAll(' н. э.', '') : text;
+    .map(({source, dating}) => {
+      if (language === 'ru' && source?.displayDate) return source.displayDate;
+      if (source?.originalDate && /^\d{4}-\d{2}-\d{2}$/.test(source.originalDate)) {
+        return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : language, {
+          day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+        }).format(new Date(source.originalDate));
+      }
+      return describeDating(dating, language, describeDating(dating).first < 1000).text;
     })
-    .join(' или ');
+    .join({ ru: ' или ', en: ' or ', es: ' o ' }[language]);
 }

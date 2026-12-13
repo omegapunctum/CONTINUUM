@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. The reader interface is in Russian. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. English is the default language. Choose Russian or Spanish in the header or link directly with `?lang=ru` or `?lang=es`. The browser remembers explicit choices when storage is available. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
 
 The repository build is available on [Render](https://op-continuum.onrender.com/atlas/). Render builds the main branch with `npm ci && npm run build` and serves `dist/`. The build writes entry pages for the atlas and the demo so direct links and refreshes work on static hosting.
 
@@ -21,7 +21,7 @@ Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + whe
 
 The default atlas compares the main structural campaigns on one ruler, from 1194 to approximately 1230 at Chartres and from 1220 to 1269 at Amiens. Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The Chartres card reads six claims from a pinned ARTEMIS snapshot. The fire and consecration retain day precision. Select the paired strokes at the north spire to compare both sourced periods. A labeled break folds the gap between displayed records.
 
-The art lane below the cathedrals shows Chartres's west rose on the same ruler at its approximate installation date. Its card and the cathedral card link to each other at that shared event. The rose is an editorial supplement; the six imported records are unchanged.
+The art lane runs from the approximate start of the Winchester Bible to the Scrovegni Chapel fresco cycle. It shows Chartres's west rose on the same ruler at its approximate installation date. Its card and the cathedral card link to each other at that shared event. The rose is an editorial supplement; the six imported records are unchanged.
 
 ![Chartres Cathedral with both north spire dates selected on its local timeline](docs/chartres-card.png)
 

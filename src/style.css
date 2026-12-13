@@ -230,3 +230,25 @@ html:has(.object-card[open]) { overflow: hidden; }
   .gothic-sheet .illustrated { height: 68px; }
   .gothic-sheet .campaign-caption { inset-block-start: 67px; }
 }
+
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 9px; }
+header select { font: inherit; font-size: .9rem; color: var(--quiet); background: #101212; border: 0; min-height: 44px; padding: 0 6px; }
+.welcome-header { position: absolute; inset: 0 0 auto; border: 0; }
+.art-lane { display: grid; }
+.art-lane h2 { grid-area: 1 / 1; }
+.art-lane .track { grid-area: 2 / 1; pointer-events: none; }
+.art-lane .mark { pointer-events: auto; }
+.art-lane .illustrated.period::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 44px;
+  transform: translateX(-50%);
+}
+.track[data-muted=true] .mark:not(:hover, :focus-visible, [aria-pressed=true]) { opacity: .35; }
+.art-lane:has(.mark:hover) .mark:not(:hover) + .campaign-caption { opacity: 0; }
+@media (max-width: 600px) {
+  .art-lane .object-symbol { width: 48px; }
+  .art-lane .track { height: 110px; }
+  .welcome h1 { font-size: min(10vw, 3rem); }
+}

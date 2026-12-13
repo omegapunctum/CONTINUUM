@@ -59,6 +59,12 @@ Use `/atlas/?object=chartres-west-rose` to preselect the work. Select its symbol
 
 Node 22.16.0 checks cover types, lint, 14 tests and both static builds. Chromium checks cover both silhouettes, style focus, direct entry, dismissal, both spire sources, the synthetic route and independent hit targets for 1215 and 1221 at 320, 390 and 1200 px. Physical iOS testing remains open.
 
-## Next task — Bring the Site language selector to the reader
+## Multilingual reader and art lane
 
-Port English, Russian and Spanish to the welcome screen, overview and linked cards, keeping object identifiers and historical date qualifiers stable across languages.
+The welcome page, timelines and object cards open in English. Readers can select Russian or Spanish without losing the visible range or current selection. The art lane adds the approximate start of the Winchester Bible and the Scrovegni Chapel painting period from the concept Site. These are editorial records with source links. Only the rose shares a record with Chartres.
+
+Node 22.16.0 type checking, lint and all 15 tests passed. Chromium at 320, 390 and 1200 px covered English startup, Spanish artwork cards, Russian persistence and the linked Chartres cards. Touch input was emulated.
+
+## Next task — Explain the local timeline in place
+
+Port the concept Site legend to the card. Show only symbols used by the current object, preserve the selected record, and test the folded Chartres axis and both spire accounts in all three languages.

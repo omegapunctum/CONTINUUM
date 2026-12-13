@@ -79,3 +79,13 @@ test('the west rose shares one sourced installation with the cathedral without r
   assert.equal(chartresWithWestRose.entries.at(-1), installation);
   assert.deepEqual(localRanges(chartresWithWestRose.entries), localRanges(chartres.entries));
 });
+
+test('language changes preserve approximate anchors, dated events and periods of art', async () => {
+  const { winchesterBible, scrovegniFrescoes } = await import('../src/atlas/art.ts');
+  assert.equal(entryDate(winchesterBible.entries[0], 'en'), 'c. 1160');
+  assert.equal(entryDate(westRose.entries[0], 'es'), 'hacia 1215');
+  assert.equal(entryDate(scrovegniFrescoes.entries[0], 'ru'), '1303 — 1305');
+  const fire = chartres.entries.find(entry => entry.source.originalDate === '1194-06-10');
+  assert.equal(entryDate(fire, 'en'), '10 June 1194');
+  assert.equal(entryDate(fire, 'es'), '10 de junio de 1194');
+});
