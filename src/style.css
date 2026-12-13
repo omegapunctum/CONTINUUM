@@ -64,7 +64,6 @@ html:has(.object-card[open]) { overflow: hidden; }
 .object-rail .mark[aria-pressed=true] { color: var(--gold); }
 .object-rail .mark[aria-pressed=true] .ink { outline: 1px solid var(--gold); outline-offset: 2px; }
 .object-years { display: flex; justify-content: space-between; margin: -3px -22px 0; color: var(--quiet); font: .8rem/1.3 ui-monospace, monospace; }
-.object-years.single-year { justify-content: center; }
 .object-detail { border-top: 1px solid var(--rule); padding-top: .8rem; }
 .object-detail h3 { font: 400 1.3rem/1.35 Georgia, serif; margin: .15rem 0; }
 .object-detail p { margin: 0; color: var(--quiet); font-size: .9rem; }
@@ -108,18 +107,126 @@ html:has(.object-card[open]) { overflow: hidden; }
 }
 .folded .mark[aria-pressed=true] { background: #d9c4a41a; border-radius: 4px; }
 
-.art-lane { position: relative; padding-top: .35rem; border-top: 1px solid var(--rule); }
-.art-lane h2 { margin: 0 0 .3rem; color: var(--quiet); font: 500 .82rem/1.5 system-ui,sans-serif; }
-.art-lane .track { height: 55px; }
-.art-symbol { position: absolute; left: 50%; bottom: 13px; width: 42px; height: 33px; transform: translateX(-50%); }
-.art-lane .mark[aria-pressed=true] .art-symbol { filter: brightness(1.25); }
-.related-object { display: block; margin-top: .65rem; padding: .5rem 0; min-height: 44px; text-align: left; color: var(--gold); background: none; border: 0; }
+.gothic-sheet {
+  background: #162022;
+}
+.gothic-sheet[data-style-focus=true] { background: #1d2a2c; }
+.atlas .style-heading {
+  text-align: center;
+  line-height: 1;
+  border-bottom: 1px solid #758e8e50;
+  background: #111718;
+}
+.style-heading button {
+  border: 0;
+  background: transparent;
+  color: #94aaaa;
+  font: 400 clamp(1.65rem, 4vw, 2.5rem)/1 Georgia, serif;
+  padding: .45rem 1.25rem;
+  min-height: 44px;
+}
+.style-heading button:is(:hover, [aria-pressed=true]) { color: #d1e0de; }
+.gothic-sheet .tracks { --gutter: clamp(30px,5vw,60px); }
+.gothic-sheet h2 {
+  position: relative;
+  margin: 0 0 0 calc(16px - var(--gutter));
+  padding-top: .65rem;
+  color: #ddd9d2;
+  font: 500 .9rem/1.35 system-ui, sans-serif;
+  letter-spacing: .04em;
+}
+.use-label { margin: .22rem 0 0 calc(16px - var(--gutter)); color: var(--quiet); font-size: .8rem; }
+.gothic-sheet .tracks { padding-top: 0; }
+.gothic-sheet .track { height: 108px; }
+.illustrated { height: 84px; }
+.illustrated.period .ink { height: 2px; background: #ab9b80; }
+.object-symbol {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+  width: clamp(54px, 9vw, 82px);
+  pointer-events: auto;
+}
+.illustrated:is(:hover, :focus-visible, [aria-pressed=true]) .object-symbol {
+  transform: translateX(-50%) scale(1.1);
+  filter: brightness(1.15);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .object-symbol { transition: transform .18s, filter .18s; }
+  .gothic-sheet { transition: background-color .2s; }
+}
 
-/* Reserve a separate vertical touch target for the related art, not a new year coordinate. */
-.with-art { --original-rail-height: 44px; }
-.with-art.folded { --original-rail-height: 76px; }
-.with-art .object-rail { height: calc(var(--original-rail-height) + 44px); }
-.with-art .object-rail::before { inset-block-start: calc(var(--original-rail-height) / 2); }
-.with-art .mark.local-art { top: var(--original-rail-height); height: 44px; }
-.with-art .mark.local-art .ink { top: 50%; }
-.with-art .axis-break { align-self: flex-start; top: calc(var(--original-rail-height) / 2); transform: translateY(-50%); }
+.campaign-caption {
+  position: absolute;
+  inset: 82px 0 auto;
+  text-align: center;
+  font-size: .77rem;
+  line-height: 1.15;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+}
+.illustrated:is(:hover, :focus-visible) + .campaign-caption { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-caption { transition: opacity .18s; }
+}
+
+.art-lane {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  border-block: 1px solid #49504f;
+  background: #10111380;
+}
+.art-lane .track { height: 111px; }
+.art-lane .object-symbol { width: clamp(56px, 6vw, 72px); bottom: 17px; }
+.art-lane .mark.circa .ink { border-color: var(--gold); }
+.track[data-related=true] .object-symbol { filter: drop-shadow(0 0 6px #f4d19770); }
+.artwork-detail { display: flex; align-items: center; margin: .8rem 0 1rem; gap: .75rem; }
+.artwork-detail img { width: 28%; }
+.artwork-detail p { color: #d3d1ca; margin: 0; font-size: .94rem; }
+.related-object {
+  display: block;
+  margin-top: .65rem;
+  padding: .5rem 0;
+  min-height: 44px;
+  text-align: left;
+  color: var(--gold);
+  background: none;
+  border: 0;
+}
+.related-object:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Separate the 1215 and 1221 touch targets while keeping the same year projection. */
+.with-art.folded .object-rail { height: 114px; }
+.with-art.folded .object-rail::before { top: 38px; }
+.with-art.folded .mark.local-art { top: 76px; }
+.with-art.folded .mark.local-art .ink { top: 9px; }
+.with-art.folded .mark.local-art::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 38px;
+  border-left: 1px dashed #cbb89377;
+  pointer-events: none;
+}
+.with-art .axis-break { align-self: flex-start; top: 38px; transform: translateY(-50%); }
+
+.overview-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+.overview-detail #selection { margin-top: 1rem; }
+.overview-detail #selection h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.2; }
+.overview-detail .card-opener { margin-top: 0; }
+@media (max-width: 600px) {
+  .atlas:has(.gothic-sheet) { margin-top: 1rem; }
+  .gothic-sheet .track { height: 94px; }
+  .gothic-sheet .illustrated { height: 68px; }
+  .gothic-sheet .campaign-caption { inset-block-start: 67px; }
+}

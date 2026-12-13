@@ -41,12 +41,24 @@ KB-03 connects the card to the pinned ARTEMIS v1 packet. All six claims and seve
 
 On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium checks covered all six selections at 320 and 390 px with emulated touch and at 1200 px with keyboard input, plus both source links, focus and viewport restoration, Amiens and the demo. Physical phone testing remains open.
 
-## Chartres art lane
+## Static hosting
 
-The first art lane adds the west rose below the cathedrals on the same ruler. Its circa-1215 installation is one editorial event displayed in both cards, separate from the untouched ARTEMIS packet. Both cards can open at that event from the related-object button. Dismissing the card returns to the atlas selection and viewport; the cathedral's folded scale and both sourced spire dates remain available. This integrates the west rose from #7 without taking on the separate Gothic overview redesign.
+The root build now includes static entries for the welcome page, atlas and demo. The GitHub Pages build uses the same generator with the repository base path.
 
-Verification: Node 22.16.0, 14 tests, lint, type checking, and both builds. Chromium passed the card round trip, both spire source links, selection and viewport restoration, Amiens, and the demo at 320 and 390 px with emulated touch and at 1200 px with a keyboard. Direct taps at 320 and 390 px also verify that the choir and rose marks remain separately selectable. Physical iOS remains untested.
+## Gothic overview
 
-## Next task — Match the Gothic overview to the concept atlas
+The site prototype's Chartres symbol and a flat-towered Amiens variant identify the two campaigns. Both are schematic building identifiers. The line beneath each symbol retains the visible work interval. The centered Gothic heading toggles emphasis for this shared style. Hover and keyboard focus reveal the caption. Selection opens the existing reader flow on touch and desktop.
 
-Use the existing cathedral silhouettes and a compact style heading. Verify that style focus preserves each campaign's position and that both buildings open their own chronology.
+Type checking, lint, 13 tests and both static builds passed. Chromium checks at 320, 390 and 1200 px covered symbol loading, stable interval positions when toggling emphasis, both building cards, return to the same range, and the synthetic demo. Desktop hover and emulated touch were checked. Physical iOS testing remains open.
+
+## Chartres west rose review
+
+PR #11 integrates the artwork with the Gothic overview from #14. Both cathedrals and the rose share one ruler. The approximate installation is one sourced event shared with Chartres, alongside its six imported claims. The rose card shows a single qualified date. Following the link to the cathedral selects the same installation on its folded chronology.
+
+Use `/atlas/?object=chartres-west-rose` to preselect the work. Select its symbol again or use the details button to inspect the card. The link preserves the overview selection only. Panning and zooming stay local to the session.
+
+Node 22.16.0 checks cover types, lint, 14 tests and both static builds. Chromium checks cover both silhouettes, style focus, direct entry, dismissal, both spire sources, the synthetic route and independent hit targets for 1215 and 1221 at 320, 390 and 1200 px. Physical iOS testing remains open.
+
+## Next task — Bring the Site language selector to the reader
+
+Port English, Russian and Spanish to the welcome screen, overview and linked cards, keeping object identifiers and historical date qualifiers stable across languages.

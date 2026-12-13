@@ -21,7 +21,7 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
   const right = candidates ? Math.max(...candidates) : Math.min(last, range[1]);
   const single = first === last || candidates?.length === 1;
   const approximate = date.kind === 'event' && date.when.precision === 'circa';
-  const className = ['mark', date.kind, artRow && 'local-art', item.otherAccounts?.length && 'disputed-start', single && 'single', approximate && 'circa',
+  const className = ['mark', symbol && 'illustrated', artRow && 'local-art', date.kind, item.otherAccounts?.length && 'disputed-start', single && 'single', approximate && 'circa',
     date.kind === 'period' && left === first && date.start.precision === 'circa' && 'soft-start',
     date.kind === 'period' && right === last && date.end.precision === 'circa' && 'soft-end'].filter(Boolean).join(' ');
   return <button className={className} style={{left: percent(left) + '%', width: percent(right) - percent(left) + '%'}}
@@ -34,8 +34,7 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
     {compact && item.otherAccounts?.map(account =>
       <span className="ink second-account" key={account.source.url} aria-hidden="true"
         style={{left: yearToX(describeDating(account.dating).first, first, last, 100) + '%'}} />)}
-    {!compact && (symbol
-      ? <img className="art-symbol" src={symbol} alt="" />
-      : <span className="mark-label">{label ?? item.shortLabel ?? item.label}</span>)}
+    {symbol && <img className="object-symbol" src={symbol} alt="" draggable={false} />}
+    {!compact && !symbol && <span className="mark-label">{label ?? item.shortLabel ?? item.label}</span>}
   </button>;
 }

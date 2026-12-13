@@ -1,15 +1,16 @@
-import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { describeDating } from '../domain/dating';
 import { localRanges } from './localRanges';
 import { formatYear } from '../domain/time';
-import { entryDate, type AtlasObject, type TimelineEntry } from './records';
+import { entryDate, type Building, type Artwork, type TimelineEntry } from './records';
+import roseSymbol from './symbols/rose-window.svg';
 import { TimelineMark, kindLabels } from './TimelineMark';
 
-export function ObjectCard({ object, related, initialEntry }: {
-  object: AtlasObject; related?: AtlasObject; initialEntry: TimelineEntry;
+export function ObjectCard({ object, related, initialEntry, opener }: {
+  opener: RefObject<HTMLButtonElement | null>;
+  object: Building | Artwork; related?: Building | Artwork; initialEntry: TimelineEntry;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [current, setCurrent] = useState(object);
   const [active, setActive] = useState(initialEntry);
@@ -46,7 +47,11 @@ export function ObjectCard({ object, related, initialEntry }: {
         <button type="button" className="close-card" aria-label="Закрыть карточку"
           onClick={() => dialog.current?.close()}>×</button>
       </div>
-      <div className="object-axis" role="group" aria-label={isArtwork ? 'Хронология произведения' : 'Хронология здания'}>
+      {isArtwork && <div className="artwork-detail">
+        <img src={roseSymbol} alt="" />
+        <p>{current.description}</p>
+      </div>}
+      {!singleYear && <div className="object-axis" role="group" aria-label={isArtwork ? 'Хронология произведения' : 'Хронология здания'}>
         <div className={['local-ranges', ranges.length > 1 && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break"
@@ -58,19 +63,19 @@ export function ObjectCard({ object, related, initialEntry }: {
             <div className="object-rail" style={{ flexGrow: Math.max(1, to - from) }}>
               {current.entries.map(entry =>
                 <TimelineMark key={entry.id} item={entry}
-                  range={singleYear ? [first - 1, last + 1] : [from, to]}
+                  range={[from, to]}
                   selected={active.id === entry.id} detailsId={detailsId}
                   compact artRow={artEntries?.includes(entry)} onSelect={() => setActive(entry)} />)}
             </div>
           </Fragment>)}
         </div>
-        <div className={'object-years' + (singleYear ? ' single-year' : '')} aria-hidden="true">
+        <div className="object-years" aria-hidden="true">
           <span>{axisYear(first)}</span>
-          {!singleYear && <span>{axisYear(last)}</span>}
+          <span>{axisYear(last)}</span>
         </div>
-      </div>
+      </div>}
       <div className="object-detail" id={detailsId} aria-live="polite" aria-atomic="true">
-        <p>{active.role === 'attested_in_use' ? 'Свидетельство использования' : kindLabels[active.dating.kind]}</p>
+        <p>{isArtwork ? current.medium : active.role === 'attested_in_use' ? 'Свидетельство использования' : kindLabels[active.dating.kind]}</p>
         <h3>{active.label}</h3>
         {accounts.length === 1 ? <p>{entryDate(active)}</p> : <p>Источники расходятся в годе начала работ.</p>}
       </div>

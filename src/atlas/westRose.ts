@@ -17,6 +17,8 @@ export const westRose: Artwork = {
   id: 'chartres-west-rose',
   label: 'Западная роза Шартрского собора',
   hostId: chartres.id,
+  medium: 'Витраж',
+  description: 'В круглом окне западного фасада изображён Страшный суд. Это первая из трёх больших роз собора.',
   entries: [installation],
 };
 

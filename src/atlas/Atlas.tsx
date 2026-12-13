@@ -1,9 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { formatYear, yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
 import { amiens } from './amiens';
 import { chartresWithWestRose, westRose } from './westRose';
-import roseIcon from './symbols/rose-window.svg';
 import { ObjectCard } from './ObjectCard';
 import { TimelineMark, kindLabels } from './TimelineMark';
 import { examples, gallery } from './example';
@@ -11,50 +10,89 @@ import { examples, gallery } from './example';
 import { rulerYears, type YearRange } from '../domain/viewport';
 import { useAtlasNavigation } from './useAtlasNavigation';
 
-const cathedrals = [chartresWithWestRose, amiens];
+import roseSymbol from './symbols/rose-window.svg';
+import chartresSymbol from './symbols/chartres.svg';
+import amiensSymbol from './symbols/amiens.svg';
+
+const architecture = [
+  { object: chartresWithWestRose, symbol: chartresSymbol },
+  { object: amiens, symbol: amiensSymbol },
+];
+const art = [{ object: westRose, symbol: roseSymbol }];
+const overview = [...architecture, ...art];
+
 const historical = {
-  title: 'Готические соборы', context: 'Франция',
-  entries: cathedrals.map(building => building.entries[0]),
   initialRange: [1185, 1280] as YearRange, bounds: [1170, 1310] as YearRange,
 };
 const demonstration = {
-  title: 'Архитектура', context: 'Ансамбль галереи', entries: examples,
   initialRange: [-4, 6] as YearRange, bounds: [-8, 10] as YearRange,
 };
+
 export function Atlas({ demo = false }: { demo?: boolean }) {
-  const { title, context, entries, initialRange, bounds } = demo ? demonstration : historical;
-  const [active, setActive] = useState<TimelineEntry>(entries[0]);
-  const object = demo ? (gallery.entries.includes(active) ? gallery : undefined)
-    : active === westRose.entries[0] ? westRose
-    : cathedrals.find(candidate => candidate.entries[0] === active);
+  const { initialRange, bounds } = demo ? demonstration : historical;
+  const [active, setActive] = useState<TimelineEntry | undefined>(() => {
+    if (demo) return examples[0];
+    const id = new URLSearchParams(location.search).get('object');
+    return overview.find(row => row.object.id === id)?.object.entries[0];
+  });
+  const opener = useRef<HTMLButtonElement>(null);
+  const [styleFocused, setStyleFocused] = useState(false);
+  const object = demo
+    ? (active && gallery.entries.includes(active) ? gallery : undefined)
+    : overview.find(row => row.object.entries[0] === active)?.object;
   const related = object === westRose ? chartresWithWestRose
     : object?.id === westRose.hostId ? westRose : undefined;
   const { plot, width, range, step } = useAtlasNavigation(initialRange, bounds);
   const ticks = rulerYears(range, width);
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const span = range[1] - range[0];
+
+  function renderObject({ object: subject, symbol }: typeof overview[number]) {
+    const item = subject.entries[0];
+    function select() {
+      if (active === item) {
+        opener.current?.click();
+        return;
+      }
+      setActive(item);
+      const url = new URL(location.href);
+      url.searchParams.set('object', subject.id);
+      history.replaceState(history.state, '', url);
+    }
+    return <div key={subject.id} className="track" data-related={subject === related}>
+      <TimelineMark symbol={symbol} label={subject.label} range={range} detailsId="selection"
+        item={item} selected={active === item} onSelect={select} />
+      <span className="campaign-caption" aria-hidden="true">{subject.label} · {entryDate(item)}</span>
+    </div>;
+  }
+
   return <>
     <header><a className="brand" href={import.meta.env.BASE_URL} aria-label="CONTINUUM — главная">CONTINUUM</a></header>
     <main className="atlas">
-      <h1>{title}</h1>
+      {demo && <h1>Архитектура</h1>}
       {demo && <p className="fixture">Демонстрационная шкала · вымышленные объекты и даты</p>}
-      <section className="sheet" aria-label="Хронология">
-        {demo && <div className="context">{context}</div>}
+      <section className={demo ? 'sheet' : 'sheet gothic-sheet'} data-style-focus={styleFocused} aria-label="Хронология">
+        {!demo && <h1 className="style-heading"><button type="button" aria-pressed={styleFocused}
+            onClick={() => setStyleFocused(value => !value)}>Готика</button></h1>}
+        {demo && <div className="context">Ансамбль галереи</div>}
         <div className="tracks" ref={plot}>
           {ticks.map(year => <i aria-hidden="true" key={year} className="guide" style={{left: percent(year) + '%'}} />)}
-          {entries.map((item, index) => <div className="track" key={item.id}>
-            <TimelineMark label={demo ? undefined : cathedrals[index].label} range={range} detailsId="selection" item={item} selected={active.id === item.id} onSelect={() => setActive(item)} />
-          </div>)}
-          {!demo && <section className="art-lane" aria-labelledby="art-heading">
-            <h2 id="art-heading">Искусство</h2>
-            <div className="track">
-              <TimelineMark label={westRose.label} symbol={roseIcon} range={range} detailsId="selection"
-                item={westRose.entries[0]} selected={active === westRose.entries[0]}
-                onSelect={() => setActive(westRose.entries[0])} />
-            </div>
-          </section>}
+          {demo ? examples.map(item => <div className="track" key={item.id}>
+            <TimelineMark range={range} detailsId="selection" item={item}
+              selected={active === item} onSelect={() => setActive(item)} />
+          </div>) : <>
+            <section className="architecture-lane" aria-labelledby="architecture-heading">
+              <h2 id="architecture-heading">Архитектура</h2>
+              <div className="use-label">Храмы</div>
+              {architecture.map(renderObject)}
+            </section>
+            <section className="art-lane" aria-labelledby="art-heading">
+              <h2 id="art-heading">Искусство</h2>
+              {art.map(renderObject)}
+            </section>
+          </>}
           <div className="ruler" aria-label="Годы">
-            {ticks.map(year => <span key={year} style={{left: percent(year) + '%'}}>{formatYear(year)}</span>)}
+            {ticks.map(year => <span key={year} style={{left: percent(year) + '%'}}>{demo ? formatYear(year) : year}</span>)}
           </div>
         </div>
         <div className="navigation" role="group" aria-label="Навигация по времени">
@@ -64,12 +102,17 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
           <button type="button" aria-label="Приблизить шкалу" title="Приблизить" disabled={span <= 2} onClick={() => step(1 / 1.5)}>+</button>
         </div>
       </section>
-      <div id="selection" aria-live="polite" aria-atomic="true">
-        <span>{demo ? kindLabels[active.dating.kind] : object?.label}</span>
-        <h2>{active.label}</h2><p>{entryDate(active)}</p>
+      <div className={demo ? undefined : "overview-detail"}>
+        <div id="selection" hidden={!active} aria-live="polite" aria-atomic="true">
+          {active && <>
+            <span>{demo ? kindLabels[active.dating.kind] : active.label}</span>
+            <h2>{demo ? active.label : object?.label}</h2>
+            <p>{entryDate(active)}</p>
+          </>}
+        </div>
+        {active && object &&
+          <ObjectCard key={object.id} object={object} related={related} initialEntry={active} opener={opener} />}
       </div>
-      {object &&
-        <ObjectCard key={object.id} object={object} related={related} initialEntry={active} />}
     </main>
   </>;
 }

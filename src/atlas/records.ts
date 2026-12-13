@@ -23,8 +23,7 @@ export type Building = {
   entries: readonly [TimelineEntry, ...TimelineEntry[]];
 };
 
-export type Artwork = Building & { hostId: string };
-export type AtlasObject = Building | Artwork;
+export type Artwork = Building & { hostId: string; medium: string; description: string };
 
 export function entryDate(entry: TimelineEntry): string {
   return [entry, ...(entry.otherAccounts ?? [])]
