@@ -276,3 +276,57 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
 .key-symbol .candidate:last-child { left: 80%; }
 .key-symbol.connector .ink { left: 50%; width: 0; height: 16px; background: none; border-left: 1px dashed #cbb89399; }
 .key-symbol.selected .ink { color: var(--gold); background: var(--gold); outline: 1px solid var(--gold); outline-offset: 2px; }
+
+/* Keep the date axis stable while spacing symbols across the wider Gothic overview. */
+.architecture-lane { display: grid; }
+.architecture-lane h2 { grid-area: 1 / 1; }
+.architecture-lane .use-label { grid-area: 2 / 1; }
+.architecture-lane .track { grid-area: 3 / 1; pointer-events: none; }
+.architecture-lane .track:nth-of-type(3) { grid-row: 4; }
+.architecture-lane .mark { pointer-events: auto; }
+.architecture-lane:has(.mark:hover) .mark:not(:hover) + .campaign-caption { opacity: 0; }
+.art-lane[data-stagger=true] .track:nth-of-type(2) { grid-row: 3; }
+.art-lane[data-stagger=true] .track { height: 85px; }
+
+.mark.slowdown .ink { background: transparent; border: 1px dashed #b3a68e; height: 7px; }
+.mark.by-end .ink { border-right: 2px solid #e6d5bd; background-image: linear-gradient(90deg, transparent 60%, var(--surface,#162022)); }
+.mark.by-event .ink { transform: none; border: 1px solid currentColor; background: var(--surface); }
+.year-picker { display: flex; align-items: center; justify-content: center; gap: .55rem; margin-block: .4rem; }
+.year-picker button, .year-picker input {
+  height: 44px; min-width: 44px; padding: 0; border: 0; background: none;
+  color: var(--gold); font: 1.65rem/1 Georgia,serif; text-align: center;
+}
+.year-picker input { width: 4.4rem; border-bottom: 1px solid #706757; font-variant-numeric: tabular-nums; }
+.year-picker button:disabled { opacity: .25; cursor: default; }
+.year-picker button:enabled:hover { background: #232624; border-radius: 50%; }
+.year-cursor { position: absolute; inset-block: 4px 4px; width: 1px; background: #dabf8d99; pointer-events: none; }
+.year-cursor::before { content: ''; position: absolute; left: -3px; border: solid transparent; border-width: 5px 3.5px 0; border-top-color: var(--gold); }
+.axis-break[data-in-gap=true] { color: var(--gold); background: #d9c4a420; }
+.object-detail p.reading-note { font-size: .82rem; margin-top: .25rem; }
+.year-context:not(:empty) { margin-top: .75rem; border-top: 1px solid var(--rule); }
+.year-reference {
+  display: grid; grid-template-columns: minmax(5rem, 27%) 1fr auto; gap: .8rem; align-items: center;
+  font-size: .83rem; text-align: left; width: 100%; padding: .5rem 0; min-height: 44px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--rule);
+}
+.year-reference span:first-child { font-size: .76rem; color: var(--quiet); }
+.year-reference::after { content: '›'; color: var(--gold); }
+.year-reference:hover { color: var(--gold); }
+
+.mark.overview-period.by-end .ink {
+  background: repeating-linear-gradient(to right, #c0ad91 0 4px, transparent 4px 7px);
+  border-right: 2px solid #d5c3a6;
+}
+.key-symbol.cursor .ink { width: 1px; height: 15px; background: #dabf8d; left: 50%; }
+.key-symbol.cursor .ink::before {
+  content: ''; position: absolute; left: -3px;
+  border: solid transparent; border-width: 5px 3.5px 0; border-top-color: var(--gold);
+}
+.card-heading h2:focus { outline: none; }
+.object-card .object-axis { margin-block: .2rem .8rem; }
+.object-card .related-object { font-size: .9rem; }
+@media (max-width: 440px) {
+  .card-heading h2 { font-size: 1.4rem; }
+  .year-reference { grid-template-columns: minmax(4.5rem, 26%) 1fr auto; gap: .55rem; }
+  .object-detail h3 { font-size: 1.13rem; }
+}

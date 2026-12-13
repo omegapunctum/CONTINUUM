@@ -35,7 +35,8 @@ export function entryDate(entry: TimelineEntry, language: Language = 'ru'): stri
           day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
         }).format(new Date(source.originalDate));
       }
-      return describeDating(dating, language, describeDating(dating).first < 1000).text;
+      const prefix = entry.role === 'attested_by' ? { ru: 'К ', en: 'By ', es: 'Para ' }[language] : '';
+      return prefix + describeDating(dating, language, describeDating(dating).first < 1000).text;
     })
     .join({ ru: ' или ', en: ' or ', es: ' o ' }[language]);
 }

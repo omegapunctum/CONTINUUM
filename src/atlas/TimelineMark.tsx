@@ -8,6 +8,14 @@ export const kindLabels = {
   alternatives: 'Варианты датировки события', period: 'Период работ',
 };
 
+export function markLabel(item: TimelineEntry) {
+  if (item.role === 'attested_in_use') return 'Свидетельство использования';
+  if (item.role === 'attested_by') return 'Состояние к указанному году';
+  if (item.role === 'slowdown') return 'Замедление работ';
+  if (item.role === 'overview') return 'Общий период строительства';
+  return kindLabels[item.dating.kind];
+}
+
 export function TimelineMark({ item, selected, onSelect, range, detailsId, label, symbol, compact = false, artRow = false }: {
   item: TimelineEntry; selected: boolean; onSelect: () => void;
   range: readonly [number, number]; detailsId: string; label?: string; symbol?: string; compact?: boolean; artRow?: boolean;
@@ -23,12 +31,14 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
   const right = candidates ? Math.max(...candidates) : Math.min(last, range[1]);
   const single = first === last || candidates?.length === 1;
   const approximate = date.kind === 'event' && date.when.precision === 'circa';
-  const className = ['mark', symbol && 'illustrated', artRow && 'local-art', date.kind, item.otherAccounts?.length && 'disputed-start', single && 'single', approximate && 'circa',
+  const className = ['mark', item.role === 'slowdown' && 'slowdown',
+    item.role === 'overview' && 'overview-period', item.role === 'attested_by' && 'by-event',
+    date.kind === 'period' && right === last && date.end.precision === 'by' && 'by-end', symbol && 'illustrated', artRow && 'local-art', date.kind, item.otherAccounts?.length && 'disputed-start', single && 'single', approximate && 'circa',
     date.kind === 'period' && left === first && date.start.precision === 'circa' && 'soft-start',
     date.kind === 'period' && right === last && date.end.precision === 'circa' && 'soft-end'].filter(Boolean).join(' ');
   return <button className={className} style={{left: percent(left) + '%', width: percent(right) - percent(left) + '%'}}
     type="button" aria-pressed={selected} aria-controls={detailsId}
-    aria-label={[t(label ?? item.label), t(item.role === 'attested_in_use' ? 'Свидетельство использования' : kindLabels[date.kind]), entryDate(item, language)].join(', ')} onClick={onSelect}>
+    aria-label={[t(label ?? item.label), t(markLabel(item)), entryDate(item, language)].join(', ')} onClick={onSelect}>
     {candidates
       ? candidates.map(year => <span className="candidate" aria-hidden="true" key={year}
         style={{left: (single ? 50 : yearToX(year, left, right, 100)) + '%'}} />)

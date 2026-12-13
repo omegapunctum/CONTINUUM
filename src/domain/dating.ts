@@ -5,7 +5,7 @@ export type Dating =
   | { kind: 'event'; when: DatedYear }
   | { kind: 'window'; earliest: number; latest: number }
   | { kind: 'alternatives'; years: readonly [number, number, ...number[]] }
-  | { kind: 'period'; start: DatedYear; end: DatedYear };
+  | { kind: 'period'; start: DatedYear; end: DatedYear | { precision: 'by'; year: number } };
 
 const words = {
   ru: { circa: 'около ', from: 'Между ', and: ' и ', or: ' или ' },
@@ -17,7 +17,10 @@ const words = {
 export function describeDating(date: Dating, language: Language = 'ru', showEra = true) {
   const copy = words[language];
   const yearText = (year: number) => showEra ? formatYear(year, language) : String(year);
-  const label = (value: DatedYear) => (value.precision === 'circa' ? copy.circa : '') + yearText(value.year);
+  const label = (value: DatedYear | { precision: 'by'; year: number }) => {
+    if (value.precision === 'by') return { ru: 'к ', en: 'by ', es: 'para ' }[language] + yearText(value.year);
+    return (value.precision === 'circa' ? copy.circa : '') + yearText(value.year);
+  };
   switch (date.kind) {
     case 'event': {
       const year = date.when.year;
