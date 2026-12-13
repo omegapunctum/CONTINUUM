@@ -71,6 +71,7 @@ test('the west rose shares one sourced installation with the cathedral without r
   assert.equal(westRose.hostId, chartres.id);
   assert.notEqual(westRose.id, chartres.id);
   assert.deepEqual(installation.dating, { kind: 'event', when: { precision: 'circa', year: 1215 } });
+  assert.equal(entryDate(installation), 'около 1215');
   assert.equal(installation.source.originalDate, 'vers 1215');
   assert.equal(installation.source.locator, 'La Rose ouest');
   assert.equal(chartresWithWestRose.entries.length, chartres.entries.length + 1);

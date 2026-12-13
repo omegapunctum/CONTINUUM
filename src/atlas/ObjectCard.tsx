@@ -33,6 +33,8 @@ export function ObjectCard({ object, related, initialEntry, opener }: {
   function open() {
     setCurrent(object);
     setActive(initialEntry);
+    // Let the native dialog restore focus synchronously, including on a second tap.
+    opener.current?.focus({ preventScroll: true });
     dialog.current?.showModal();
   }
 
@@ -40,8 +42,7 @@ export function ObjectCard({ object, related, initialEntry, opener }: {
     <button className="card-opener" type="button" aria-haspopup="dialog" ref={opener} onClick={open}>
       {'hostId' in object ? 'О произведении' : 'О здании'} <span aria-hidden="true">↗</span>
     </button>
-    <dialog className="object-card" ref={dialog} aria-labelledby={titleId}
-      onClose={() => opener.current?.focus({ preventScroll: true })}>
+    <dialog className="object-card" ref={dialog} aria-labelledby={titleId}>
       <div className="card-heading">
         <h2 id={titleId} ref={heading} tabIndex={-1}>{current.label}</h2>
         <button type="button" className="close-card" aria-label="Закрыть карточку"

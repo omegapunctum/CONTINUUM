@@ -27,6 +27,10 @@ export type Artwork = Building & { hostId: string; medium: string; description: 
 
 export function entryDate(entry: TimelineEntry): string {
   return [entry, ...(entry.otherAccounts ?? [])]
-    .map(account => account.source?.displayDate ?? describeDating(account.dating).text)
+    .map(account => {
+      if (account.source?.displayDate) return account.source.displayDate;
+      const { first, text } = describeDating(account.dating);
+      return first >= 1000 ? text.replaceAll(' н. э.', '') : text;
+    })
     .join(' или ');
 }
