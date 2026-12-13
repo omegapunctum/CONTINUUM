@@ -15,6 +15,8 @@ import { useAtlasNavigation } from './useAtlasNavigation';
 
 import { art } from './artView';
 import { winchesterBible } from './art';
+import { emphasis, parseFocus, type Focus, type Style } from './styleFocus';
+import { StyleHeading } from './StyleHeading';
 import chartresSymbol from './symbols/chartres.svg';
 import amiensSymbol from './symbols/amiens.svg';
 
@@ -28,6 +30,14 @@ const overview = [...architecture, ...art];
 
 function overviewEntry(subject: typeof overview[number]['object']) {
   return subject === chapel ? chapelOverview : subject.entries[0];
+}
+
+function overviewStyle(subject: typeof overview[number]['object']): Style {
+  if (subject === chartresWithWestRose || subject === amiens) return 'high';
+  if (subject === chapel) return 'perpendicular';
+  if (subject === westRose) return 'gothic';
+  if (subject === winchesterBible) return 'romanesque';
+  return null;
 }
 
 const historical = {
@@ -49,7 +59,14 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
     return match && overviewEntry(match.object);
   });
   const opener = useRef<HTMLButtonElement>(null);
-  const [styleFocused, setStyleFocused] = useState(false);
+  const [focus, setFocus] = useState(() => demo ? null : parseFocus(new URLSearchParams(location.search).get('style')));
+  function changeStyle(value: Focus) {
+    setFocus(value);
+    const url = new URL(location.href);
+    if (value) url.searchParams.set('style', value);
+    else url.searchParams.delete('style');
+    history.replaceState(history.state, '', url);
+  }
   const object = demo
     ? (active && gallery.entries.includes(active) ? gallery : undefined)
     : overview.find(row => overviewEntry(row.object) === active)?.object;
@@ -62,6 +79,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
 
   function renderObject({ object: subject, symbol }: typeof overview[number]) {
     const item = overviewEntry(subject);
+    const tone = emphasis(overviewStyle(subject), focus);
     function select() {
       if (active === item) {
         opener.current?.click();
@@ -74,7 +92,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
       url.searchParams.delete('entry');
       history.replaceState(history.state, '', url);
     }
-    return <div key={subject.id} className="track" data-related={subject === related} data-muted={styleFocused && subject === winchesterBible}>
+    return <div key={subject.id} className="track" data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone}>
       <TimelineMark symbol={symbol} label={t(subject.label)} range={range} detailsId="selection"
         item={item} selected={active === item} onSelect={select} />
       <span className="campaign-caption" aria-hidden="true">{t(subject.label)} · {entryDate(item, language)}</span>
@@ -84,9 +102,8 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
   return <main className="atlas">
       {demo && <h1>{t('Архитектура')}</h1>}
       {demo && <p className="fixture">{t('Демонстрационная шкала · вымышленные объекты и даты')}</p>}
-      <section className={demo ? 'sheet' : 'sheet gothic-sheet'} data-style-focus={styleFocused} aria-label={t('Хронология')}>
-        {!demo && <h1 className="style-heading"><button type="button" aria-pressed={styleFocused}
-            onClick={() => setStyleFocused(value => !value)}>{t('Готика')}</button></h1>}
+      <section className={demo ? 'sheet' : 'sheet gothic-sheet'} data-style-focus={!!focus} aria-label={t('Хронология')}>
+        {!demo && <StyleHeading focus={focus} onChange={changeStyle} />}
         {demo && <div className="context">{t('Ансамбль галереи')}</div>}
         <div className="tracks" ref={plot}>
           {ticks.map(year => <i aria-hidden="true" key={year} className="guide" style={{left: percent(year) + '%'}} />)}
@@ -124,7 +141,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
           </>}
         </div>
         {active && object &&
-          <ObjectCard key={object.id} object={object} related={related} initialEntry={object === chapel ? chapel.entries[0] : active} opener={opener} />}
+          <ObjectCard key={object.id} object={object} related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} opener={opener} />}
       </div>
     </main>;
 }

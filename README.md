@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare the main construction campaigns at Chartres and Amiens at `/atlas`. English is the default language. Choose Russian or Spanish in the header or link directly with `?lang=ru` or `?lang=es`. The browser remembers explicit choices when storage is available. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare Chartres, Amiens and King’s College Chapel in Cambridge at `/atlas`. English is the default language. Choose Russian or Spanish in the header or link directly with `?lang=ru` or `?lang=es`. The browser remembers explicit choices when storage is available. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
 
 The repository build is available on [Render](https://op-continuum.onrender.com/atlas/). Render builds the main branch with `npm ci && npm run build` and serves `dist/`. The build writes entry pages for the atlas and the demo so direct links and refreshes work on static hosting.
 
@@ -25,6 +25,10 @@ The art lane runs from the approximate start of the Winchester Bible to the Scro
 
 ![Chartres Cathedral with both north spire dates selected on its local timeline](docs/chartres-card.png)
 
+### Inspect a year
+
+[Read a year](docs/reading-a-year.md) in a building card by entering it or using the arrows to visit dated records. Direct links open that year, for example `/atlas/?object=dc4b7dde-e7b6-4a71-8bf2-0b7056266635&year=1221`. A year without a matching record shows the nearest entries on both sides. The context selector above the atlas switches between High Gothic and Perpendicular Gothic while preserving the ruler.
+
 ### Synthetic examples
 
 Open `/atlas/demo` to compare dating conventions on fictional records. Select a mark with a pointer, or use Tab and Enter. The details below the timeline show the selected item's name, temporal meaning, and date. The construction period, the portal's possible installation window, and the spire's two candidate foundation years use identical outer coordinates to demonstrate three different readings. All objects and dates in this example are fictional.
@@ -37,7 +41,7 @@ Select the gallery construction period or arch foundation, then open the buildin
 
 ## Compare a change with the original atlas
 
-Use the original site's welcome screen, architecture silhouettes, style hierarchy and compact object timeline to evaluate reader-facing changes. The two-cathedral view in this repository exercises the shared time coordinate and source-backed dates. Use local builds to test that implementation. For a repository-path build, run `npm run build:pages`.
+Use the original site's welcome screen, architecture silhouettes, style hierarchy and compact object timeline to evaluate reader-facing changes. The Gothic overview in this repository exercises the shared time coordinate and source-backed dates. Use local builds to test that implementation. For a repository-path build, run `npm run build:pages`.
 
 ## Verify a change
 

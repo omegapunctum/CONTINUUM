@@ -7,6 +7,7 @@ import { entryDate, type Building, type Artwork, type TimelineEntry } from './re
 import { TimelineKey } from './TimelineKey';
 import { art } from './artView';
 import { parseYear, readYear, yearStops } from './yearReading';
+import { branches, type Style } from './styleFocus';
 import { YearPicker } from './YearPicker';
 import { YearContext } from './YearContext';
 import { TimelineMark, markLabel } from './TimelineMark';
@@ -15,7 +16,8 @@ function canExplore(object: Building) {
   return !('medium' in object) && object.entries.length > 1 && !!object.entries[0].source;
 }
 
-export function ObjectCard({ object, related, initialEntry, opener }: {
+export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
+  styleOf: (object: Building | Artwork) => Style;
   opener: RefObject<HTMLButtonElement | null>;
   object: Building | Artwork; related?: Building | Artwork; initialEntry: TimelineEntry;
 }) {
@@ -36,6 +38,7 @@ export function ObjectCard({ object, related, initialEntry, opener }: {
   const { active } = reading;
   const stops = yearStops(current.entries);
   const explore = canExplore(current);
+  const style = styleOf(current);
   const isArtwork = 'medium' in current;
   const next = current === object ? related : object;
   const artEntries = !isArtwork && next && 'medium' in next ? next.entries : undefined;
@@ -101,6 +104,8 @@ export function ObjectCard({ object, related, initialEntry, opener }: {
         <button type="button" className="close-card" aria-label={t('Закрыть карточку')}
           onClick={() => dialog.current?.close()}>×</button>
       </div>
+      {(style === 'high' || style === 'perpendicular') &&
+        <p className="campaign-style">{t('Готика')} › {t(branches[style])}</p>}
       {isArtwork && <div className="artwork-detail">
         <img src={art.find(row => row.object.id === current.id)?.symbol} alt="" />
         <p>{t(current.medium)}</p>

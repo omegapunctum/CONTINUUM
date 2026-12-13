@@ -23,3 +23,13 @@ The five local entries are editorial additions in this review branch, separate f
 | By 1512 | The shell was already roofed, with no exact roofing date inferred |
 
 The local selection is deliberately incomplete. For instance, the College describes additional work under Richard III. Absence of a rendered record is not a historical assertion. The chapel silhouette comes from the original Site.
+
+## Style context
+
+Only the main Gothic campaigns are classified in the reader. These assignments are an editorial navigation aid. A window in a building does not automatically inherit the substyle of the entire building.
+
+- Chartres and Amiens — High Gothic. See Robert Bork, [Great Spires, chapter 4](https://dsps.lib.uiowa.edu/geometriesofcreation/wp-content/uploads/sites/67/2020/06/8-Chapter4small.pdf#page=20), p. 95, discussion of Amiens and the design principles at Chartres.
+- King’s College Chapel — Perpendicular Gothic. See the [description attributed to Historic England](https://www.ecclesiasticallawassociation.org.uk/judgments/roofing/cambridgekingscollegechapel2023eccely1.pdf#page=1), introduction, paragraph 1.
+- The art classifications follow the original Site. The Winchester Bible belongs to the Romanesque family. The rose has a family but no assigned substyle. The fresco cycle has no assignment within this hierarchy.
+
+The two branches are not an exhaustive taxonomy. Other Gothic campaigns stay visible at lower emphasis. A different known family becomes a selectable dot. Changing emphasis does not change temporal coordinates.

@@ -71,6 +71,14 @@ The object card offers a collapsible key in English, Russian and Spanish. It use
 
 Node 22.16.0 type checking, lint, 17 tests and both builds passed. A local combination with the KB-08 review branch passed all 21 tests and the production build. Chromium covered the linked rose, timeline key, spire sources, preservation of selection and the Amiens link in Spanish at 320 px, Russian at 390 px and English at 1200 px. Physical iOS testing remains open.
 
-## Next task — Show what is known at a selected date
+## Selected years and the Cambridge comparison
 
-Use the existing Chartres choir record for a small 1221 reading test. Distinguish the attested use of the choir from the broader construction interval. Keep the claim and source accessible without implying a completion date, inferring work every year or adding a narrative footer.
+A building card can open on a particular year. The 1221 Chartres view separates the choir record, rebuilding span and nearby rose installation. The same reader supports both spire accounts, folded gaps, and a choice between records at a shared date. The new [Cambridge review](reading-a-year.md) distinguishes a slowdown from a complete interruption and a completion bound from a dated event. Five local records supplement one existing Airtable overview. No editorial rows were written.
+
+Two Gothic branches can be emphasized without moving the date anchors. The desktop choices occupy one row. A mobile selector uses the same state. Other known families turn into selectable dots at the second level. Unassigned works and neighboring Gothic branches retain their symbols.
+
+On Node 22.16.0, type checking, lint, 24 tests and both static builds passed. A local combination with PR #12 passed 28 tests and the production build. Chromium checks covered Spanish at 320 px, Russian at 390 px and English at 1200 px, direct year links, reload, year gaps, alternate dates, selection, the style hierarchy, source access and the shared ruler. Mobile input was emulated. Physical iOS testing and editorial publication of the Cambridge supplements remain open.
+
+## Next task — Connect Canterbury to the same reader
+
+Check the four Canterbury entries against the current editorial records and their sources. Reuse the shared year reader to compare a fire, a rebuilding period and conflicting tower dates. Keep the existing object UUID, all evidence locators and both starts.

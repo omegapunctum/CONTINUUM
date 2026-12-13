@@ -330,3 +330,31 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
   .year-reference { grid-template-columns: minmax(4.5rem, 26%) 1fr auto; gap: .55rem; }
   .object-detail h3 { font-size: 1.13rem; }
 }
+
+.style-branches {
+  display: flex; justify-content: center; align-items: center; gap: 1.4rem;
+  height: 44px; border-bottom: 1px solid #758e8e50; background: #111718;
+}
+.style-branches :is(button,select) {
+  min-height: 44px; padding: 0 .4rem; border: 0; background: #111718;
+  font: inherit; font-size: .85rem; color: var(--quiet); white-space: nowrap;
+}
+.style-branches select { display: none; max-width: 100%; }
+.style-branches button:is([aria-pressed=true],:hover,:focus-visible) { color: #e2d6c1; }
+.style-branches button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .4rem; }
+.campaign-style { color: var(--quiet); font-size: .82rem; margin: 0; }
+.track[data-tone=unclassified] .mark:not(:hover,:focus-visible,[aria-pressed=true]) { opacity: .73; }
+.track[data-tone=dot] .mark .ink {
+  background: #c9ab7f; width: 7px; height: 7px; left: calc(50% - 3.5px);
+  bottom: 30px; border-radius: 50%; border: 0; transform: none;
+}
+.track[data-tone=dot] .mark .object-symbol { opacity: 0; }
+.track[data-tone=dot] .mark:not(:hover,:focus-visible,[aria-pressed=true]) { opacity: .6; }
+@media (max-width: 620px) {
+  .style-branches select { display: block; }
+  .style-branches button { display: none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .gothic-sheet .illustrated { transition: opacity .2s; }
+  .illustrated .object-symbol { transition: opacity .2s, transform .18s, filter .18s; }
+}
