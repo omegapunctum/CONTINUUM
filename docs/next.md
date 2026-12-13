@@ -41,14 +41,22 @@ KB-03 connects the card to the pinned ARTEMIS v1 packet. All six claims and seve
 
 On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium checks covered all six selections at 320 and 390 px with emulated touch and at 1200 px with keyboard input, plus both source links, focus and viewport restoration, Amiens and the demo. Physical phone testing remains open.
 
-## Previous design proposal — Match the Gothic overview to the concept atlas
+## KB-08 · Shared architecture snapshot
 
-Use the existing cathedral silhouettes and a compact style heading. Verify that style focus preserves each campaign's position and that both buildings open their own chronology.
+The [pilot](architecture-pilot.md) now tracks the three current Features records and seven dated claims. Amiens uses its shared UUID. Cologne retains the documented hiatus and the legacy summary discrepancy remains open. The Maison Carrée evidence preserves three accounts, including an unknown upper year. Map and timeline exports are independently reproducible from the pinned input. Live extraction is outside this review.
 
-## KB-04 editorial pilot
+Type checking, lint, 17 tests, the root build and the Pages build passed on Node 22.16.0. Chromium checks covered both Amiens entries, the source link and return to the same ruler at 320, 390 and 1200 px. Touch was emulated.
 
-The Amiens card now reads its two CMN claims from the editorial snapshot. The previous building and entry keys are aliases. Its stable draft UUID is separate from production ARTEMIS Features. The snapshot also preserves Cologne's interruption and the three attributed descriptions of the Maison Carrée dating window. The broader DRAC wording has no precise upper year. The ARTEMIS overview previously used 1473 for Cologne; the workshop dates the interruption to around 1520.
+## Static hosting
 
-Run `node scripts/export-architecture-pilot.mjs /tmp/architecture-pilot` to reproduce the offline point and timeline projections. The points are modern references. The Cologne and Nîmes projections are data deliverables, with no new reader route. Production ARTEMIS still uses its reviewed export.
+The root build now includes static entries for the welcome page, atlas and demo. The GitHub Pages build uses the same generator with the repository base path.
 
-**Next task:** resolve the six remaining untyped editorial rows, beginning with the regnal bounds recorded for Khufu's pyramid.
+## Gothic overview
+
+The site prototype's Chartres symbol and a flat-towered Amiens variant identify the two campaigns. Both are schematic building identifiers. The line beneath each symbol retains the visible work interval. The centered Gothic heading toggles emphasis for this shared style. Hover and keyboard focus reveal the caption. Selection opens the existing reader flow on touch and desktop.
+
+Type checking, lint, 13 tests and both static builds passed. Chromium checks at 320, 390 and 1200 px covered symbol loading, stable interval positions when toggling emphasis, both building cards, return to the same range, and the synthetic demo. Desktop hover and emulated touch were checked. Physical iOS testing remains open.
+
+## Next task — Compare architecture and art on the same ruler
+
+Reconcile the existing Chartres west rose integration PR with the illustrated overview. Verify that each layer retains its own date semantics and opens the correct object.

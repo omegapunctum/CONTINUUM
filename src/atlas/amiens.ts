@@ -16,6 +16,7 @@ const entries = subject.claims.map((claim): TimelineEntry => {
     source: claim.source,
   };
 });
-const [main, ...parts] = entries;
-if (!main || main.role !== 'construction') throw new Error('Missing Amiens overview campaign');
+const main = entries.find(entry => entry.role === 'construction');
+const parts = entries.filter(entry => entry !== main);
+if (!main || parts.some(entry => entry.role === 'construction')) throw new Error('Missing Amiens overview campaign');
 export const amiens: Building = { id: subject.id, label: subject.label, entries: [main, ...parts] };

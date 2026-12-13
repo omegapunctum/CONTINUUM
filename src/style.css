@@ -107,3 +107,60 @@ html:has(.object-card[open]) { overflow: hidden; }
   white-space: nowrap; font-size: .72rem;
 }
 .folded .mark[aria-pressed=true] { background: #d9c4a41a; border-radius: 4px; }
+
+.gothic-sheet {
+  background: #162022;
+}
+.gothic-sheet[data-style-focus=true] { background: #1d2a2c; }
+.atlas .style-heading {
+  text-align: center;
+  line-height: 1;
+  border-bottom: 1px solid #758e8e50;
+  background: #111718;
+}
+.style-heading button {
+  border: 0;
+  background: transparent;
+  color: #94aaaa;
+  font: 400 clamp(1.65rem, 4vw, 2.5rem)/1 Georgia, serif;
+  padding: .45rem 1.25rem;
+  min-height: 44px;
+}
+.style-heading button:is(:hover, [aria-pressed=true]) { color: #d1e0de; }
+.use-label { margin: .75rem 1rem 0; color: var(--quiet); font-size: .85rem; }
+.gothic-sheet .tracks { padding-top: 0; }
+.gothic-sheet .track { height: 108px; }
+.building-mark { height: 84px; }
+.building-mark .ink { height: 2px; background: #ab9b80; }
+.building-symbol {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+  width: clamp(54px, 9vw, 82px);
+  pointer-events: auto;
+}
+.building-mark:is(:hover, :focus-visible, [aria-pressed=true]) .building-symbol {
+  transform: translateX(-50%) scale(1.1);
+  filter: brightness(1.15);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .building-symbol { transition: transform .18s, filter .18s; }
+  .gothic-sheet { transition: background-color .2s; }
+}
+
+.campaign-caption {
+  position: absolute;
+  inset: 82px 0 auto;
+  text-align: center;
+  font-size: .77rem;
+  line-height: 1.15;
+  color: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+}
+.building-mark:is(:hover, :focus-visible) + .campaign-caption { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .campaign-caption { transition: opacity .18s; }
+}

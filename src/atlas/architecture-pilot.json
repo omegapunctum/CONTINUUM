@@ -13,11 +13,10 @@
       "classification": "Gothic cathedral",
       "city": "Amiens",
       "coordinates": [
-        2.3016666666666663,
-        49.894999999999996
+        2.302111111111111,
+        49.89458333333333
       ],
-      "point_source": "https://whc.unesco.org/en/list/162/maps/",
-      "feature_status": "editorial draft",
+      "point_source": "Airtable Features rec4hR92QrsId6aUH",
       "claims": [
         {
           "id": "recOZMNvvAaXayvrD",
@@ -53,7 +52,17 @@
           },
           "legacy_id": "amiens-roof-frame"
         }
-      ]
+      ],
+      "feature_record": "rec4hR92QrsId6aUH",
+      "feature_label": "Амьенский собор",
+      "coordinates_confidence": "approximate",
+      "alternate_point": {
+        "coordinates": [
+          2.3016666666666663,
+          49.894999999999996
+        ],
+        "point_source": "https://whc.unesco.org/en/list/162/maps/"
+      }
     },
     {
       "id": "47080747-1fb1-4dff-aaa7-5d777ef079b2",
@@ -128,7 +137,10 @@
             "originalDate": "1842 … 1880"
           }
         }
-      ]
+      ],
+      "feature_record": "recVumBiBORgMCqvj",
+      "feature_label": "Кёльнский собор",
+      "coordinates_confidence": "exact"
     },
     {
       "id": "e5e19f09-054f-4e38-9733-58355ca6768a",
@@ -171,11 +183,16 @@
               "locator": "DRAC Occitanie, description of the temple",
               "originalDate": "10 avant J.-C. … le tout début du Ier siècle de notre ère",
               "historical_earliest": "10 BCE",
-              "latest": null
+              "latest": null,
+              "earliest": -9
             }
           ]
         }
-      ]
+      ],
+      "feature_record": "reck9qzEmWLIKlKxW",
+      "feature_label": "Мезон Карре в Ниме",
+      "coordinates_confidence": "exact"
     }
-  ]
+  ],
+  "reviewed_on": "2026-12-13"
 }
