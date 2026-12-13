@@ -13,6 +13,7 @@ export type TimelineEntry = {
   dating: Dating;
   source?: DatedAccount['source'];
   claimId?: string;
+  evidenceGroup?: string;
   role?: string;
   subject?: string;
   otherAccounts?: readonly DatedAccount[];

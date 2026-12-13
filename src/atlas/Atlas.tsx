@@ -2,6 +2,8 @@ import { useLanguage } from '../language';
 import { useRef, useState } from 'react';
 import { formatYear, yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
+import { canterbury } from './canterbury';
+import canterburySymbol from './symbols/canterbury.svg';
 import { chapel, chapelOverview } from './cambridge';
 import chapelSymbol from './symbols/kings.svg';
 import { amiens } from './amiens';
@@ -24,6 +26,7 @@ const architecture = [
   { object: chartresWithWestRose, symbol: chartresSymbol },
   { object: amiens, symbol: amiensSymbol },
   { object: chapel, symbol: chapelSymbol },
+  { object: canterbury, symbol: canterburySymbol },
 ];
 
 const overview = [...architecture, ...art];
@@ -32,8 +35,10 @@ function overviewEntry(subject: typeof overview[number]['object']) {
   return subject === chapel ? chapelOverview : subject.entries[0];
 }
 
-function overviewStyle(subject: typeof overview[number]['object']): Style {
+function overviewStyle(subject: typeof overview[number]['object'], entry?: TimelineEntry): Style {
+  if (entry && subject !== chapel && entry !== overviewEntry(subject)) return null;
   if (subject === chartresWithWestRose || subject === amiens) return 'high';
+  if (subject === canterbury) return 'early-english';
   if (subject === chapel) return 'perpendicular';
   if (subject === westRose) return 'gothic';
   if (subject === winchesterBible) return 'romanesque';
@@ -111,7 +116,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
             <TimelineMark range={range} detailsId="selection" item={item}
               selected={active === item} onSelect={() => setActive(item)} />
           </div>) : <>
-            <section className="architecture-lane" aria-labelledby="architecture-heading">
+            <section className="architecture-lane" data-stagger={width * 65 / span < 96} aria-labelledby="architecture-heading">
               <h2 id="architecture-heading">{t('Архитектура')}</h2>
               <div className="use-label">{t('Храмы')}</div>
               {architecture.map(renderObject)}

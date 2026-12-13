@@ -282,7 +282,9 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
 .architecture-lane h2 { grid-area: 1 / 1; }
 .architecture-lane .use-label { grid-area: 2 / 1; }
 .architecture-lane .track { grid-area: 3 / 1; pointer-events: none; }
-.architecture-lane .track:nth-of-type(3) { grid-row: 4; }
+.architecture-lane .track:nth-of-type(3),
+.architecture-lane .track:nth-of-type(5) { grid-row: 4; }
+.architecture-lane[data-stagger=true] .track:nth-of-type(5) { grid-row: 5; }
 .architecture-lane .mark { pointer-events: auto; }
 .architecture-lane:has(.mark:hover) .mark:not(:hover) + .campaign-caption { opacity: 0; }
 .art-lane[data-stagger=true] .track:nth-of-type(2) { grid-row: 3; }
@@ -350,11 +352,21 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
 }
 .track[data-tone=dot] .mark .object-symbol { opacity: 0; }
 .track[data-tone=dot] .mark:not(:hover,:focus-visible,[aria-pressed=true]) { opacity: .6; }
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   .style-branches select { display: block; }
   .style-branches button { display: none; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .gothic-sheet .illustrated { transition: opacity .2s; }
   .illustrated .object-symbol { transition: opacity .2s, transform .18s, filter .18s; }
+}
+
+.folded .mark.window { top: 38px; }
+.folded .mark.window .ink { top: 9px; min-width: 5px; }
+.folded .mark.window::after {
+  content: ''; position: absolute; top: 0; left: 50%;
+  width: 40px; height: 38px; transform: translateX(-50%);
+}
+.folded .mark.window[aria-pressed=true] .ink {
+  background: repeating-linear-gradient(125deg, transparent 0 2px, var(--gold) 2px 3px);
 }

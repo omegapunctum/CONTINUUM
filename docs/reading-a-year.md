@@ -24,12 +24,19 @@ The five local entries are editorial additions in this review branch, separate f
 
 The local selection is deliberately incomplete. For instance, the College describes additional work under Richard III. Absence of a rendered record is not a historical assertion. The chapel silhouette comes from the original Site.
 
+## Canterbury Cathedral
+
+Four editorial rows for object `81dce408-f483-4bf3-b1a2-2f4e52864517` yield five marks. The first three rows cover the [1174 fire](https://learning.canterbury-cathedral.org/how-did-they-build-that/building-the-cathedral/), [east-end masonry in 1175–1184 and rebuilding of the nave in 1378–1410](https://heritage.kent.gov.uk/Designation/DKE11095). The east end anchors the overview. The silhouette comes from the concept Site.
+
+The fourth row, `recQAEu2o8yYMjuDE`, links two accounts of Bell Harry. The [cathedral archive](https://www.canterbury-cathedral.org/visit/what-will-you-discover/archives-library-and-collections/a-history-of-canterbury-cathedral-in-20-documents/7-the-later-medieval-cathedral-the-building-of-bell-harry/) places the start of work in 1491–1492. Its mark is a window for one event. The [Kent register](https://heritage.kent.gov.uk/Designation/DKE11095) dates construction to 1494–1503. Its mark is a period. Selecting either exposes the other account. The end year in the register does not supply an end for the archive account.
+
 ## Style context
 
 Only the main Gothic campaigns are classified in the reader. These assignments are an editorial navigation aid. A window in a building does not automatically inherit the substyle of the entire building.
 
+- Canterbury — Early Gothic in England is the concept Site’s navigation category for the east-end campaign. It does not apply to the nave, tower or cathedral as a whole.
 - Chartres and Amiens — High Gothic. See Robert Bork, [Great Spires, chapter 4](https://dsps.lib.uiowa.edu/geometriesofcreation/wp-content/uploads/sites/67/2020/06/8-Chapter4small.pdf#page=20), p. 95, discussion of Amiens and the design principles at Chartres.
 - King’s College Chapel — Perpendicular Gothic. See the [description attributed to Historic England](https://www.ecclesiasticallawassociation.org.uk/judgments/roofing/cambridgekingscollegechapel2023eccely1.pdf#page=1), introduction, paragraph 1.
 - The art classifications follow the original Site. The Winchester Bible belongs to the Romanesque family. The rose has a family but no assigned substyle. The fresco cycle has no assignment within this hierarchy.
 
-The two branches are not an exhaustive taxonomy. Other Gothic campaigns stay visible at lower emphasis. A different known family becomes a selectable dot. Changing emphasis does not change temporal coordinates.
+The three branches are not an exhaustive taxonomy. Other Gothic campaigns stay visible at lower emphasis. A different known family becomes a selectable dot. Changing emphasis does not change temporal coordinates.

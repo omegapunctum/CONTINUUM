@@ -75,10 +75,16 @@ Node 22.16.0 type checking, lint, 17 tests and both builds passed. A local combi
 
 A building card can open on a particular year. The 1221 Chartres view separates the choir record, rebuilding span and nearby rose installation. The same reader supports both spire accounts, folded gaps, and a choice between records at a shared date. The new [Cambridge review](reading-a-year.md) distinguishes a slowdown from a complete interruption and a completion bound from a dated event. Five local records supplement one existing Airtable overview. No editorial rows were written.
 
-Two Gothic branches can be emphasized without moving the date anchors. The desktop choices occupy one row. A mobile selector uses the same state. Other known families turn into selectable dots at the second level. Unassigned works and neighboring Gothic branches retain their symbols.
+Three Gothic branches can be emphasized without moving the date anchors. The desktop choices occupy one row. A mobile selector uses the same state. Other known families turn into selectable dots at the second level. Unassigned works and neighboring Gothic branches retain their symbols.
 
 On Node 22.16.0, type checking, lint, 24 tests and both static builds passed. A local combination with PR #12 passed 28 tests and the production build. Chromium checks covered Spanish at 320 px, Russian at 390 px and English at 1200 px, direct year links, reload, year gaps, alternate dates, selection, the style hierarchy, source access and the shared ruler. Mobile input was emulated. Physical iOS testing and editorial publication of the Cambridge supplements remain open.
 
-## Next task — Connect Canterbury to the same reader
+## Canterbury and competing evidence
 
-Check the four Canterbury entries against the current editorial records and their sources. Reuse the shared year reader to compare a fire, a rebuilding period and conflicting tower dates. Keep the existing object UUID, all evidence locators and both starts.
+The fourth building uses four Airtable rows. The [source review](reading-a-year.md) separates the archive’s start window from the register’s construction period for Bell Harry. Selecting either account links to the other. The overview style belongs to the east-end campaign. No style is inferred for later phases. The three-way style selector keeps neighboring campaigns visible.
+
+After adding Canterbury, type checking, lint, 25 tests and both builds passed. A temporary combination with #12 passed 29 tests and the production build. Chromium at 320, 390 and 1200 px verified the tower sources, switching between both dates, restoring the east-end style only on its campaign and selecting all seven overview symbols. Mobile input was emulated.
+
+## Next task — Connect Cologne to the year reader
+
+Use the four Cologne records from the editorial review in #12 to test a documented interruption alongside an ordinary gap in displayed evidence. Keep the nineteenth-century completion on the local axis so the medieval overview retains its scale.

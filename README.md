@@ -1,6 +1,6 @@
 # CONTINUUM
 
-CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare Chartres, Amiens and King’s College Chapel in Cambridge at `/atlas`. English is the default language. Choose Russian or Spanish in the header or link directly with `?lang=ru` or `?lang=es`. The browser remembers explicit choices when storage is available. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
+CONTINUUM is an interactive knowledge atlas built around a shared timeline. Architecture is the first subject. Readers enter through a welcome screen and compare Canterbury, Chartres, Amiens and King’s College Chapel in Cambridge at `/atlas`. English is the default language. Choose Russian or Spanish in the header or link directly with `?lang=ru` or `?lang=es`. The browser remembers explicit choices when storage is available. The original [CONTINUUM site](https://continuum-atlas-vremeni.omegapunctum.chatgpt.site) is the product baseline and the reader-facing destination. This GitHub implementation currently covers a smaller set of interactions.
 
 The repository build is available on [Render](https://op-continuum.onrender.com/atlas/). Render builds the main branch with `npm ci && npm run build` and serves `dist/`. The build writes entry pages for the atlas and the demo so direct links and refreshes work on static hosting.
 
@@ -19,7 +19,7 @@ Open the address printed by Vite. You can also open `/atlas` directly and follow
 
 Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing a building card returns to the current atlas range.
 
-The default atlas compares the main structural campaigns on one ruler, from 1194 to approximately 1230 at Chartres and from 1220 to 1269 at Amiens. Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The Chartres card reads six claims from a pinned ARTEMIS snapshot. The fire and consecration retain day precision. Select the paired strokes at the north spire to compare both sourced periods. A labeled break folds the gap between displayed records.
+The default atlas compares the main structural campaigns on one ruler. The earliest is the east end of Canterbury Cathedral (1175–1184). The latest is King’s College Chapel (1446 to completion of the main structure by 1515). Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The Chartres card reads six claims from a pinned ARTEMIS snapshot. The fire and consecration retain day precision. Select the paired strokes at the north spire to compare both sourced periods. A labeled break folds the gap between displayed records.
 
 The art lane runs from the approximate start of the Winchester Bible to the Scrovegni Chapel fresco cycle. It shows Chartres's west rose on the same ruler at its approximate installation date. Its card and the cathedral card link to each other at that shared event. The rose is an editorial supplement; the six imported records are unchanged.
 
@@ -27,7 +27,7 @@ The art lane runs from the approximate start of the Winchester Bible to the Scro
 
 ### Inspect a year
 
-[Read a year](docs/reading-a-year.md) in a building card by entering it or using the arrows to visit dated records. Direct links open that year, for example `/atlas/?object=dc4b7dde-e7b6-4a71-8bf2-0b7056266635&year=1221`. A year without a matching record shows the nearest entries on both sides. The context selector above the atlas switches between High Gothic and Perpendicular Gothic while preserving the ruler.
+[Read a year](docs/reading-a-year.md) in a building card by entering it or using the arrows to visit dated records. Direct links open that year, for example `/atlas/?object=dc4b7dde-e7b6-4a71-8bf2-0b7056266635&year=1221`. A year without a matching record shows the nearest entries on both sides. The context selector above the atlas highlights Early Gothic in England, High Gothic or Perpendicular Gothic while preserving the ruler.
 
 ### Synthetic examples
 

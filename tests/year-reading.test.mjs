@@ -55,3 +55,22 @@ test('Cambridge distinguishes reduced activity from a gap and a by-date from an 
     ['period', 'event', 'by', 'attested', 'slow', 'cursor', 'selected']);
   assert.ok(chapel.entries.every(e => e.source.url === chapelOverview.source.url && e.source.locator));
 });
+
+test('Canterbury retains four source rows and separates an alternate start from the tower span', async () => {
+  const { canterbury } = await import('../src/atlas/canterbury.ts');
+  const records = canterbury.entries;
+  assert.equal(new Set(records.map(e => e.evidenceGroup ?? e.id)).size, 4);
+  assert.equal(readYear(records, 1174).active.dating.kind, 'event');
+  assert.equal(readYear(records, 1175).active.dating.kind, 'period');
+  assert.equal(readYear(records, 1270).active, undefined);
+  const a = readYear(records, 1491);
+  const b = readYear(records, 1494);
+  assert.equal(a.active.dating.kind, 'window');
+  assert.equal(a.active.dating.latest, 1492);
+  assert.equal(a.active.dating.end, undefined);
+  assert.equal(b.active.dating.end.year, 1503);
+  assert.equal(b.alternative, a.active);
+  assert.equal(a.alternative, b.active);
+  assert.notEqual(a.active.source.url, b.active.source.url);
+  assert.equal(readYear(records, 1493).active, undefined);
+});

@@ -17,7 +17,7 @@ function canExplore(object: Building) {
 }
 
 export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
-  styleOf: (object: Building | Artwork) => Style;
+  styleOf: (object: Building | Artwork, entry?: TimelineEntry) => Style;
   opener: RefObject<HTMLButtonElement | null>;
   object: Building | Artwork; related?: Building | Artwork; initialEntry: TimelineEntry;
 }) {
@@ -38,7 +38,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
   const { active } = reading;
   const stops = yearStops(current.entries);
   const explore = canExplore(current);
-  const style = styleOf(current);
+  const style = active && styleOf(current, active);
   const isArtwork = 'medium' in current;
   const next = current === object ? related : object;
   const artEntries = !isArtwork && next && 'medium' in next ? next.entries : undefined;
@@ -104,7 +104,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
         <button type="button" className="close-card" aria-label={t('Закрыть карточку')}
           onClick={() => dialog.current?.close()}>×</button>
       </div>
-      {(style === 'high' || style === 'perpendicular') &&
+      {style && style !== 'gothic' && style !== 'romanesque' &&
         <p className="campaign-style">{t('Готика')} › {t(branches[style])}</p>}
       {isArtwork && <div className="artwork-detail">
         <img src={art.find(row => row.object.id === current.id)?.symbol} alt="" />

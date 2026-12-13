@@ -30,7 +30,9 @@ export function readYear(entries: readonly TimelineEntry[], year: number, prefer
     .sort((a, b) => describeDating(b.dating).last - describeDating(a.dating).last)[0];
   const next = entries.filter(e => describeDating(e.dating).first > year)
     .sort((a, b) => describeDating(a.dating).first - describeDating(b.dating).first)[0];
-  return { active, previous, next, context: relevant.filter(e => e !== active) };
+  const alternative = active?.evidenceGroup
+    ? entries.find(entry => entry !== active && entry.evidenceGroup === active.evidenceGroup) : undefined;
+  return { active, previous, next, alternative, context: relevant.filter(e => e !== active) };
 }
 
 export function parseYear(raw: string | null, stops: number[]) {
