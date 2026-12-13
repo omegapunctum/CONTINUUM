@@ -36,6 +36,8 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
   const [active, setActive] = useState<TimelineEntry | undefined>(() => {
     if (demo) return examples[0];
     const id = new URLSearchParams(location.search).get('object');
+    // Existing links use the reader slug. Editorial imports can replace the object ID.
+    if (id === 'amiens-notre-dame') return amiens.entries[0];
     return overview.find(row => row.object.id === id)?.object.entries[0];
   });
   const opener = useRef<HTMLButtonElement>(null);

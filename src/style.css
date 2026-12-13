@@ -252,3 +252,27 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
   .art-lane .track { height: 110px; }
   .welcome h1 { font-size: min(10vw, 3rem); }
 }
+
+.timeline-key { margin-top: .5rem; color: var(--quiet); font-size: .84rem; }
+.timeline-key summary {
+  display: list-item; width: fit-content; padding: .65rem 0;
+  color: #d3d1ca; min-height: 44px; cursor: pointer;
+}
+.timeline-key summary:is(:hover, :focus-visible) { color: var(--gold); }
+.timeline-key ul {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: .75rem 1rem; margin: 0 0 .45rem; padding: .9rem 0;
+  border-block: 1px solid var(--rule); list-style: none;
+}
+.timeline-key li { display: flex; align-items: center; gap: .7rem; line-height: 1.35; }
+.timeline-key .key-symbol {
+  position: relative; flex: 0 0 30px; height: 16px; line-height: 16px;
+  color: #eeeae3; text-align: center;
+}
+.key-symbol .ink, .key-symbol .candidate { top: 50%; bottom: auto; translate: 0 -50%; }
+.key-symbol.disputed .ink { height: 3px; top: 4px; }
+.key-symbol.disputed .second-account { top: 12px; left: 5px; }
+.key-symbol .candidate:first-child { left: 20%; }
+.key-symbol .candidate:last-child { left: 80%; }
+.key-symbol.connector .ink { left: 50%; width: 0; height: 16px; background: none; border-left: 1px dashed #cbb89399; }
+.key-symbol.selected .ink { color: var(--gold); background: var(--gold); outline: 1px solid var(--gold); outline-offset: 2px; }

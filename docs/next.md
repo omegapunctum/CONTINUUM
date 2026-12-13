@@ -65,6 +65,12 @@ The welcome page, timelines and object cards open in English. Readers can select
 
 Node 22.16.0 type checking, lint and all 15 tests passed. Chromium at 320, 390 and 1200 px covered English startup, Spanish artwork cards, Russian persistence and the linked Chartres cards. Touch input was emulated.
 
-## Next task — Explain the local timeline in place
+## Local timeline key
 
-Port the concept Site legend to the card. Show only symbols used by the current object, preserve the selected record, and test the folded Chartres axis and both spire accounts in all three languages.
+The object card offers a collapsible key in English, Russian and Spanish. It uses the symbols present in the current chronology. Chartres distinguishes an approximate installation, the gap between displayed records and two spire accounts. Amiens shows periods and the selected mark. A single event without a rail has no key. The Amiens reader slug also works when the separate editorial import assigns its shared UUID.
+
+Node 22.16.0 type checking, lint, 17 tests and both builds passed. A local combination with the KB-08 review branch passed all 21 tests and the production build. Chromium covered the linked rose, timeline key, spire sources, preservation of selection and the Amiens link in Spanish at 320 px, Russian at 390 px and English at 1200 px. Physical iOS testing remains open.
+
+## Next task — Show what is known at a selected date
+
+Use the existing Chartres choir record for a small 1221 reading test. Distinguish the attested use of the choir from the broader construction interval. Keep the claim and source accessible without implying a completion date, inferring work every year or adding a narrative footer.

@@ -4,6 +4,7 @@ import { describeDating } from '../domain/dating';
 import { localRanges } from './localRanges';
 import { formatYear } from '../domain/time';
 import { entryDate, type Building, type Artwork, type TimelineEntry } from './records';
+import { TimelineKey } from './TimelineKey';
 import { art } from './artView';
 import { TimelineMark, kindLabels } from './TimelineMark';
 
@@ -89,6 +90,8 @@ export function ObjectCard({ object, related, initialEntry, opener }: {
             describeDating(dating, language, false).text + ' · ' + t(source.title ?? source.locator)} ↗︎
         </a>
       </div>)}
+      {!singleYear && <TimelineKey key={current.id} active={active} entries={current.entries}
+        folded={ranges.length > 1} linkedArt={Boolean(artEntries)} />}
       {next && <button className="related-object" type="button" onClick={() => {
         // The artwork and its host share the installation entry.
         const shared = next.entries.find(entry => current.entries.includes(entry));

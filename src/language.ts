@@ -5,6 +5,14 @@ export type { Language } from './domain/time';
 export const LanguageContext = createContext<Language>('en');
 
 const messages: Record<string, [string, string]> = {
+  'Обозначения': ['Timeline key', 'Leyenda'],
+  'Примерная дата события': ['Approximate event date', 'Fecha aproximada del acontecimiento'],
+  'Примерное начало': ['Approximate start', 'Inicio aproximado'],
+  'Примерное окончание': ['Approximate end', 'Final aproximado'],
+  'Источники по-разному датируют начало': ['Sources differ on the start year', 'Las fuentes discrepan sobre el año de inicio'],
+  'Пропуск между записями': ['Gap between records', 'Intervalo entre registros'],
+  'Привязка произведения к году': ['Artwork aligned with its year', 'Año de la obra en el eje'],
+  'Выбрано на шкале': ['Selected on the timeline', 'Selección en la cronología'],
   'Язык': ['Language', 'Idioma'],
   'На главную': ['Home', 'Inicio'],
   'Страница не найдена': ['Page not found', 'Página no encontrada'],
