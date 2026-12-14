@@ -141,8 +141,8 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
       </div>}
       <div className="object-detail" id={detailsId} aria-live="polite" aria-atomic="true">
         {active ? <>
-        <p>{t(explore && active.dating.kind === 'period' && active.role !== 'slowdown'
-          ? 'Период на шкале' : markLabel(active))}</p>
+        {active.role !== 'construction_hiatus' && <p>{t(explore && active.dating.kind === 'period' && active.role !== 'slowdown'
+          ? 'Период на шкале' : markLabel(active))}</p>}
         <h3>{t(active.label)}</h3>
         {accounts.length > 1 ? <p>{t('Источники расходятся в годе начала работ.')}</p>
           : (!explore || entryDate(active, language) !== String(year)) && <p>{entryDate(active, language)}</p>}

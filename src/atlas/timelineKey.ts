@@ -7,6 +7,7 @@ export const keyLabels = {
   by: 'Завершено к указанному году',
   attested: 'Состояние к указанному году',
   slow: 'Замедление работ',
+  hiatus: 'Перерыв в строительстве',
   start: 'Примерное начало',
   end: 'Примерное окончание',
   window: 'Возможное время события',
@@ -24,7 +25,7 @@ export function timelineKey(entries: readonly TimelineEntry[], folded: boolean, 
   const keys = new Set<SymbolKind>();
   for (const { dating, otherAccounts, role } of entries) {
     if (dating.kind === 'period') {
-      keys.add(role === 'slowdown' ? 'slow' : 'period');
+      keys.add(role === 'construction_hiatus' ? 'hiatus' : role === 'slowdown' ? 'slow' : 'period');
       if (dating.end.precision === 'by') keys.add('by');
       if (dating.start.precision === 'circa') keys.add('start');
       if (dating.end.precision === 'circa') keys.add('end');

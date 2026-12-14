@@ -85,6 +85,12 @@ The fourth building uses four Airtable rows. The [source review](reading-a-year.
 
 After adding Canterbury, type checking, lint, 25 tests and both builds passed. A temporary combination with #12 passed 29 tests and the production build. Chromium at 320, 390 and 1200 px verified the tower sources, switching between both dates, restoring the east-end style only on its campaign and selecting all seven overview symbols. Mobile input was emulated.
 
-## Next task — Connect Cologne to the year reader
+## Cologne and the shared packet
 
-Use the four Cologne records from the editorial review in #12 to test a documented interruption alongside an ordinary gap in displayed evidence. Keep the nineteenth-century completion on the local axis so the medieval overview retains its scale.
+The five-building overview now uses the same pinned packet as #12 for Amiens and Cologne. The original Amiens link remains valid. The local axis distinguishes a sourced interruption from a missing record and from slower construction. The shared ruler retains its medieval range. Collision rows use the projected intervals and symbol footprints. See [the review notes](reading-a-year.md) for scope and evidence.
+
+Node 22.16.0 passed type checking, lint, 29 tests and both builds. A temporary combination with #12 passed 36 tests and a production build. Chromium covered English at 1200 px, Russian at 390 px and Spanish at 320 px, the four records, the key, embedded year links, reopening a shared boundary and retaining all eight selectable symbols. Mobile input was emulated. Physical iOS testing and editorial resolution of the older 1473 value remain open.
+
+## Next task — Preview editorial changes before publication
+
+Extend the read-only Airtable comparison to produce a reviewable proposal for changed timeline fields on the existing subjects. Require explicit evidence review before accepting a new snapshot. Keep the last reviewed version available if validation fails.

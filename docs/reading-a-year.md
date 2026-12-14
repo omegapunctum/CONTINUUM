@@ -30,10 +30,20 @@ Four editorial rows for object `81dce408-f483-4bf3-b1a2-2f4e52864517` yield five
 
 The fourth row, `recQAEu2o8yYMjuDE`, links two accounts of Bell Harry. The [cathedral archive](https://www.canterbury-cathedral.org/visit/what-will-you-discover/archives-library-and-collections/a-history-of-canterbury-cathedral-in-20-documents/7-the-later-medieval-cathedral-the-building-of-bell-harry/) places the start of work in 1491–1492. Its mark is a window for one event. The [Kent register](https://heritage.kent.gov.uk/Designation/DKE11095) dates construction to 1494–1503. Its mark is a period. Selecting either exposes the other account. The end year in the register does not supply an end for the archive account.
 
+## Cologne Cathedral
+
+Open `/atlas/?object=47080747-1fb1-4dff-aaa7-5d777ef079b2&year=1600`. The pinned architecture packet in this branch is identical to the one checked by [the read-only Airtable comparison](https://github.com/omegapunctum/CONTINUUM/actions/runs/49306113735). The browser reads the snapshot. The comparison covers three Features rows and seven dated records, including the two Amiens records and all four Cologne records. It does not cover every subject in the reader.
+
+- The [cathedral workshop chronology](https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf) anchors the medieval campaign at 1248 and places the interruption around 1520. The choir consecration on 27 September 1322 remains a distinct event inside the campaign.
+- Paired strokes mark the interruption in major construction from around 1520 until 1842. The record describes work toward completion. It does not establish a total absence of activity or a closure of the cathedral. Compare the [cathedral's account](https://www.koelner-dom.de/erleben/domgrabung). The older 1473 summary in Airtable is excluded from this projection and remains unresolved.
+- The [completion campaign](https://www.dombaumeisterev.de/en/cathedral/cologne-cathedral) runs from 1842 to 1880. Both adjoining periods remain selectable at a shared boundary. No point events are generated from boundaries. The full axis remains linear across the long interruption. By contrast, Chartres has a fold covering a gap between records.
+- The schematic twin spires identify the building. They do not reconstruct its appearance in the selected year.
+
 ## Style context
 
 Only the main Gothic campaigns are classified in the reader. These assignments are an editorial navigation aid. A window in a building does not automatically inherit the substyle of the entire building.
 
+- Cologne — High Gothic follows the reviewed Airtable substyle on the medieval campaign only.
 - Canterbury — Early Gothic in England is the concept Site’s navigation category for the east-end campaign. It does not apply to the nave, tower or cathedral as a whole.
 - Chartres and Amiens — High Gothic. See Robert Bork, [Great Spires, chapter 4](https://dsps.lib.uiowa.edu/geometriesofcreation/wp-content/uploads/sites/67/2020/06/8-Chapter4small.pdf#page=20), p. 95, discussion of Amiens and the design principles at Chartres.
 - King’s College Chapel — Perpendicular Gothic. See the [description attributed to Historic England](https://www.ecclesiasticallawassociation.org.uk/judgments/roofing/cambridgekingscollegechapel2023eccely1.pdf#page=1), introduction, paragraph 1.

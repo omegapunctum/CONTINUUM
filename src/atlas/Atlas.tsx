@@ -2,6 +2,9 @@ import { useLanguage } from '../language';
 import { useRef, useState } from 'react';
 import { formatYear, yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
+import { cologne } from './cologne';
+import cologneSymbol from './symbols/cologne.svg';
+import { campaignRows } from './campaignRows';
 import { canterbury } from './canterbury';
 import canterburySymbol from './symbols/canterbury.svg';
 import { chapel, chapelOverview } from './cambridge';
@@ -27,6 +30,7 @@ const architecture = [
   { object: amiens, symbol: amiensSymbol },
   { object: chapel, symbol: chapelSymbol },
   { object: canterbury, symbol: canterburySymbol },
+  { object: cologne, symbol: cologneSymbol },
 ];
 
 const overview = [...architecture, ...art];
@@ -37,7 +41,7 @@ function overviewEntry(subject: typeof overview[number]['object']) {
 
 function overviewStyle(subject: typeof overview[number]['object'], entry?: TimelineEntry): Style {
   if (entry && subject !== chapel && entry !== overviewEntry(subject)) return null;
-  if (subject === chartresWithWestRose || subject === amiens) return 'high';
+  if (subject === chartresWithWestRose || subject === amiens || subject === cologne) return 'high';
   if (subject === canterbury) return 'early-english';
   if (subject === chapel) return 'perpendicular';
   if (subject === westRose) return 'gothic';
@@ -82,7 +86,8 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const span = range[1] - range[0];
 
-  function renderObject({ object: subject, symbol }: typeof overview[number]) {
+  const placement = campaignRows(architecture.map(row => overviewEntry(row.object).dating), range, width);
+  function renderObject({ object: subject, symbol }: typeof overview[number], slot?: number) {
     const item = overviewEntry(subject);
     const tone = emphasis(overviewStyle(subject), focus);
     function select() {
@@ -97,7 +102,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
       url.searchParams.delete('entry');
       history.replaceState(history.state, '', url);
     }
-    return <div key={subject.id} className="track" data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone}>
+    return <div key={subject.id} className="track" style={slot === undefined ? undefined : { gridRow: 3 + slot }} data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone}>
       <TimelineMark symbol={symbol} label={t(subject.label)} range={range} detailsId="selection"
         item={item} selected={active === item} onSelect={select} />
       <span className="campaign-caption" aria-hidden="true">{t(subject.label)} · {entryDate(item, language)}</span>
@@ -116,14 +121,14 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
             <TimelineMark range={range} detailsId="selection" item={item}
               selected={active === item} onSelect={() => setActive(item)} />
           </div>) : <>
-            <section className="architecture-lane" data-stagger={width * 65 / span < 96} aria-labelledby="architecture-heading">
+            <section className="architecture-lane" aria-labelledby="architecture-heading">
               <h2 id="architecture-heading">{t('Архитектура')}</h2>
               <div className="use-label">{t('Храмы')}</div>
-              {architecture.map(renderObject)}
+              {architecture.map((row, i) => renderObject(row, placement.get(i)))}
             </section>
             <section className="art-lane" data-stagger={width * 55 / span < 76} aria-labelledby="art-heading">
               <h2 id="art-heading">{t('Искусство')}</h2>
-              {art.map(renderObject)}
+              {art.map(row => renderObject(row))}
             </section>
           </>}
           <div className="ruler" aria-label={t('Годы')}>

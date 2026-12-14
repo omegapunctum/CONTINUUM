@@ -5,6 +5,13 @@ export type { Language } from './domain/time';
 export const LanguageContext = createContext<Language>('en');
 
 const messages: Record<string, [string, string]> = {
+  'Kölner Dombauhütte · с. 1': ['Kölner Dombauhütte · p. 1', 'Kölner Dombauhütte · pág. 1'],
+  'Кёльнский собор': ['Cologne Cathedral', 'Catedral de Colonia'],
+  'Средневековый этап строительства': ['Medieval construction', 'Construcción medieval'],
+  'Освящение хора': ['Consecration of the choir', 'Consagración del coro'],
+  'Перерыв в строительстве': ['Construction hiatus', 'Interrupción de las obras'],
+  'Перерыв в достройке собора': ['Work to complete the cathedral was suspended', 'Se suspendieron las obras para completar la catedral'],
+  'Достройка собора': ['Work to complete the cathedral', 'Obras para completar la catedral'],
   'Обозначения': ['Timeline key', 'Leyenda'],
   'Примерная дата события': ['Approximate event date', 'Fecha aproximada del acontecimiento'],
   'Примерное начало': ['Approximate start', 'Inicio aproximado'],

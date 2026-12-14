@@ -11,6 +11,7 @@ export const kindLabels = {
 export function markLabel(item: TimelineEntry) {
   if (item.role === 'attested_in_use') return 'Свидетельство использования';
   if (item.role === 'attested_by') return 'Состояние к указанному году';
+  if (item.role === 'construction_hiatus') return 'Перерыв в строительстве';
   if (item.role === 'slowdown') return 'Замедление работ';
   if (item.role === 'overview') return 'Общий период строительства';
   return kindLabels[item.dating.kind];
@@ -31,7 +32,7 @@ export function TimelineMark({ item, selected, onSelect, range, detailsId, label
   const right = candidates ? Math.max(...candidates) : Math.min(last, range[1]);
   const single = first === last || candidates?.length === 1;
   const approximate = date.kind === 'event' && date.when.precision === 'circa';
-  const className = ['mark', item.role === 'slowdown' && 'slowdown',
+  const className = ['mark', item.role === 'construction_hiatus' && 'hiatus', item.role === 'slowdown' && 'slowdown',
     item.role === 'overview' && 'overview-period', item.role === 'attested_by' && 'by-event',
     date.kind === 'period' && right === last && date.end.precision === 'by' && 'by-end', symbol && 'illustrated', artRow && 'local-art', date.kind, item.otherAccounts?.length && 'disputed-start', single && 'single', approximate && 'circa',
     date.kind === 'period' && left === first && date.start.precision === 'circa' && 'soft-start',
