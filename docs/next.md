@@ -43,7 +43,7 @@ On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium 
 
 ## KB-08 · Shared architecture snapshot
 
-The [pilot](architecture-pilot.md) now tracks the three current Features records and seven dated claims. Amiens uses its shared UUID. Cologne retains the documented hiatus and the legacy summary discrepancy remains open. The Maison Carrée evidence preserves three accounts, including an unknown upper year. Map and timeline exports are independently reproducible from the pinned input. Live extraction is outside this review.
+The [pilot](architecture-pilot.md) now tracks the three current Features records and seven dated claims. Amiens uses its shared UUID. Cologne retains the documented hiatus and the legacy summary discrepancy remains open. The Maison Carrée evidence preserves three accounts, including an unknown upper year. Map and timeline exports are independently reproducible from the pinned input. The read-only comparison now checks reviewed fields against Airtable without changing the export. On 14 December the connector returned all ten expected rows and the comparison matched the pinned release. Node 22.16.0 passed type checking, lint, 20 tests and the production build. These checks do not prove GitHub secret access.
 
 Type checking, lint, 17 tests, the root build and the Pages build passed on Node 22.16.0. Chromium checks covered both Amiens entries, the source link and return to the same ruler at 320, 390 and 1200 px. Touch was emulated.
 

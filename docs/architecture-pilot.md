@@ -15,3 +15,11 @@ Use Node 22.16.0 and run `node scripts/export-architecture-pilot.mjs /tmp/contin
 To roll back, regenerate from the previously reviewed Git revision into another directory and verify its tests and digests before switching consumers. The manifest is written last. No automated publication or production data changes are included.
 
 The map contains modern reference points. The timeline preserves the same claims without inheriting map geometry or legacy summary dates. Cologne and Nîmes are export fixtures only. The reader uses the Amiens packet. Previous UI keys are retained in the packet for crosswalks.
+
+## Check Airtable snapshot
+
+Run the read-only comparison with `node scripts/check-airtable.mjs` on Node 22.16.0. Supply AIRTABLE_TOKEN and AIRTABLE_BASE through the process environment. In GitHub Actions use repository secrets. The token only needs data.records:read on KNOWLEDGE_BASE. Keep it outside Vite and Render.
+
+The check selects three known Features records and seven dated rows by record ID. It compares identifiers, labels, points, coordinate confidence, parent links, dating types, work subjects, normalized timeline bounds, precision and primary source URLs. It deliberately ignores the older summary years. The check covers the reviewed subset only. It cannot certify new rows, underlying sources or translations.
+
+Failures report configuration, HTTP status or the affected reviewed IDs and field names. Check the source before editing the packet, then regenerate the release and review the diff. A failed check leaves the last reviewed export intact. No automatic changes to the site, Git history or Airtable are made.
