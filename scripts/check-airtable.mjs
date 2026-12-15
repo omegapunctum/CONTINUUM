@@ -1,6 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { release } from './architecture-release.mjs';
+import { join } from 'node:path';
+import { proposedPacket, review, timeFields, manifest } from './architecture-review.mjs';
+import { renderReview } from './render-review.mjs';
 
 class ReviewError extends Error {}
 
@@ -11,6 +13,7 @@ const types = { event: 'Событие', period: 'Период', window: 'Окн
 function projection(subjects) {
   return [
     ['Features', subjects.map(s => [s.feature_record, {
+      'CONTINUUM — Архитектура': s.claims.map(c => c.id).sort(),
       id: s.id, name_ru: s.feature_label, longitude: s.coordinates[0],
       latitude: s.coordinates[1], coordinates_confidence: s.coordinates_confidence,
     }])],
@@ -48,30 +51,76 @@ async function read(base, token, table, expected, request) {
   return expected.flatMap(([id, fields]) => {
     const row = records.find(r => r.id === id);
     if (!row?.fields) throw new ReviewError('Missing reviewed row ' + id + '.');
-    return Object.entries(fields).filter(([field, value]) =>
-      JSON.stringify(row.fields[field]) !== JSON.stringify(value)
-    ).map(([field]) => id + ' / ' + field);
+    return Object.entries(fields).flatMap(([field, value]) => {
+      const actual = row.fields[field];
+      const normalized = Array.isArray(actual) ? [...actual].sort() : actual;
+      if (JSON.stringify(normalized) === JSON.stringify(value)) return [];
+      return [{ id, field, value: timeFields.has(field) ? normalized : undefined }];
+    });
   });
 }
 
-export async function verify(packet, { AIRTABLE_TOKEN: token, AIRTABLE_BASE: base }, request = fetch) {
+async function compare(packet, { AIRTABLE_TOKEN: token, AIRTABLE_BASE: base }, request = fetch) {
   if (!token?.trim()) throw new ReviewError('Missing AIRTABLE_TOKEN.');
   if (!/^app[a-zA-Z0-9]{14}$/.test(base)) throw new ReviewError('Missing or invalid AIRTABLE_BASE.');
-  const manifest = JSON.parse(release(packet)['manifest.json']);
+  manifest(packet);
   const changes = [];
   for (const [table, expected] of projection(packet.subjects))
     changes.push(...await read(base, token, table, expected, request));
-  if (changes.length) throw new ReviewError('Editorial review needed for ' + changes.join(', '));
-  return 'Matched ' + manifest.subjects + ' features and ' + manifest.claims +
-    ' claims against ' + manifest.release_id + '.';
+  return changes;
+}
+
+function stopForReview(changes) {
+  throw new ReviewError('Editorial review needed for ' + changes.map(c => c.id + ' / ' + c.field).join(', '));
+}
+
+export async function verify(packet, env, request = fetch) {
+  const changes = await compare(packet, env, request);
+  if (changes.length) stopForReview(changes);
+  const details = manifest(packet);
+  return 'Matched ' + details.subjects + ' features and ' + details.claims +
+    ' claims against ' + details.release_id + '.';
+}
+
+export async function prepare(packet, plan, env, request = fetch) {
+  const draft = proposedPacket(packet, plan);
+  const edits = await compare(draft, env, request);
+  if (edits.some(edit => !timeFields.has(edit.field))) stopForReview(edits);
+  try {
+    const report = review(packet, draft, edits);
+    return { report, html: renderReview(draft, report) };
+  } catch {
+    if (edits.length) stopForReview(edits);
+    throw new ReviewError('Review could not be generated.');
+  }
+}
+
+function readInput(name) {
+  return JSON.parse(readFileSync(new URL('../src/atlas/' + name + '.json', import.meta.url)));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const packet = JSON.parse(readFileSync(new URL('../src/atlas/architecture-pilot.json', import.meta.url)));
-    console.log(await verify(packet, process.env));
+    const packet = readInput('architecture-pilot');
+    const output = process.argv[2];
+    if (!output) console.log(await verify(packet, process.env));
+    else {
+      const { report, html } = await prepare(packet, readInput('architecture-proposal'), process.env);
+      mkdirSync(output);
+      writeFileSync(join(output, 'index.html'), html);
+      writeFileSync(join(output, 'review.json'), JSON.stringify(report, null, 2) + '\n');
+      const message = 'Checked ' + report.subjects + ' features. Baseline ' + report.original_claims +
+        ' claims. Proposed ' + report.proposed_claims + ' claims. Changes ' + report.changes.length +
+        '. Status ' + report.status + '. No data published.';
+      console.log(message);
+      if (report.proposal) console.log('Checked proposal ' + report.proposal);
+      if (process.env.GITHUB_STEP_SUMMARY)
+        appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## Architecture review\n\n' + message +
+          '\n\nOpen index.html in the review artifact to compare dates.\n');
+      if (report.status === 'blocked') process.exitCode = 1;
+    }
   } catch (error) {
-    console.error(error instanceof ReviewError ? error.message : 'Read failed. Check the connection and response format.');
+    console.error(error instanceof ReviewError ? error.message : 'Review failed. Check the plan, connection and response format.');
     process.exitCode = 1;
   }
 }

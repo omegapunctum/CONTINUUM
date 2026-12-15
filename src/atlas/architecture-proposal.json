@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "base": "sha256:6b37bdc996aa3410989b746da5e0ee463cb43b16433d34af065dd9154f2e115a",
+  "additions": [
+    {
+      "subject_id": "47080747-1fb1-4dff-aaa7-5d777ef079b2",
+      "claim": {
+        "id": "rec6uRtoF5sFGlQe7",
+        "subject": "Готический собор",
+        "label": "Закладка первого камня",
+        "role": "foundation_stone",
+        "kind": "event",
+        "start": 1248,
+        "start_precision": "Точно",
+        "source": {
+          "url": "https://www.koelner-dom.de/erleben/geschichte",
+          "locator": "Erste Bauzeit · 1248 · Grundsteinlegung zum gotischen Dom",
+          "originalDate": "15. August 1248",
+          "displayDay": "1248-08-15"
+        }
+      }
+    }
+  ]
+}

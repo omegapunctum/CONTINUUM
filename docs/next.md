@@ -47,6 +47,8 @@ The [pilot](architecture-pilot.md) now tracks the three current Features records
 
 Type checking, lint, 17 tests, the root build and the Pages build passed on Node 22.16.0. Chromium checks covered both Amiens entries, the source link and return to the same ruler at 320, 390 and 1200 px. Touch was emulated.
 
+The [staged comparison](architecture-pilot.md) adds an evidence-backed foundation event for visual review. The previous seven-claim release remains intact. Unknown links block the export and valid, unreviewed date changes produce an explicitly blocked comparison. Type checking, lint, 25 tests and a production build passed on Node 22.16.0. The comparison replayed three objects and eight linked records. Its review state is pending, with one addition.
+
 ## Static hosting
 
 The root build now includes static entries for the welcome page, atlas and demo. The GitHub Pages build uses the same generator with the repository base path.

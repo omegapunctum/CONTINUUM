@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/check-airtable.yml'
       - 'scripts/check-airtable.mjs'
+      - 'scripts/architecture-review.mjs'
+      - 'scripts/architecture-release.mjs'
+      - 'scripts/render-review.mjs'
+      - 'src/atlas/architecture-proposal.json'
       - 'src/atlas/architecture-pilot.json'
 permissions:
   contents: read
@@ -25,4 +29,14 @@ jobs:
         env:
           AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN || secrets.AIRTABLE_PAT || secrets.AIRTABLE_API_TOKEN }}
           AIRTABLE_BASE: ${{ secrets.AIRTABLE_BASE || secrets.AIRTABLE_BASE_ID }}
-        run: node scripts/check-airtable.mjs
+        run: node scripts/check-airtable.mjs "$RUNNER_TEMP/architecture-review"
+      - name: Save review without modifying the public snapshot
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-review-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/architecture-review/index.html
+            ${{ runner.temp }}/architecture-review/review.json
+          if-no-files-found: warn
+          retention-days: 7
