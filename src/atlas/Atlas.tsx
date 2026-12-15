@@ -11,6 +11,7 @@ import { chapel, chapelOverview } from './cambridge';
 import chapelSymbol from './symbols/kings.svg';
 import { amiens } from './amiens';
 import { chartresWithWestRose, westRose } from './westRose';
+import { withEvent } from './proposal';
 import { ObjectCard } from './ObjectCard';
 import { TimelineMark, kindLabels } from './TimelineMark';
 import { examples, gallery } from './example';
@@ -34,6 +35,7 @@ const architecture = [
 ];
 
 const overview = [...architecture, ...art];
+const previewEntries = withEvent(cologne, typeof __REVIEW_ADDITION__ === 'undefined' ? null : __REVIEW_ADDITION__);
 
 function overviewEntry(subject: typeof overview[number]['object']) {
   return subject === chapel ? chapelOverview : subject.entries[0];
@@ -100,6 +102,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
       url.searchParams.set('object', subject.id);
       url.searchParams.delete('year');
       url.searchParams.delete('entry');
+      url.searchParams.delete('review');
       history.replaceState(history.state, '', url);
     }
     return <div key={subject.id} className="track" style={slot === undefined ? undefined : { gridRow: 3 + slot }} data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone}>
@@ -151,7 +154,8 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
           </>}
         </div>
         {active && object &&
-          <ObjectCard key={object.id} object={object} related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} opener={opener} />}
+          <ObjectCard key={object.id} object={object} preview={object === cologne ? previewEntries : undefined}
+            related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} opener={opener} />}
       </div>
     </main>;
 }

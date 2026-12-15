@@ -375,3 +375,19 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
 .folded .mark.window[aria-pressed=true] .ink {
   background: repeating-linear-gradient(125deg, transparent 0 2px, var(--gold) 2px 3px);
 }
+
+.review-switch {
+  display: flex; padding: 3px; margin: .4rem 0 .8rem; background: #0e100f;
+  border: 1px solid var(--rule); border-radius: 7px;
+}
+.review-switch button {
+  flex: 1 1 auto; background: transparent; color: var(--quiet);
+  border: 0; border-radius: 4px; min-height: 44px; font-size: .86rem;
+}
+.review-switch button[aria-pressed=true] { background: #2b2e2a; color: #fff9f0; }
+.review-switch button span { color: var(--gold); margin-left: .25rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .review-switch button { transition: background-color .18s, color .18s; }
+}
+/* Keep the switch and both timelines aligned as the selected event appears. */
+.object-card[open]:has(.review-switch) { min-height: min(85dvh, 37rem); }

@@ -6,6 +6,9 @@ export const LanguageContext = createContext<Language>('en');
 
 const messages: Record<string, [string, string]> = {
   'Kölner Dombauhütte · с. 1': ['Kölner Dombauhütte · p. 1', 'Kölner Dombauhütte · pág. 1'],
+  'Сравнение версий': ['Compare versions', 'Comparar versiones'],
+  'Сейчас': ['Current', 'Actual'],
+  'Предложение': ['Proposed', 'Propuesta'],
   'Кёльнский собор': ['Cologne Cathedral', 'Catedral de Colonia'],
   'Средневековый этап строительства': ['Medieval construction', 'Construcción medieval'],
   'Освящение хора': ['Consecration of the choir', 'Consagración del coro'],

@@ -91,6 +91,12 @@ The five-building overview now uses the same pinned packet as #12 for Amiens and
 
 Node 22.16.0 passed type checking, lint, 29 tests and both builds. A temporary combination with #12 passed 36 tests and a production build. Chromium covered English at 1200 px, Russian at 390 px and Spanish at 320 px, the four records, the key, embedded year links, reopening a shared boundary and retaining all eight selectable symbols. Mobile input was emulated. Physical iOS testing and editorial resolution of the older 1473 value remain open.
 
-## Next task — Preview editorial changes before publication
+## Comparing an editorial proposal
 
-Extend the read-only Airtable comparison to produce a reviewable proposal for changed timeline fields on the existing subjects. Require explicit evidence review before accepting a new snapshot. Keep the last reviewed version available if validation fails.
+The [Cologne review](reading-a-year.md) keeps the foundation ceremony separate from the construction interval. The review branch verifies the staged packet against the digest from the read-only workflow in #12. The default build excludes the new record. The current snapshot is unchanged.
+
+Node 22.16.0 passed type checking, lint, 31 tests and production build. A temporary combination with #12 passed 43 tests, the root and Pages builds, and the review build. Browser checks at 320, 390 and 1200 px covered alignment, record switching, URL reload, dismissal, the ordinary view, the source link and the standalone comparison. Mobile input was emulated. The interactive comparison covers this staged event only. Automatic publication is disabled.
+
+## Next task — Decide the Cologne promotion
+
+Review the two 1248 marks and source links. Once approved, move the event into the pinned packet, update the reader mapping and release digest, retire the pending proposal and verify the standard build.

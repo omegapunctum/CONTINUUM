@@ -8,6 +8,7 @@ import { TimelineKey } from './TimelineKey';
 import { art } from './artView';
 import { parseYear, readYear, yearStops } from './yearReading';
 import { branches, type Style } from './styleFocus';
+import { reviewMode, type ReviewMode } from './proposal';
 import { YearPicker } from './YearPicker';
 import { YearContext } from './YearContext';
 import { TimelineMark, markLabel } from './TimelineMark';
@@ -16,7 +17,8 @@ function canExplore(object: Building) {
   return !('medium' in object) && object.entries.length > 1 && !!object.entries[0].source;
 }
 
-export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
+export function ObjectCard({ object, related, initialEntry, opener, styleOf, preview }: {
+  preview?: Building['entries'];
   styleOf: (object: Building | Artwork, entry?: TimelineEntry) => Style;
   opener: RefObject<HTMLButtonElement | null>;
   object: Building | Artwork; related?: Building | Artwork; initialEntry: TimelineEntry;
@@ -25,18 +27,20 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [current, setCurrent] = useState(object);
+  const [mode, setMode] = useState(() => preview ? reviewMode(new URLSearchParams(location.search).get('review')) : null);
+  const entries = mode === 'proposed' && preview ? preview : current.entries;
   const supportsYears = canExplore(object);
   const [initialYear] = useState(() => supportsYears
-    ? parseYear(new URLSearchParams(location.search).get('year'), yearStops(object.entries)) : undefined);
+    ? parseYear(new URLSearchParams(location.search).get('year'), yearStops(entries)) : undefined);
   const [selection, setSelection] = useState(() => {
     const linked = new URLSearchParams(location.search).get('entry');
     return { year: initialYear ?? describeDating(initialEntry.dating).first,
-      preferred: initialYear === undefined ? initialEntry : object.entries.find(e => e.id === linked || e.claimId === linked) };
+      preferred: initialYear === undefined ? initialEntry : entries.find(e => e.id === linked || e.claimId === linked) };
   });
   const { year } = selection;
-  const reading = readYear(current.entries, year, selection.preferred);
+  const reading = readYear(entries, year, selection.preferred);
   const { active } = reading;
-  const stops = yearStops(current.entries);
+  const stops = yearStops(entries);
   const explore = canExplore(current);
   const style = active && styleOf(current, active);
   const isArtwork = 'medium' in current;
@@ -44,7 +48,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
   const artEntries = !isArtwork && next && 'medium' in next ? next.entries : undefined;
   const titleId = useId();
   const detailsId = useId();
-  const ranges = localRanges(current.entries);
+  const ranges = localRanges(entries);
   const first = ranges[0][0];
   const last = ranges[ranges.length - 1][1];
   const singleYear = first === last;
@@ -61,6 +65,16 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
       url.searchParams.set('year', String(value));
       if (entry) url.searchParams.set('entry', entry.claimId ?? entry.id);
     }
+    history.replaceState(history.state, '', url);
+  }
+
+  function compare(version: ReviewMode) {
+    if (mode === version) return;
+    setMode(version);
+    setSelection({ year, preferred: undefined });
+    const url = new URL(location.href);
+    url.searchParams.set('review', version);
+    url.searchParams.delete('entry');
     history.replaceState(history.state, '', url);
   }
 
@@ -98,13 +112,25 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
     <button className="card-opener" type="button" aria-haspopup="dialog" ref={opener} onClick={open}>
       {t('medium' in object ? 'О произведении' : 'О здании')} <span aria-hidden="true">↗</span>
     </button>
-    <dialog className="object-card" ref={dialog} aria-labelledby={titleId} onClose={() => updateLink(object)}>
+    <dialog className="object-card" ref={dialog} aria-labelledby={titleId} onClose={() => {
+      updateLink(object);
+      if (mode) {
+        setMode(null);
+        const url = new URL(location.href);
+        url.searchParams.delete('review');
+        history.replaceState(history.state, '', url);
+      }
+    }}>
       <div className="card-heading">
         <h2 id={titleId} ref={heading} tabIndex={-1}>{t(current.label)}</h2>
         <button type="button" className="close-card" aria-label={t('Закрыть карточку')}
           onClick={() => dialog.current?.close()}>×</button>
       </div>
-      {style && style !== 'gothic' && style !== 'romanesque' &&
+      {mode && <div className="review-switch" role="group" aria-label={t('Сравнение версий')}>
+        <button type="button" aria-pressed={mode === 'current'} onClick={() => compare('current')}>{t('Сейчас')}</button>
+        <button type="button" aria-pressed={mode === 'proposed'} onClick={() => compare('proposed')}>{t('Предложение')} <span>+1</span></button>
+      </div>}
+      {!mode && style && style !== 'gothic' && style !== 'romanesque' &&
         <p className="campaign-style">{t('Готика')} › {t(branches[style])}</p>}
       {isArtwork && <div className="artwork-detail">
         <img src={art.find(row => row.object.id === current.id)?.symbol} alt="" />
@@ -115,7 +141,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
         updateLink(current, value);
       }} />}
       {!singleYear && <div className="object-axis" role="group" aria-label={t(isArtwork ? 'Хронология произведения' : 'Хронология здания')}>
-        <div className={['local-ranges', (ranges.length > 1 || (explore && current.entries.some(e => e.dating.kind === 'event'))) && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
+        <div className={['local-ranges', (ranges.length > 1 || (explore && entries.some(e => e.dating.kind === 'event'))) && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break" data-in-gap={year > ranges[index - 1][1] && year < from}
               role="img" aria-label={t('Промежуток между показанными записями') + ' · ' + ranges[index - 1][1] + '–' + from}
@@ -126,7 +152,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
             <div className="object-rail" style={{ flexGrow: Math.max(1, to - from) }}>
               {explore && year >= from && year <= to && <span className="year-cursor" aria-hidden="true"
                 style={{ left: (year - from) / (to - from) * 100 + '%' }} />}
-              {current.entries.map(entry =>
+              {entries.map(entry =>
                 <TimelineMark key={entry.id} item={entry}
                   range={[from, to]}
                   selected={active?.id === entry.id} detailsId={detailsId}
@@ -160,7 +186,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf }: {
         </a>
       </div>)}
       {explore && <YearContext reading={reading} onSelect={select} />}
-      {!singleYear && <TimelineKey key={current.id} active={active} showYear={explore} entries={current.entries}
+      {!singleYear && <TimelineKey key={current.id} active={active} showYear={explore} entries={entries}
         folded={ranges.length > 1} linkedArt={Boolean(artEntries)} />}
       {next && <button className="related-object" type="button" onClick={() => {
         // The artwork and its host share the installation entry.
