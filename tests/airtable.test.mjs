@@ -68,10 +68,11 @@ test('the staged foundation is distinct from the period, stays outside the revie
   const result = await prepare(packet, plan, env, fixture(undefined,draft).request);
   assert.equal(result.report.status, 'pending');
   assert.equal(result.report.original_claims, 7);
-  assert.equal(result.report.proposed_claims, 8);
-  assert.equal(result.report.changes.length, 1);
+  assert.equal(result.report.proposed_claims, 9);
+  assert.equal(result.report.changes.length, 2);
   assert.equal(result.report.changes[0].before, null);
-  assert.deepEqual(result.report.changes[0].after, {start:1248,start_precision:'Точно'});
+  assert.deepEqual(result.report.changes.map(c => c.after.start).sort(), [1218,1248]);
+  assert.match(result.html,/Пожар в прежнем соборе/);
   assert.match(result.html,/Закладка первого камня/);
   assert.equal(JSON.stringify(packet),baseline);
   assert.deepEqual(await prepare(packet,plan,env,fixture(undefined,draft).request),result);

@@ -19,6 +19,23 @@
           "displayDay": "1248-08-15"
         }
       }
+    },
+    {
+      "subject_id": "0e38f9d1-5c22-48ae-89dc-0937f48b1204",
+      "claim": {
+        "id": "recvBqd1aKCvC0MPy",
+        "subject": "Собор до перестройки",
+        "label": "Пожар в прежнем соборе",
+        "role": "fire",
+        "kind": "event",
+        "start": 1218,
+        "start_precision": "Точно",
+        "source": {
+          "url": "https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument",
+          "locator": "La plus vaste église gothique de France !, §1",
+          "originalDate": "1218"
+        }
+      }
     }
   ]
 }

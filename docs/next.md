@@ -49,6 +49,8 @@ Type checking, lint, 17 tests, the root build and the Pages build passed on Node
 
 The [staged comparison](architecture-pilot.md) adds an evidence-backed foundation event for visual review. The previous seven-claim release remains intact. Unknown links block the export and valid, unreviewed date changes produce an explicitly blocked comparison. Type checking, lint, 25 tests and a production build passed on Node 22.16.0. The comparison replayed three objects and eight linked records. Its review state is pending, with one addition.
 
+The full architecture inventory now covers 33 linked subjects and 64 records. Four missing start precisions and two qualified starts are flagged. The candidate adds the 1218 Amiens fire alongside the 1248 Cologne foundation. The approved export still has seven records. Type checking, lint, 28 tests and a root build passed locally. Historical validation for the full inventory remains open.
+
 ## Static hosting
 
 The root build now includes static entries for the welcome page, atlas and demo. The GitHub Pages build uses the same generator with the repository base path.
