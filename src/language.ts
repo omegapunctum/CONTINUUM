@@ -62,6 +62,7 @@ const messages: Record<string, [string, string]> = {
   'Ранняя готика в Англии': ['Early Gothic in England', 'Gótico temprano en Inglaterra'],
   'Кентерберийский собор': ['Canterbury Cathedral', 'Catedral de Canterbury'],
   'Основная кладка восточной части': ['Masonry of the east end', 'Mampostería de la cabecera'],
+  'Пожар в прежнем соборе': ['Fire at the previous cathedral', 'Incendio de la catedral anterior'],
   'Пожар в соборе': ['Cathedral fire', 'Incendio de la catedral'],
   'Перестройка нефа': ['Rebuilding the nave', 'Reconstrucción de la nave'],
   'Начало работ над башней Белл-Гарри': ['Work began on Bell Harry Tower', 'Inicio de las obras de la torre Bell Harry'],

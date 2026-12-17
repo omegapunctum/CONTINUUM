@@ -97,6 +97,12 @@ The [Cologne review](reading-a-year.md) keeps the foundation ceremony separate f
 
 Node 22.16.0 passed type checking, lint, 31 tests and production build. A temporary combination with #12 passed 43 tests, the root and Pages builds, and the review build. Browser checks at 320, 390 and 1200 px covered alignment, record switching, URL reload, dismissal, the ordinary view, the source link and the standalone comparison. Mobile input was emulated. The interactive comparison covers this staged event only. Automatic publication is disabled.
 
-## Next task — Decide the Cologne promotion
+## Architecture review across the linked inventory
 
-Review the two 1248 marks and source links. Once approved, move the event into the pinned packet, update the reader mapping and release digest, retire the pending proposal and verify the standard build.
+The [preview](https://op-continuum-pr-11.onrender.com/review/) now covers all 33 linked subjects and 64 editorial records in the [checked inventory](https://github.com/omegapunctum/CONTINUUM/actions/runs/50088710403). Readers can inspect each source, filter to two qualified starts and open both staged comparisons. The illustrated reader retains its existing scope. The 1218 Amiens fire is a separate proposal alongside the Cologne ceremony. Both views keep the same year and extent. The seven-claim pilot and ordinary builds remain unchanged in coverage.
+
+On Node 22.16.0, type checking, lint, 33 tests and the root, Pages and preview builds passed. A temporary combination with #12 passed 48 tests and all three builds. Chromium checks exercised all 64 selections, search, filters, source destinations, reload and both comparisons at 320, 390 and 1200 px with keyboard and emulated touch. Physical iOS, full historical review and availability of every external source remain unchecked. Airtable edits alone do not trigger deployment.
+
+## Next task — Review the two staged events
+
+Compare the Amiens fire with the later building campaign and the Cologne ceremony with its simultaneous construction interval. Keep the approved packet pinned until the editorial decision for each event.

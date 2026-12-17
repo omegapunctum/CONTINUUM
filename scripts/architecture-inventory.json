@@ -1,0 +1,904 @@
+[
+  {
+    "id": "04937d72-f602-4d57-9927-b4b0d137b9c0",
+    "name": "Сиднейский оперный театр",
+    "entries": [
+      {
+        "id": "rec3bjrC1wJTtZOor",
+        "kind": "event",
+        "start": 1957,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Итоги конкурса",
+        "part": "Проект театра",
+        "url": "https://www.sydneyoperahouse.com/our-story/jorn-utzon"
+      },
+      {
+        "id": "recaoOifbJNRvmbGG",
+        "kind": "period",
+        "start": 1957,
+        "end": 1973,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От выбора проекта до открытия",
+        "part": "Сиднейский оперный театр",
+        "url": "https://whc.unesco.org/en/list/166"
+      },
+      {
+        "id": "rec9kzbDOSEyJxGXS",
+        "kind": "period",
+        "start": 1959,
+        "end": 1963,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство части здания",
+        "part": "Подиум",
+        "url": "https://www.sydneyoperahouse.com/our-story/construction-begins"
+      },
+      {
+        "id": "recUTBjfZlRJKrBNt",
+        "kind": "period",
+        "start": 1962,
+        "end": 1967,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Проектирование и строительство",
+        "part": "Оболочки кровли",
+        "url": "https://whc.unesco.org/uploads/nominations/166rev.pdf"
+      },
+      {
+        "id": "recHZDjLLGbHI78tQ",
+        "kind": "period",
+        "start": 1967,
+        "end": 1973,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство и отделка",
+        "part": "Стеклянные стены и интерьеры",
+        "url": "https://whc.unesco.org/uploads/nominations/166rev.pdf"
+      },
+      {
+        "id": "recVuApzn9SJjjkw9",
+        "kind": "event",
+        "start": 1973,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Официальное открытие",
+        "part": "Сиднейский оперный театр",
+        "url": "https://www.sydneyoperahouse.com/our-story/50-years-extraordinary-moments"
+      }
+    ]
+  },
+  {
+    "id": "08c92f35-cc8b-4164-a6ea-1f9c89e777dd",
+    "name": "Парк-Хилл в Шеффилде",
+    "entries": [
+      {
+        "id": "reczioQtTUkrcZsf0",
+        "kind": "period",
+        "start": 1957,
+        "end": 1960,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство",
+        "part": "Первоначальный жилой комплекс",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1246881"
+      }
+    ]
+  },
+  {
+    "id": "0e38f9d1-5c22-48ae-89dc-0937f48b1204",
+    "name": "Амьенский собор",
+    "entries": [
+      {
+        "id": "recvBqd1aKCvC0MPy",
+        "kind": "event",
+        "start": 1218,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар в прежнем соборе",
+        "part": "Собор до перестройки",
+        "url": "https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument"
+      },
+      {
+        "id": "recOZMNvvAaXayvrD",
+        "kind": "period",
+        "start": 1220,
+        "end": 1269,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство основного корпуса",
+        "part": "Основной корпус",
+        "url": "https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument"
+      },
+      {
+        "id": "recCoq6AbS2AdoW3C",
+        "kind": "period",
+        "start": 1284,
+        "end": 1305,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Установка стропильной конструкции",
+        "part": "Кровельный каркас",
+        "url": "https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument"
+      }
+    ]
+  },
+  {
+    "id": "1f49bb51-07a2-4c86-8101-edb6e525503e",
+    "name": "Вилла Савой",
+    "entries": [
+      {
+        "id": "rec5VMFrfy5AoKOOg",
+        "kind": "event",
+        "start": 1928,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Решение заказчиков",
+        "part": "Проект загородного дома",
+        "url": "https://www.villa-savoye.fr/en/discover/history-of-the-villa-savoye"
+      },
+      {
+        "id": "recWcstiig3TKkWZw",
+        "kind": "period",
+        "start": 1929,
+        "end": 1931,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство виллы",
+        "part": "Вилла в Пуасси",
+        "url": "https://www.villa-savoye.fr/content/download/9824393/file/document-visite-villa-savoye-FR-2021.pdf?version=3"
+      }
+    ]
+  },
+  {
+    "id": "2760f275-b68a-4ff9-bc8e-01fdb12d3652",
+    "name": "Центральный автовокзал и паркинг Престона",
+    "entries": [
+      {
+        "id": "rec79gB9KnwL2A5cD",
+        "kind": "period",
+        "start": 1968,
+        "end": 1969,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство",
+        "part": "Автовокзал и паркинг",
+        "url": "https://historicengland.org.uk/education/schools-resources/educational-images/preston-central-bus-station-and-car-park-preston-lancashire-jlp01-08-082563"
+      }
+    ]
+  },
+  {
+    "id": "393c7d17-d266-4e8b-8412-b96eb427f941",
+    "name": "Собор Святого Петра",
+    "entries": [
+      {
+        "id": "recckHedQvhikiyfd",
+        "kind": "period",
+        "start": 1506,
+        "end": 1626,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство",
+        "part": "Нынешняя базилика",
+        "url": "https://www.basilicasanpietro.va/en/faq/when-was-st-peters-basilica-built"
+      }
+    ]
+  },
+  {
+    "id": "44de5bf1-a716-46e6-8494-0e42ba5dab1c",
+    "name": "Колизей",
+    "entries": [
+      {
+        "id": "recCyJWJuAvRvQi6z",
+        "kind": "period",
+        "start": 72,
+        "end": 82,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство амфитеатра",
+        "part": "Амфитеатр Флавиев",
+        "url": "https://colosseo.it/sito/wp-content/uploads/2020/07/Carta-della-qualita-dei-servizi-Colosseo.pdf"
+      },
+      {
+        "id": "recfqcjzRvxwyrt5T",
+        "kind": "event",
+        "start": 80,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Открытие",
+        "part": "Амфитеатр Флавиев",
+        "url": "https://colosseo.it/sito/wp-content/uploads/2020/07/Carta-della-qualita-dei-servizi-Colosseo.pdf"
+      }
+    ]
+  },
+  {
+    "id": "47080747-1fb1-4dff-aaa7-5d777ef079b2",
+    "name": "Кёльнский собор",
+    "entries": [
+      {
+        "id": "rec6uRtoF5sFGlQe7",
+        "kind": "event",
+        "start": 1248,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Закладка первого камня",
+        "part": "Готический собор",
+        "url": "https://www.koelner-dom.de/erleben/geschichte"
+      },
+      {
+        "id": "recBtqlW8yNtyaAzo",
+        "kind": "period",
+        "start": 1248,
+        "end": 1520,
+        "from": "Точно",
+        "to": "Около",
+        "label": "Средневековый этап строительства",
+        "part": "Готический собор",
+        "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf"
+      },
+      {
+        "id": "recE56W8QqvWx66kp",
+        "kind": "event",
+        "start": 1322,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение части здания",
+        "part": "Хор",
+        "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf"
+      },
+      {
+        "id": "recgqb8ZRJJ0BrTnu",
+        "kind": "period",
+        "start": 1520,
+        "end": 1842,
+        "from": "Около",
+        "to": "Точно",
+        "label": "Перерыв в достройке",
+        "part": "Незавершённый готический собор",
+        "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf"
+      },
+      {
+        "id": "recdUVbo880NLk304",
+        "kind": "period",
+        "start": 1842,
+        "end": 1880,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Завершение строительства",
+        "part": "Готический собор",
+        "url": "https://www.dombaumeisterev.de/en/cathedral/cologne-cathedral"
+      }
+    ]
+  },
+  {
+    "id": "4be29573-1d63-43ab-90da-0438d4b923dc",
+    "name": "Капелла Королевского колледжа в Кембридже",
+    "entries": [
+      {
+        "id": "recM233T9Bk8Y15xz",
+        "kind": "period",
+        "start": 1446,
+        "end": 1515,
+        "from": "Точно",
+        "to": "К указанному году",
+        "label": "Возведение основного корпуса",
+        "part": "Основной корпус капеллы",
+        "url": "https://www.kings.cam.ac.uk/history-chapel"
+      }
+    ]
+  },
+  {
+    "id": "6c97b04c-9ebe-4c5e-a7e4-637b630f8e3e",
+    "name": "Эрехтейон",
+    "entries": [
+      {
+        "id": "recPTg5bxACdw1N5G",
+        "kind": "period",
+        "start": -421,
+        "end": -406,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство храма",
+        "part": "Храм",
+        "url": "https://www.theacropolismuseum.gr/en/node/1292"
+      }
+    ]
+  },
+  {
+    "id": "70c2ee8e-4016-46d4-be32-11d3ac7d9726",
+    "name": "Центр Жоржа Помпиду",
+    "entries": [
+      {
+        "id": "rec7ZgTS7vj7QrqVS",
+        "kind": "event",
+        "start": 1969,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Решение о строительстве",
+        "part": "Проект культурного центра",
+        "url": "https://www.centrepompidou.fr/fileadmin/user_upload/Bilans_d_activite/bilan-activite-1981.pdf"
+      },
+      {
+        "id": "rechF7mRZ5828vNaZ",
+        "kind": "period",
+        "start": 1971,
+        "end": 1977,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От выбора проекта до открытия",
+        "part": "Культурный центр в Париже",
+        "url": "https://www.centrepompidou.fr/fileadmin/user_upload/Bilans_d_activite/bilan-activite-1981.pdf"
+      },
+      {
+        "id": "recFfqZFBiiZzanQH",
+        "kind": "event",
+        "start": 1972,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Документированное состояние",
+        "part": "Строительная площадка",
+        "url": "https://www.centrepompidou.fr/fr/offre-aux-professionnels/enseignants/dossiers-ressources-sur-lart/larchitecture-du-centre-pompidou/structure-et-modules"
+      },
+      {
+        "id": "recVwDDeVLHq8Z7Bp",
+        "kind": "event",
+        "start": 1974,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Доставка конструкций",
+        "part": "Несущий каркас",
+        "url": "https://www.centrepompidou.fr/fr/offre-aux-professionnels/enseignants/dossiers-ressources-sur-lart/larchitecture-du-centre-pompidou/structure-et-modules"
+      }
+    ]
+  },
+  {
+    "id": "71ab11dd-f159-43d3-bcf9-711380973f0e",
+    "name": "Королевский национальный театр",
+    "entries": [
+      {
+        "id": "recc8SdqfRNguvMbL",
+        "kind": "period",
+        "start": 1969,
+        "end": 1976,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство",
+        "part": "Здание театра на Саут-Банк",
+        "url": "https://historicengland.org.uk/images-books/photos/item/AAA02/01/S1935"
+      }
+    ]
+  },
+  {
+    "id": "7f52d67f-ea2b-4c40-aec0-9aef0597dddb",
+    "name": "Бурдж-Халифа",
+    "entries": [
+      {
+        "id": "rec8ogcUrB5Qj06Cd",
+        "kind": "period",
+        "start": 2004,
+        "end": 2010,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От начала земляных работ до открытия",
+        "part": "Башня",
+        "url": "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf#page=5"
+      }
+    ]
+  },
+  {
+    "id": "81dce408-f483-4bf3-b1a2-2f4e52864517",
+    "name": "Кентерберийский собор",
+    "entries": [
+      {
+        "id": "rec5vqLHUQITIdaUe",
+        "kind": "event",
+        "start": 1174,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар",
+        "part": "Средневековый собор",
+        "url": "https://learning.canterbury-cathedral.org/how-did-they-build-that/building-the-cathedral/"
+      },
+      {
+        "id": "recIFXmRya8O3pDu3",
+        "kind": "period",
+        "start": 1175,
+        "end": 1184,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка после пожара",
+        "part": "Хор и восточная часть",
+        "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
+      },
+      {
+        "id": "recJrQLh2ovbajINe",
+        "kind": "period",
+        "start": 1378,
+        "end": 1410,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка",
+        "part": "Неф",
+        "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
+      },
+      {
+        "id": "recQAEu2o8yYMjuDE",
+        "kind": "period",
+        "start": 1494,
+        "end": 1503,
+        "from": "1494 по реестру, 1491/92 по архиву",
+        "to": "Точно",
+        "label": "Строительство башни",
+        "part": "Центральная башня",
+        "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
+      }
+    ]
+  },
+  {
+    "id": "8a68e7c4-bd4c-44c8-8b7d-ba41b24ca570",
+    "name": "Купол Брунеллески (собор Санта-Мария-дель-Фьоре)",
+    "entries": [
+      {
+        "id": "recLTQVYLA0LlNcyP",
+        "kind": "period",
+        "start": 1420,
+        "end": 1436,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство части здания",
+        "part": "Купол Санта-Мария-дель-Фьоре",
+        "url": "https://duomo.firenze.it/en/discover/dome"
+      }
+    ]
+  },
+  {
+    "id": "8f5d2e1a-2580-4c11-9a3f-123456789abc",
+    "name": "Стоунхендж",
+    "entries": [
+      {
+        "id": "recULORaLrrdjr8J0",
+        "kind": "event",
+        "start": -3000,
+        "end": null,
+        "from": "Около",
+        "to": null,
+        "label": "Устройство земляной ограды",
+        "part": "Кольцевой ров и земляные валы",
+        "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/?lang=en"
+      },
+      {
+        "id": "recjtTbaMMDBK04yG",
+        "kind": "event",
+        "start": -2500,
+        "end": null,
+        "from": "Около",
+        "to": null,
+        "label": "Установка камней",
+        "part": "Центральные каменные конструкции",
+        "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/?lang=en"
+      }
+    ]
+  },
+  {
+    "id": "92ba97a4-ac18-4e17-a5c8-34c5b81bfcb8",
+    "name": "Вилла Альмерико-Капра «Ла Ротонда»",
+    "entries": [
+      {
+        "id": "recTnokByjmCXGOw5",
+        "kind": "period",
+        "start": 1567,
+        "end": 1605,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство виллы",
+        "part": "Вилла Альмерико-Капра",
+        "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=41"
+      }
+    ]
+  },
+  {
+    "id": "a1b2c3d4-1075-4f3e-8c2a-1b3a4f5e6d7c",
+    "name": "Собор Святой Софии",
+    "entries": [
+      {
+        "id": "recbDFKuBGw2FWhGw",
+        "kind": "period",
+        "start": 532,
+        "end": 537,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Возведение основного корпуса",
+        "part": "Основной корпус юстиниановской Святой Софии",
+        "url": "https://www.metmuseum.org/de/essays/hagia-sophia-532-37"
+      }
+    ]
+  },
+  {
+    "id": "aa8103b8-a3a7-4984-a5b4-fff1f9b6a8c3",
+    "name": "Храм Аполлона Эпикурия в Бассах",
+    "entries": [
+      {
+        "id": "reckggGHxOwlHzo9E",
+        "kind": "window",
+        "start": -420,
+        "end": -400,
+        "from": "Около",
+        "to": "Около",
+        "label": "Археологическая датировка постройки",
+        "part": "Храм",
+        "url": "https://whc.unesco.org/en/list/392/"
+      }
+    ]
+  },
+  {
+    "id": "acfb7492-c49d-4e71-9bbc-bd446b52d32d",
+    "name": "Пантеон (Париж)",
+    "entries": [
+      {
+        "id": "recY2geRttU1NgVgQ",
+        "kind": "period",
+        "start": 1785,
+        "end": 1790,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Завершение купола Жаном-Батистом Ронделе",
+        "part": "Купол церкви Святой Женевьевы",
+        "url": "https://www.paris-pantheon.fr/enseignants/ressources-pedagogiques/documents/outil-d-exploitation-chronologie-des-evolutions-du-pantheon-en-regard-de-l-histoire-de-france2"
+      }
+    ]
+  },
+  {
+    "id": "b0685472-ec71-400d-8b01-8809b165ba77",
+    "name": "Здание Баухауса в Дессау",
+    "entries": [
+      {
+        "id": "recH2AaWnPbWjD2qH",
+        "kind": "period",
+        "start": 1925,
+        "end": 1926,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство здания школы",
+        "part": "Здание Баухауса в Дессау",
+        "url": "https://bauhaus-dessau.de/en/venues/"
+      },
+      {
+        "id": "recEteNsdbtS75NJa",
+        "kind": "event",
+        "start": 1926,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Открытие здания",
+        "part": "Здание школы",
+        "url": "https://bauhaus-dessau.de/en/venues/bauhaus-building/"
+      }
+    ]
+  },
+  {
+    "id": "b1c2d3e4-1506-4b9a-8c7d-6e5f4a3b2c1d",
+    "name": "Собор в Сантьяго-де-Компостела",
+    "entries": [
+      {
+        "id": "recGtdK01R2xntQTg",
+        "kind": "period",
+        "start": 1075,
+        "end": 1211,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От начала строительства до освящения",
+        "part": "Романская базилика",
+        "url": "https://catedraldesantiago.es/en/cathedral/"
+      }
+    ]
+  },
+  {
+    "id": "b1f1e062-b520-4894-a364-444346c9ef1c",
+    "name": "Каса-Батльо",
+    "entries": [
+      {
+        "id": "recuLCzxEmEgU3PRT",
+        "kind": "event",
+        "start": 1877,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Возведение первоначального здания",
+        "part": "Первоначальный жилой дом",
+        "url": "https://www.casabatllo.es/en/antoni-gaudi/casa-batllo/history/"
+      },
+      {
+        "id": "recWke9PXmZvPnnX9",
+        "kind": "event",
+        "start": 1903,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Смена владельца",
+        "part": "Жилой дом",
+        "url": "https://www.casabatllo.es/en/antoni-gaudi/casa-batllo/history/"
+      },
+      {
+        "id": "recconwP5FMipYace",
+        "kind": "period",
+        "start": 1904,
+        "end": 1906,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка дома",
+        "part": "Фасад, интерьеры и световой двор",
+        "url": "https://www.casabatllo.es/en/antoni-gaudi/casa-batllo/history/"
+      }
+    ]
+  },
+  {
+    "id": "bcd1bc1c-1093-430c-ae75-a0da6c06524d",
+    "name": "Версальский дворец",
+    "entries": [
+      {
+        "id": "recofpv9Ums2U5MHI",
+        "kind": "period",
+        "start": 1678,
+        "end": 1684,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство части здания",
+        "part": "Зеркальная галерея Версальского дворца",
+        "url": "https://www.chateauversailles.fr/decouvrir/domaine/chateau/galerie-glaces"
+      }
+    ]
+  },
+  {
+    "id": "c4acd963-5446-409f-82af-a495ed4a39d4",
+    "name": "Крайслер-билдинг",
+    "entries": [
+      {
+        "id": "recAzv62048NAvsZd",
+        "kind": "period",
+        "start": 1928,
+        "end": 1930,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство",
+        "part": "Небоскрёб",
+        "url": "https://s-media.nyc.gov/agencies/lpc/lp/2587.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "c7b6a5d4-0532-4f9e-8d2c-1b3a4f5e6d7c",
+    "name": "Парфенон",
+    "entries": [
+      {
+        "id": "rec6hLfUHPetxZOAz",
+        "kind": "period",
+        "start": -447,
+        "end": -438,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство храма",
+        "part": "Храм",
+        "url": "https://www.ysma.gr/en/monuments/parthenon/"
+      },
+      {
+        "id": "recllk4yh02KIy9DE",
+        "kind": "event",
+        "start": -432,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение скульптурного убранства",
+        "part": "Фронтонные скульптуры",
+        "url": "https://www.ysma.gr/en/monuments/parthenon/"
+      }
+    ]
+  },
+  {
+    "id": "d4c3b2a1-0447-49f8-b1c2-3d4e5f6a7b8c",
+    "name": "Великая пирамида Гизы (Пирамида Хеопса)",
+    "entries": [
+      {
+        "id": "recinp7lONvzSHGOC",
+        "kind": "period",
+        "start": -2589,
+        "end": -2566,
+        "from": "Около",
+        "to": "Около",
+        "label": "Правление Хуфу · исторический контекст пирамиды",
+        "part": "Хуфу, фараон IV династии",
+        "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid"
+      }
+    ]
+  },
+  {
+    "id": "dc4b7dde-e7b6-4a71-8bf2-0b7056266635",
+    "name": "Шартрский собор",
+    "entries": [
+      {
+        "id": "recrOgPC0vot999OS",
+        "kind": "period",
+        "start": 1194,
+        "end": 1230,
+        "from": "Точно",
+        "to": "Около",
+        "label": "Перестройка после пожара",
+        "part": "Основной готический корпус",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
+        "id": "recvQL2KSWpE4jMNP",
+        "kind": "event",
+        "start": 1194,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар",
+        "part": "Собор до перестройки",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
+        "id": "recg8JJeyGgX4x4Ly",
+        "kind": "event",
+        "start": 1221,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Использование части здания",
+        "part": "Хор",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
+        "id": "rechS0k3eG0VWRKV0",
+        "kind": "period",
+        "start": 1245,
+        "end": 1250,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство части здания",
+        "part": "Северный, южный и западный фронтоны",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
+        "id": "recOWKV5HUimmjetA",
+        "kind": "event",
+        "start": 1260,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение",
+        "part": "Готический собор",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
+        "id": "recX6HfgpFsuVOxAT",
+        "kind": "period",
+        "start": 1506,
+        "end": 1513,
+        "from": "1506 или 1507",
+        "to": "Точно",
+        "label": "Строительство части здания",
+        "part": "Северный шпиль",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      }
+    ]
+  },
+  {
+    "id": "e2a3b4c5-1238-4f91-b0d2-e3f4a5b6c7d8",
+    "name": "Пантеон (Рим)",
+    "entries": [
+      {
+        "id": "recNADIXwzFgxn0sX",
+        "kind": "period",
+        "start": 118,
+        "end": 125,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Восстановление при Адриане по датировке музея",
+        "part": "Пантеон при Адриане",
+        "url": "https://direzionemuseiroma.cultura.gov.it/pantheon/cenni-storici/"
+      }
+    ]
+  },
+  {
+    "id": "e5e19f09-054f-4e38-9733-58355ca6768a",
+    "name": "Мезон Карре в Ниме",
+    "entries": [
+      {
+        "id": "recrt3SWaDfB3lBtr",
+        "kind": "window",
+        "start": 1,
+        "end": 100,
+        "from": "Век",
+        "to": "Век",
+        "label": "Датировка в пределах века",
+        "part": "Храм Мезон Карре",
+        "url": "https://whc.unesco.org/en/list/1569/"
+      }
+    ]
+  },
+  {
+    "id": "f1e2d3c4-0072-4b3a-9c8d-7e6f5a4b3c2d",
+    "name": "Великий зиккурат в Уре",
+    "entries": [
+      {
+        "id": "recKtmT2plNLH3ttb",
+        "kind": "event",
+        "start": -2100,
+        "end": null,
+        "from": "Около",
+        "to": null,
+        "label": "Возведение зиккурата · приблизительная датировка",
+        "part": "Первоначальный зиккурат Ур-Намму",
+        "url": "https://smarthistory.org/ziggurat-of-ur/"
+      }
+    ]
+  },
+  {
+    "id": "f3c73867-e20a-457b-a974-7e8478ac0431",
+    "name": "Еврейский музей в Берлине",
+    "entries": [
+      {
+        "id": "recPdVkPjp139iAWQ",
+        "kind": "event",
+        "start": 1989,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Итоги конкурса",
+        "part": "Проект нового корпуса",
+        "url": "https://www.jmberlin.de/sites/default/files/media/documents/07_architektur_gestaltung_nda_en_ba.pdf"
+      },
+      {
+        "id": "recD7HWds19uBmzsW",
+        "kind": "period",
+        "start": 1992,
+        "end": 1999,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От закладки до завершения здания",
+        "part": "Корпус Либескинда",
+        "url": "https://www.jmberlin.de/en/objects-from-our-museums-history-1"
+      },
+      {
+        "id": "recRHst9qx9XvX63L",
+        "kind": "event",
+        "start": 2001,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Открытие музея",
+        "part": "Музей в новом корпусе",
+        "url": "https://www.jmberlin.de/sites/default/files/media/documents/07_architektur_gestaltung_nda_en_ba.pdf"
+      }
+    ]
+  },
+  {
+    "id": "f9e8d7c6-1194-4b1a-9d2c-1b3a4f5e6d7c",
+    "name": "Альгамбра",
+    "entries": [
+      {
+        "id": "rech0fZw8j4G2EzMC",
+        "kind": "event",
+        "start": 1238,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Начало строительства дворцового города",
+        "part": "Насридский дворцовый город",
+        "url": "https://www.alhambra-patronato.es/wp-content/uploads/2021/03/plano-alhambra.pdf#page=1"
+      }
+    ]
+  }
+]

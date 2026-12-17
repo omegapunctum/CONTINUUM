@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c0c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'">
+  <title>Сверка архитектуры · CONTINUUM</title>
+  <link rel="stylesheet" href="review.css">
+  <script type="module" src="review.mjs"></script>
+</head>
+<body>
+  <header><a href="../atlas/?lang=ru">CONTINUUM</a><span>Редакционный просмотр</span></header>
+  <main>
+    <div class="heading"><h1>Архитектура</h1><span id="counts"></span></div>
+    <div class="layout">
+      <aside>
+        <input id="query" type="search" placeholder="Объект, событие или год" aria-label="Поиск по объектам и событиям">
+        <nav aria-label="Фильтр объектов">
+          <button type="button" data-filter="all">Все</button>
+          <button type="button" data-filter="pending">Предложения</button>
+          <button type="button" data-filter="uncertain">Варианты дат</button>
+        </nav>
+        <div id="list" aria-label="Объекты"></div>
+        <select id="mobile" aria-label="Выбрать объект"></select>
+      </aside>
+      <article id="card" aria-live="polite"></article>
+    </div>
+    <footer>Снимок от 17 декабря 2026 года. Сравнение с семью записями пробного импорта. В самом атласе есть и другие материалы.</footer>
+  </main>
+</body>
+</html>

@@ -51,10 +51,14 @@ Only the main Gothic campaigns are classified in the reader. These assignments a
 
 The three branches are not an exhaustive taxonomy. Other Gothic campaigns stay visible at lower emphasis. A different known family becomes a selectable dot. Changing emphasis does not change temporal coordinates.
 
-## Compare a pending event
+## Compare staged events
 
 [Compare the Cologne proposal](https://op-continuum-pr-11.onrender.com/atlas/?object=47080747-1fb1-4dff-aaa7-5d777ef079b2&year=1248&review=proposed) on the review branch. Switch between Current and Proposed without moving the date cursor. Current shows only the medieval construction campaign at 1248. Proposed adds the foundation ceremony on 15 August 1248. Select the construction period below it to inspect both sources separately. Closing the card exits comparison.
 
 The [cathedral history](https://www.koelner-dom.de/erleben/geschichte) explicitly dates the event under Erste Bauzeit, 1248. The calendar day is transcribed from this source. The separate Airtable event records the year. It is not inferred from the existing construction interval.
 
-The [live comparison](https://github.com/omegapunctum/CONTINUUM/actions/runs/49557683847) verified the seven existing records and one addition. The branch build recomputes the digest of that proposed packet. A different digest requires a new review. Ordinary builds omit the proposal data. To reproduce locally use `CONTINUUM_REVIEW=1 npm run build` and serve the static output. The preview switch is scoped to the comparison link. It cannot approve changes or modify Airtable.
+[Compare Amiens in 1218](https://op-continuum-pr-11.onrender.com/atlas/?object=0e38f9d1-5c22-48ae-89dc-0937f48b1204&year=1218&review=proposed). The [Centre des monuments nationaux](https://www.cathedrale-amiens.fr/decouvrir/histoire-du-monument) places the fire in the previous cathedral in 1218. In Current the cursor stays at 1218 with no record. Proposed adds the event. In both versions construction begins in 1220. The comparison uses the union of year stops and the same bounds for both views.
+
+The [architecture review](https://op-continuum-pr-11.onrender.com/review/) is a Russian editorial page on the same preview. Search by object, event or year. Select a record to see its source. Both rails use the same time coordinates within each object. An empty pilot rail means the building has no entries in the seven-claim import. The illustrated reader has separate coverage. The dates filter keeps the Canterbury and Chartres alternatives visible. The star marks the principal plotted value. The archive's start at Canterbury does not establish a completion date.
+
+The [read-only workflow](https://github.com/omegapunctum/CONTINUUM/actions/runs/50088710403) checked the 33-subject, 64-record inventory and separately verified the seven pilot records and two proposals. The inventory includes both proposals. Structural checks do not establish historical accuracy. The review build checks both digests. Serve the static output of `CONTINUUM_REVIEW=1 npm run build` locally. Ordinary builds omit the proposals and review directory. Review links cannot approve changes or modify Airtable.

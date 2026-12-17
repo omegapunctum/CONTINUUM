@@ -1,0 +1,62 @@
+:root{color-scheme:dark;--text:#eeeae2;--line:#303534;--quiet:#adb2ad;--gold:#e1c7a0;--sea:#95c7c3;background:#0a0c0c;color:var(--text);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1150px,94vw)}
+header,.heading,nav,.axis-label,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:68px;border-bottom:1px solid var(--line);font-size:.86rem;color:var(--quiet)}
+header a{letter-spacing:.18em;color:var(--text);text-decoration:none;font-weight:600}
+.heading{padding:36px 0 24px}
+h1,h2{font:400 2.4rem/1.17 Georgia,serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:20px}
+.heading span,footer,.muted,.axis-label,small,.date{font-size:.85rem;color:var(--quiet)}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:clamp(24px,5vw,68px)}
+aside{min-width:0}
+input,select,button{font:inherit;color:inherit;background:transparent;border:0;min-height:44px}
+button,select{cursor:pointer}
+input,select{border:1px solid var(--line);border-radius:6px;width:100%;padding:0 12px;font-size:1rem;background:#111515}
+#mobile{display:none}
+nav{font-size:.8rem;gap:4px;padding-block:4px}
+nav button{padding:0 2px;color:var(--quiet);border-bottom:1px solid transparent}
+nav [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#list{max-height:58vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#434944 transparent}
+#list button{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;padding:10px 12px;text-align:left;border-bottom:1px solid #222927;font-size:.92rem}
+#list button[aria-current=true]{background:#182120;color:var(--sea);box-shadow:inset 2px 0 var(--sea)}
+article{padding:8px 0 24px;min-width:0}
+a,small.added,.added .date{color:var(--gold)}
+a{text-underline-offset:4px}
+a.open{display:inline-flex;align-items:center;min-height:44px}
+.eyebrow{display:block;color:var(--sea);margin-bottom:10px;font-size:.88rem}
+.comparison{border-block:1px solid var(--line);padding:16px 0 4px;margin:8px 0 20px}
+.axis-label strong{font-weight:500;color:var(--text)}
+.axis-label{font-variant-numeric:tabular-nums}
+.rail{margin:15px 9px 22px;position:relative;background:linear-gradient(90deg,#303736,#303736) center/100% 1px no-repeat;min-height:15px}
+.mark{height:5px;border-radius:1px;position:absolute;min-width:3px;color:#899592;background:currentColor}
+.mark.active{color:var(--gold);outline:1px solid currentColor;outline-offset:2px}
+.mark.event{height:8px;min-width:8px;transform:translate(-50%,-2px) rotate(45deg)}
+.mark.window{height:8px;border:1px dashed currentColor;background:repeating-linear-gradient(120deg,transparent 0 3px,currentColor 3px 4px)}
+.mark.pause{background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 6px,transparent 6px 12px)}
+.mark.approx{border-radius:50%;background:#101615;border:1px solid currentColor}
+.mark.soft{mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.mark.fuzzy{mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.empty{font-size:.85rem;color:var(--quiet);margin:7px 0 15px}
+.choice{padding:11px 8px;gap:14px;width:100%;text-align:left;border-bottom:1px solid var(--line);border-left:2px solid transparent}
+.choice span{display:block}
+.choice[aria-pressed=true]{background:#191b18;border-left-color:var(--gold)}
+.choice .date{color:var(--gold);font-variant-numeric:tabular-nums}
+.detail{margin:15px 0 4px;font-size:.9rem;overflow-wrap:anywhere}
+.detail p{margin:6px 0}
+.detail a{display:inline-block;padding:8px 0}
+button:hover,a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+footer{padding:20px 0 36px;margin-top:24px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ body{width:auto;margin:0 18px}
+ header{height:54px;font-size:.72rem;gap:6px}header span{text-align:right}
+ .heading{padding:18px 0 14px;align-items:flex-start;flex-direction:column;gap:4px}
+ h1{font-size:1.9rem}h2{font-size:1.55rem;margin-bottom:12px}
+ .layout{display:block}#list{display:none}#mobile{display:block}
+ nav{font-size:clamp(.72rem,3.55vw,.84rem)}
+ article{margin-top:16px;padding:0}
+ .choice{font-size:.92rem}.comparison{margin:8px 0 12px}
+ .axis-label{gap:4px;font-size:.77rem;flex-wrap:wrap}
+}
+.choice small{display:block}.choice .date{flex-shrink:0;max-width:48%;text-align:right}.mark.fuzzy.soft{mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}

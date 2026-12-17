@@ -29,9 +29,10 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
   const [current, setCurrent] = useState(object);
   const [mode, setMode] = useState(() => preview ? reviewMode(new URLSearchParams(location.search).get('review')) : null);
   const entries = mode === 'proposed' && preview ? preview : current.entries;
+  const axis = mode && preview ? preview : entries;
   const supportsYears = canExplore(object);
   const [initialYear] = useState(() => supportsYears
-    ? parseYear(new URLSearchParams(location.search).get('year'), yearStops(entries)) : undefined);
+    ? parseYear(new URLSearchParams(location.search).get('year'), yearStops(axis)) : undefined);
   const [selection, setSelection] = useState(() => {
     const linked = new URLSearchParams(location.search).get('entry');
     return { year: initialYear ?? describeDating(initialEntry.dating).first,
@@ -40,7 +41,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
   const { year } = selection;
   const reading = readYear(entries, year, selection.preferred);
   const { active } = reading;
-  const stops = yearStops(entries);
+  const stops = yearStops(axis);
   const explore = canExplore(current);
   const style = active && styleOf(current, active);
   const isArtwork = 'medium' in current;
@@ -48,7 +49,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
   const artEntries = !isArtwork && next && 'medium' in next ? next.entries : undefined;
   const titleId = useId();
   const detailsId = useId();
-  const ranges = localRanges(entries);
+  const ranges = localRanges(axis);
   const first = ranges[0][0];
   const last = ranges[ranges.length - 1][1];
   const singleYear = first === last;
@@ -128,7 +129,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
       </div>
       {mode && <div className="review-switch" role="group" aria-label={t('Сравнение версий')}>
         <button type="button" aria-pressed={mode === 'current'} onClick={() => compare('current')}>{t('Сейчас')}</button>
-        <button type="button" aria-pressed={mode === 'proposed'} onClick={() => compare('proposed')}>{t('Предложение')} <span>+1</span></button>
+        <button type="button" aria-pressed={mode === 'proposed'} onClick={() => compare('proposed')}>{t('Предложение')} <span>+{(preview?.length ?? 0) - object.entries.length}</span></button>
       </div>}
       {!mode && style && style !== 'gothic' && style !== 'romanesque' &&
         <p className="campaign-style">{t('Готика')} › {t(branches[style])}</p>}
@@ -141,7 +142,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
         updateLink(current, value);
       }} />}
       {!singleYear && <div className="object-axis" role="group" aria-label={t(isArtwork ? 'Хронология произведения' : 'Хронология здания')}>
-        <div className={['local-ranges', (ranges.length > 1 || (explore && entries.some(e => e.dating.kind === 'event'))) && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
+        <div className={['local-ranges', (ranges.length > 1 || (explore && axis.some(e => e.dating.kind === 'event'))) && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break" data-in-gap={year > ranges[index - 1][1] && year < from}
               role="img" aria-label={t('Промежуток между показанными записями') + ' · ' + ranges[index - 1][1] + '–' + from}

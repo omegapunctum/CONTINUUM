@@ -11,7 +11,7 @@ import { chapel, chapelOverview } from './cambridge';
 import chapelSymbol from './symbols/kings.svg';
 import { amiens } from './amiens';
 import { chartresWithWestRose, westRose } from './westRose';
-import { withEvent } from './proposal';
+import { withEvents } from './proposal';
 import { ObjectCard } from './ObjectCard';
 import { TimelineMark, kindLabels } from './TimelineMark';
 import { examples, gallery } from './example';
@@ -35,7 +35,8 @@ const architecture = [
 ];
 
 const overview = [...architecture, ...art];
-const previewEntries = withEvent(cologne, typeof __REVIEW_ADDITION__ === 'undefined' ? null : __REVIEW_ADDITION__);
+const additions = typeof __REVIEW_ADDITIONS__ === 'undefined' ? null : __REVIEW_ADDITIONS__;
+const previews = new Map(architecture.map(({ object }) => [object.id, withEvents(object, additions)]));
 
 function overviewEntry(subject: typeof overview[number]['object']) {
   return subject === chapel ? chapelOverview : subject.entries[0];
@@ -154,7 +155,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
           </>}
         </div>
         {active && object &&
-          <ObjectCard key={object.id} object={object} preview={object === cologne ? previewEntries : undefined}
+          <ObjectCard key={object.id} object={object} preview={previews.get(object.id)}
             related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} opener={opener} />}
       </div>
     </main>;
