@@ -15,7 +15,7 @@ const rows = host.fields[table].map((id,i)=>({id,fields:{
 
 test('inventory checks the entire linked set and preserves historical BCE notation',()=>{
   const result = compareInventory(snapshot,snapshot);
-  assert.deepEqual([result.subjects,result.records,result.missing,result.qualified],[33,64,0,2]);
+  assert.deepEqual([result.subjects,result.records,result.missing,result.qualified],[33,69,0,2]);
   assert.deepEqual(snapshot.find(s=>s.name==='Парфенон').entries.map(e=>e.start),[-447,-432]);
   assert.deepEqual(inventory(rows,[host]), inventory([...rows].reverse(),[host]));
   const edited = structuredClone(rows);
@@ -45,5 +45,19 @@ test('paged read follows offsets and reads only linked Features',async()=>{
   },async()=>{});
   assert.equal(result.records,2);
   assert.equal(result.added,2);
-  assert.equal(result.removed,64);
+  assert.equal(result.removed,snapshot.flatMap(s=>s.entries).length);
+});
+
+test('Gothic records keep an approximate portal end, two distinct towers and a dated restart',()=>{
+  const entry = id => snapshot.flatMap(s=>s.entries).find(c=>c.id === id);
+  const portal = entry('recnIb7G1X7qN84bI');
+  assert.deepEqual([portal.start,portal.end,portal.to],[1145,1155,'Около']);
+  const towers = ['reczWrwCjhWpHGBZ9','recHdyVjlCUArotsj'].map(entry);
+  assert.deepEqual(towers.map(t=>[t.start,t.end]),[[1424,1434],[1832,1841]]);
+  assert.notEqual(towers[0].part,towers[1].part);
+  const restart = entry('recPznOtukYlVU7ID');
+  assert.deepEqual([restart.kind,restart.start,restart.end],['event',1508,null]);
+  const glass = entry('rec5pijmKZGunsCUd');
+  assert.deepEqual([glass.kind,glass.start,glass.end],['period',1515,1531]);
+  assert.equal(entry('recM233T9Bk8Y15xz').to,'К указанному году');
 });
