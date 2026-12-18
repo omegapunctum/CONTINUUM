@@ -18,7 +18,7 @@ export function previewData(env) {
     if (!subject) throw new Error('Unknown proposed subject');
     subject.claims.push(claim);
   }
-  // https://github.com/omegapunctum/CONTINUUM/actions/runs/50088710403
+  // https://github.com/omegapunctum/CONTINUUM/actions/runs/50091019414
   if (digest(packet) !== 'sha256:bd3a68c99d31ccaa51e2001e6f83946c48bba613a211e3da6bfb4f0151cf1432')
     throw new Error('Review the changed proposal against Airtable first');
   return plan.additions;
@@ -27,7 +27,7 @@ export function previewData(env) {
 export function inventoryData(additions) {
   const subjects = JSON.parse(readFileSync(new URL('./architecture-inventory.json',import.meta.url)));
   if (createHash('sha256').update(JSON.stringify(subjects)).digest('hex') !==
-      'ed318cd6bf3deaa245eced3fdad23434c89d682ce753849540ff122b79e105d1')
+      'e66e93dd8aa5a67da2313bc6b0f7aa4f72473865cfeb9d7c6c43e0de1b9d5adf')
     throw new Error('Recheck the inventory against Airtable');
   const baseline = read('architecture-pilot');
   // Drawing both rails from shared coordinates is safe only while every
@@ -40,5 +40,25 @@ export function inventoryData(additions) {
         item.kind !== claim.kind || item.url !== claim.source.url)
       throw new Error('The review and inventory disagree');
   }
-  return { subjects, additions, baseline: baseline.subjects };
+  // This separately curated comparison is only present in the editorial build.
+  const reviews = JSON.parse(readFileSync(new URL('./date-reviews.json', import.meta.url)));
+  checkReviews(reviews, subjects);
+  return { subjects, additions, baseline: baseline.subjects, reviews };
+}
+
+export function checkReviews(reviews, subjects) {
+  const seen = new Set();
+  for (const review of reviews) {
+    const owner = subjects.find(s => s.id === review.subject);
+    if (!owner?.entries.some(row => row.id === review.entry) || seen.has(review.subject))
+      throw new Error('Review target is missing, duplicated or attached to the wrong subject');
+    seen.add(review.subject);
+    if (![review.start, review.end].every(n => Number.isSafeInteger(n) && n !== 0) ||
+        review.end < review.start || !review.scope?.trim() || !review.note?.trim() ||
+        !review.refs?.length || !review.refs.every(ref => {
+          if (!ref.label?.trim() || !URL.canParse(ref.url)) return false;
+          const url = new URL(ref.url);
+          return url.protocol === 'https:' && !url.username && !url.password;
+        })) throw new Error('Invalid date review or citation');
+  }
 }

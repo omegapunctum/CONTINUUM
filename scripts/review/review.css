@@ -60,3 +60,11 @@ footer{padding:20px 0 36px;margin-top:24px;border-top:1px solid var(--line)}
  .axis-label{gap:4px;font-size:.77rem;flex-wrap:wrap}
 }
 .choice small{display:block}.choice .date{flex-shrink:0;max-width:48%;text-align:right}.mark.fuzzy.soft{mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
+
+nav{flex-wrap:wrap}
+nav button{flex:1 1 43%}
+.summary-note{margin:12px 0 20px;padding:12px 14px;border-left:2px solid var(--sea);background:#121a19;font-size:.9rem;overflow-wrap:anywhere}
+.summary-note strong{color:var(--sea);font-variant-numeric:tabular-nums}
+.summary-note p{margin:5px 0 9px}
+.summary-note summary{cursor:pointer;color:var(--gold);padding:4px 0}
+.summary-note a{display:inline-block;margin-right:15px;padding:6px 0}

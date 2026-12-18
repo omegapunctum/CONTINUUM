@@ -1,0 +1,78 @@
+[
+  {
+    "subject": "dc4b7dde-e7b6-4a71-8bf2-0b7056266635",
+    "entry": "recrOgPC0vot999OS",
+    "start": 1194,
+    "end": 1260,
+    "scope": "От пожара 1194 года до освящения собора в 1260 году",
+    "note": "В старой сводке стоял 1252 год. Его основание не найдено. Основной корпус датируют 1194 — около 1230 года. Освящение в 1260 году показано отдельным событием. ЮНЕСКО указывает продолжительность реконструкции в 26 лет.",
+    "refs": [
+      {
+        "label": "Хронология собора",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
+        "label": "ЮНЕСКО",
+        "url": "https://whc.unesco.org/en/list/81/"
+      }
+    ]
+  },
+  {
+    "subject": "47080747-1fb1-4dff-aaa7-5d777ef079b2",
+    "entry": "recBtqlW8yNtyaAzo",
+    "start": 1248,
+    "end": 1473,
+    "scope": "От закладки собора до остановки работ на западном фасаде",
+    "note": "В 1473 году остановились работы на западном фасаде. Для основных работ мастерская указывает около 1520 года. В досье ЮНЕСКО для западной части приведён 1560 год. Кампания достройки датирована 1842–1880 годами.",
+    "refs": [
+      {
+        "label": "Фасад · 1473",
+        "url": "https://www.nanocathedral.eu/wp-content/uploads/2017/02/Nanocathedral-D1.4-Report-on-decay-phenomena-min.pdf#page=40"
+      },
+      {
+        "label": "Мастерская · ок. 1520",
+        "url": "https://www.koelner-dom.de/downloads/daten-zur-dombauhuette.pdf"
+      },
+      {
+        "label": "Досье · 1560",
+        "url": "https://whc.unesco.org/uploads/nominations/292bis.pdf#page=16"
+      },
+      {
+        "label": "История собора",
+        "url": "https://www.koelner-dom.de/erleben/geschichte"
+      }
+    ]
+  },
+  {
+    "subject": "e2a3b4c5-1238-4f91-b0d2-e3f4a5b6c7d8",
+    "entry": "recNADIXwzFgxn0sX",
+    "start": 118,
+    "end": 125,
+    "scope": "Работы при Адриане по датировке римского музея",
+    "note": "В прежней сводке стоял 128 год. Музей датирует восстановление при Адриане 118–125 годами. Л. Хетланд по кирпичным клеймам относит начало строительства примерно к 112–114 годам при Траяне, а завершение — примерно к 123–124 годам.",
+    "refs": [
+      {
+        "label": "Музей",
+        "url": "https://direzionemuseiroma.cultura.gov.it/pantheon/cenni-storici/"
+      },
+      {
+        "label": "Обзор исследования",
+        "url": "https://ajaonline.org/book-review/3535/"
+      }
+    ]
+  },
+  {
+    "subject": "44de5bf1-a716-46e6-8494-0e42ba5dab1c",
+    "entry": "recCyJWJuAvRvQi6z",
+    "start": 72,
+    "end": 82,
+    "scope": "Строительство и открытие амфитеатра Флавиев",
+    "note": "В прежней сводке стояли 70–80 годы. По данным археологического парка, строительство шло с 72 по 82 год. Тит открыл амфитеатр в 80 году, за два года до завершения работ при Домициане.",
+    "refs": [
+      {
+        "label": "Археологический парк · с. 2",
+        "url": "https://colosseo.it/sito/wp-content/uploads/2020/07/Carta-della-qualita-dei-servizi-Colosseo.pdf"
+      }
+    ]
+  }
+]

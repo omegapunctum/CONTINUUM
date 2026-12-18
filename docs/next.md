@@ -89,7 +89,7 @@ After adding Canterbury, type checking, lint, 25 tests and both builds passed. A
 
 The five-building overview now uses the same pinned packet as #12 for Amiens and Cologne. The original Amiens link remains valid. The local axis distinguishes a sourced interruption from a missing record and from slower construction. The shared ruler retains its medieval range. Collision rows use the projected intervals and symbol footprints. See [the review notes](reading-a-year.md) for scope and evidence.
 
-Node 22.16.0 passed type checking, lint, 29 tests and both builds. A temporary combination with #12 passed 36 tests and a production build. Chromium covered English at 1200 px, Russian at 390 px and Spanish at 320 px, the four records, the key, embedded year links, reopening a shared boundary and retaining all eight selectable symbols. Mobile input was emulated. Physical iOS testing and editorial resolution of the older 1473 value remain open.
+Node 22.16.0 passed type checking, lint, 29 tests and both builds. A temporary combination with #12 passed 36 tests and a production build. Chromium covered English at 1200 px, Russian at 390 px and Spanish at 320 px, the four records, the key, embedded year links, reopening a shared boundary and retaining all eight selectable symbols. Mobile input was emulated. Physical iOS testing remains open. See the 18 December review below for 1473.
 
 ## Comparing an editorial proposal
 
@@ -97,12 +97,14 @@ The [Cologne review](reading-a-year.md) keeps the foundation ceremony separate f
 
 Node 22.16.0 passed type checking, lint, 31 tests and production build. A temporary combination with #12 passed 43 tests, the root and Pages builds, and the review build. Browser checks at 320, 390 and 1200 px covered alignment, record switching, URL reload, dismissal, the ordinary view, the source link and the standalone comparison. Mobile input was emulated. The interactive comparison covers this staged event only. Automatic publication is disabled.
 
-## Architecture review across the linked inventory
+## Architecture review across the linked inventory · 18 December 2026
 
-The [preview](https://op-continuum-pr-11.onrender.com/review/) now covers all 33 linked subjects and 64 editorial records in the [checked inventory](https://github.com/omegapunctum/CONTINUUM/actions/runs/50088710403). Readers can inspect each source, filter to two qualified starts and open both staged comparisons. The illustrated reader retains its existing scope. The 1218 Amiens fire is a separate proposal alongside the Cologne ceremony. Both views keep the same year and extent. The seven-claim pilot and ordinary builds remain unchanged in coverage.
+The [preview](https://op-continuum-pr-11.onrender.com/review/) now uses the [checked inventory](https://github.com/omegapunctum/CONTINUUM/actions/runs/50091019414) of 33 subjects and 69 rows. The [four summary comparisons](https://op-continuum-pr-11.onrender.com/review/?filter=reviews) include separate evidence for the summary dates of Chartres, Cologne, the Roman Pantheon and the Colosseum. The reviewed notes in scripts/date-reviews.json are a manually curated snapshot of Features, the editorial records and their evidence on 18 December. They must be reviewed again if the summary fields change. The inventory checksum covers the timeline projection only.
 
-On Node 22.16.0, type checking, lint, 33 tests and the root, Pages and preview builds passed. A temporary combination with #12 passed 48 tests and all three builds. Chromium checks exercised all 64 selections, search, filters, source destinations, reload and both comparisons at 320, 390 and 1200 px with keyboard and emulated touch. Physical iOS, full historical review and availability of every external source remain unchecked. Airtable edits alone do not trigger deployment.
+In the proposed version the 1218 Amiens fire affects the previous cathedral. The main campaign still begins in 1220. In Cologne the ceremony on 15 August 1248 remains distinct from the period beginning in the same year. The 1600 reading shows the documented pause. The seven-claim pilot and ordinary builds retain their original scope.
 
-## Next task — Review the two staged events
+Local Node 24.24.0 type checking, lint, 34 tests, root, Pages and preview builds passed. Chromium checked all 69 entry IDs and source targets at desktop width, plus filters, search, shared links, both versions and the two timeline readings at 320, 390 and 1200 px. Physical iOS and historical verification of the full inventory remain open.
 
-Compare the Amiens fire with the later building campaign and the Cologne ceremony with its simultaneous construction interval. Keep the approved packet pinned until the editorial decision for each event.
+## Next task — Validate scope changes with the next Gothic cohort
+
+Extend the read-only comparison to the four source-backed summary fields before adding Saint-Denis and Reims. Keep promotion of the two staged events separate from inventory checks.

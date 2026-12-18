@@ -9,6 +9,7 @@ const element = (tag, text = '', className = '') => {
   return node;
 };
 const additions = new Set(data.additions.map(a => a.claim.id));
+const reviews = new Map(data.reviews.map(r => [r.subject,r]));
 const prior = new Set(data.baseline.flatMap(s => s.claims.map(c => c.id)));
 const qualified = row => !['Точно','Около','Век','К указанному году'].includes(row.from);
 const normalize = str => str.toLowerCase().replaceAll('ё','е');
@@ -77,9 +78,28 @@ function show(subject, match) {
     open.href = '../atlas/?lang=ru&object='+subject.id+'&year='+(preview ?? variant).start+(preview ? '&review=proposed' : '');
     card.append(open);
   }
+  const review = reviews.get(subject.id);
+  if (review) {
+    const note = element('section','','summary-note');
+    const details = element('details');
+    details.open = filter === 'reviews';
+    details.append(element('summary','Обоснование и источники'),element('p',review.note));
+    for (const ref of review.refs) {
+      const link = element('a',ref.label+' ↗');
+      link.href = ref.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      details.append(link);
+    }
+    note.append(element('strong','Сводка ARTEMIS · '+year(review.start)+' – '+year(review.end)),
+      element('p',review.scope),details);
+    card.append(note);
+  }
   card.append(panel,choices,detail);
   function select(row) {
     const url = new URL(location.href);
+    if (filter === 'all') url.searchParams.delete('filter');
+    else url.searchParams.set('filter',filter);
     url.searchParams.set('object',subject.id);
     url.searchParams.set('entry',row.id);
     history.replaceState(null,'',url);
@@ -101,14 +121,14 @@ function show(subject, match) {
     button.onclick = () => select(row);
     choices.append(button);
   }
-  select(match ?? preview ?? variant ?? rows[0]);
+  select(match ?? (filter === 'reviews' ? rows.find(r => r.id === review?.entry) : undefined) ?? preview ?? variant ?? rows[0]);
 }
 
 const params = new URL(location.href).searchParams;
 const subjects = data.subjects.sort((a,b) => a.name.localeCompare(b.name,'ru'));
 let selected = params.get('object') ?? subjects.find(s => s.entries.some(e => additions.has(e.id)))?.id;
-let filter = 'all';
 const filters = document.querySelectorAll('[data-filter]');
+let filter = Array.from(filters).find(b => b.dataset.filter === params.get('filter'))?.dataset.filter ?? 'all';
 const mobile = $('#mobile');
 const list = $('#list');
 const query = $('#query');
@@ -116,8 +136,11 @@ function render(initial = false) {
   const needle = normalize(query.value.trim());
   const matches = e => normalize([e.label,e.part,dates(e),e.from].join(' ')).includes(needle);
   const found = subjects.filter(s => (filter === 'all' ||
-    s.entries.some(e => filter === 'pending' ? additions.has(e.id) : qualified(e))) &&
-    (normalize(s.name).includes(needle) || s.entries.some(matches)));
+    (filter === 'reviews' ? reviews.has(s.id) :
+      s.entries.some(e => filter === 'pending' ? additions.has(e.id) : qualified(e)))) &&
+    (normalize(s.name).includes(needle) || s.entries.some(matches) ||
+      (reviews.has(s.id) && normalize([reviews.get(s.id).scope, reviews.get(s.id).note,
+        reviews.get(s.id).start, reviews.get(s.id).end].join(' ')).includes(needle))));
   $('#counts').textContent = 'Объекты · '+found.length+'　Записи · '+found.reduce((n,s) => n+s.entries.length,0);
   filters.forEach(b => b.setAttribute('aria-pressed',String(filter === b.dataset.filter)));
   list.replaceChildren();

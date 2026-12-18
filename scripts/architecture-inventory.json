@@ -140,7 +140,7 @@
         "to": null,
         "label": "Решение заказчиков",
         "part": "Проект загородного дома",
-        "url": "https://www.villa-savoye.fr/en/discover/history-of-the-villa-savoye"
+        "url": "https://www.villa-savoye.fr/content/download/9903048/file_fr/DP%20Natures%20int%C3%A9rieures%20HD.pdf?inLanguage=fre-FR&version=7#page=28"
       },
       {
         "id": "recWcstiig3TKkWZw",
@@ -151,7 +151,7 @@
         "to": "Точно",
         "label": "Строительство виллы",
         "part": "Вилла в Пуасси",
-        "url": "https://www.villa-savoye.fr/content/download/9824393/file/document-visite-villa-savoye-FR-2021.pdf?version=3"
+        "url": "https://www.villa-savoye.fr/content/download/9903048/file_fr/DP%20Natures%20int%C3%A9rieures%20HD.pdf?inLanguage=fre-FR&version=7#page=28"
       }
     ]
   },
@@ -292,6 +292,28 @@
         "label": "Возведение основного корпуса",
         "part": "Основной корпус капеллы",
         "url": "https://www.kings.cam.ac.uk/history-chapel"
+      },
+      {
+        "id": "recPznOtukYlVU7ID",
+        "kind": "event",
+        "start": 1508,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Возобновление масштабных работ",
+        "part": "Основной корпус капеллы",
+        "url": "https://www.kings.cam.ac.uk/history-chapel"
+      },
+      {
+        "id": "rec5pijmKZGunsCUd",
+        "kind": "period",
+        "start": 1515,
+        "end": 1531,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Остекление капеллы",
+        "part": "Окна капеллы",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1139003"
       }
     ]
   },
@@ -434,6 +456,17 @@
         "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
       },
       {
+        "id": "reczWrwCjhWpHGBZ9",
+        "kind": "period",
+        "start": 1424,
+        "end": 1434,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство башни",
+        "part": "Юго-западная башня",
+        "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
+      },
+      {
         "id": "recQAEu2o8yYMjuDE",
         "kind": "period",
         "start": 1494,
@@ -442,6 +475,17 @@
         "to": "Точно",
         "label": "Строительство башни",
         "part": "Центральная башня",
+        "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
+      },
+      {
+        "id": "recHdyVjlCUArotsj",
+        "kind": "period",
+        "start": 1832,
+        "end": 1841,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Возведение башни по образцу юго-западной",
+        "part": "Северо-западная башня",
         "url": "https://heritage.kent.gov.uk/Designation/DKE11095"
       }
     ]
@@ -727,6 +771,17 @@
     "name": "Шартрский собор",
     "entries": [
       {
+        "id": "recnIb7G1X7qN84bI",
+        "kind": "period",
+        "start": 1145,
+        "end": 1155,
+        "from": "Точно",
+        "to": "Около",
+        "label": "Создание скульптурного портала",
+        "part": "Королевский портал западного фасада",
+        "url": "https://www.cathedrale-chartres.org/cathedrale/monument/lhistoire/les-grandes-dates/"
+      },
+      {
         "id": "recrOgPC0vot999OS",
         "kind": "period",
         "start": 1194,
@@ -841,7 +896,7 @@
         "to": null,
         "label": "Возведение зиккурата · приблизительная датировка",
         "part": "Первоначальный зиккурат Ур-Намму",
-        "url": "https://smarthistory.org/ziggurat-of-ur/"
+        "url": "https://collections.penn.museum/collections/videos/video/1090"
       }
     ]
   },

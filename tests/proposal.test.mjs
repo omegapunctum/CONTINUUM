@@ -51,7 +51,7 @@ test('the preview snapshot covers the pilot and both additions exactly once', as
   const changes = previewData({ CONTINUUM_REVIEW:'1' });
   const { subjects, baseline } = inventoryData(changes);
   assert.equal(subjects.length,33);
-  assert.equal(new Set(subjects.flatMap(s => s.entries.map(e => e.id))).size,64);
+  assert.equal(new Set(subjects.flatMap(s => s.entries.map(e => e.id))).size,69);
   for (const subject of baseline) {
     const expected = [...subject.claims,...changes.filter(a => a.subject_id === subject.id).map(a => a.claim)];
     const rows = subjects.find(s => s.id === subject.id).entries;
@@ -63,4 +63,24 @@ test('the preview snapshot covers the pilot and both additions exactly once', as
     }
   }
   assert.throws(() => inventoryData([{...changes[0],claim:{...changes[0].claim,start:1200}}]));
+});
+
+test('editorial summaries retain separate scopes, sources and timeline dates', async () => {
+  const { inventoryData, checkReviews } = await import('../scripts/preview-data.mjs');
+  const { subjects, reviews } = inventoryData(previewData({ CONTINUUM_REVIEW:'1' }));
+  assert.equal(reviews.length,4);
+  const pairs = reviews.map(r => {
+    const entry = subjects.find(o => o.id === r.subject).entries.find(e => e.id === r.entry);
+    return [r.start, r.end, entry.start, entry.end, entry.to];
+  });
+  assert.deepEqual(pairs, [
+    [1194,1260,1194,1230,'Около'], [1248,1473,1248,1520,'Около'],
+    [118,125,118,125,'Точно'], [72,82,72,82,'Точно'],
+  ]);
+  const [a,b] = reviews;
+  for (const patch of [{entry:b.entry},{start:0},{end:1100},{refs:[]},
+    {refs:[{label:'Bad URL',url:'javascript:alert(1)'}]}]) {
+    assert.throws(() => checkReviews([{...a,...patch}],subjects));
+  }
+  assert.throws(() => checkReviews([a,a],subjects));
 });
