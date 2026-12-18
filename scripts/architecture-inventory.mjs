@@ -67,3 +67,34 @@ export function compareInventory(baseline, latest) {
     qualified:rows.filter(c => issue(c) === 'qualified').length,
     digest:checksum(latest) };
 }
+
+// Compare legacy card content independently of claim dates. A summary can
+// legitimately end at a dedication or at the interruption of one facade.
+export const summaryFields = ['date_start','date_end','title_short','description'];
+
+export function summaryDigests(features) {
+  const result = {};
+  // Keep the original value for hashing. ARTEMIS can also carry full dates
+  // or an absent end. Never turn a missing end into an ongoing interval.
+  const year = value => {
+    const m = typeof value === 'string' && /^(-?\d{4})(?:-\d{2}-\d{2})?$/.exec(value);
+    return m && validYear(Number(m[1])) ? Number(m[1]) : null;
+  };
+  for (const {fields:f} of features) {
+    if (!uuid.test(f.id) || Object.hasOwn(result,f.id)) throw new Error('Invalid summary identity');
+    const start = year(f.date_start), end = year(f.date_end);
+    if (start === null || (f.date_end != null && (end === null || start > end)))
+      throw new Error('Invalid summary dates');
+    if ([f.title_short,f.description].some(v => v != null && typeof v !== 'string'))
+      throw new Error('Invalid summary text');
+    result[f.id] = checksum(summaryFields.map(field => f[field] ?? null));
+  }
+  return Object.fromEntries(Object.entries(result).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0));
+}
+
+export function changedSummaries(expected, features) {
+  const actual = summaryDigests(features);
+  // Report only IDs already in the reviewed set. Added subjects are caught
+  // separately by the reciprocal inventory comparison.
+  return Object.keys(expected).filter(id => expected[id] !== actual[id]);
+}

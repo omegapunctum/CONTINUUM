@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { inventory, compareInventory, table } from '../scripts/architecture-inventory.mjs';
+import { inventory, compareInventory, table, summaryDigests, changedSummaries, summaryFields } from '../scripts/architecture-inventory.mjs';
 import { scan } from '../scripts/check-inventory.mjs';
 import snapshot from '../scripts/architecture-inventory.json' with {type:'json'};
 
+import summaries from '../scripts/architecture-inventory.summaries.json' with {type:'json'};
+
 const key = 'rec00000000000001';
-const host = {id:key,fields:{id:'00000000-0000-0000-0000-000000000001',name_ru:'Fixture',
+const host = {id:key,fields:{id:'00000000-0000-0000-0000-000000000001',name_ru:'Fixture',date_start:'-0001',date_end:'0001',
   [table]:['rec00000000000002','rec00000000000003']}};
 const rows = host.fields[table].map((id,i)=>({id,fields:{
   'Объект ARTEMIS':[key], 'Объект работ':'Fixture', 'Смысл датировки':'Test',
@@ -40,7 +42,10 @@ test('paged read follows offsets and reads only linked Features',async()=>{
     assert.equal(params.method,'GET');
     assert.equal(params.redirect,'error');
     if(pages.length===2) assert.equal(url.searchParams.get('offset'),'next');
-    if(pages.length===1) assert.match(url.searchParams.get('filterByFormula'),/rec00000000000001/);
+    if(pages.length===1) {
+      assert.match(url.searchParams.get('filterByFormula'),/rec00000000000001/);
+      for (const field of summaryFields) assert.ok(url.searchParams.getAll('fields[]').includes(field));
+    }
     return Response.json(pages.shift());
   },async()=>{});
   assert.equal(result.records,2);
@@ -60,4 +65,25 @@ test('Gothic records keep an approximate portal end, two distinct towers and a d
   const glass = entry('rec5pijmKZGunsCUd');
   assert.deepEqual([glass.kind,glass.start,glass.end],['period',1515,1531]);
   assert.equal(entry('recM233T9Bk8Y15xz').to,'К указанному году');
+});
+
+test('the summary guard covers the same subjects, independently of chronology',()=>{
+  assert.deepEqual(Object.keys(summaries).sort(),snapshot.map(s=>s.id).sort());
+  const second = {fields:{...host.fields,id:'00000000-0000-0000-0000-000000000002',date_start:'0072',date_end:'0082'}};
+  const reference = summaryDigests([host,second]);
+  assert.deepEqual(changedSummaries(reference,[second,host]),[]);
+  for (const patch of [{date_start:'0070'},{date_end:'0080'},{date_end:null},{date_start:'0072-05-01'},{title_short:'changed'},{description:'changed'}]) {
+    const changed = {fields:{...second.fields,...patch}};
+    assert.deepEqual(changedSummaries(reference,[host,changed]),[second.fields.id]);
+  }
+  assert.deepEqual(changedSummaries(reference,[host]),[second.fields.id]);
+  assert.deepEqual(changedSummaries(reference,[host,{fields:{...second.fields,other:'ignored'}}]),[]);
+});
+
+test('reject invalid or duplicated summary data without logging field values',()=>{
+  for (const patch of [{date_start:'0000'},{date_start:'-0000'},{date_end:'-0002'},
+    {date_end:'unknown'},{description:{value:'private'}}]) {
+    assert.throws(()=>summaryDigests([{fields:{...host.fields,...patch}}]),/^Error: Invalid summary (dates|text)$/);
+  }
+  assert.throws(()=>summaryDigests([host,host]),/identity/);
 });

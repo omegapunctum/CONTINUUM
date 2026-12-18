@@ -43,7 +43,7 @@ On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium 
 
 ## KB-08 · Shared architecture snapshot
 
-The [pilot](architecture-pilot.md) now tracks the three current Features records and seven dated claims. Amiens uses its shared UUID. Cologne retains the documented hiatus and the legacy summary discrepancy remains open. The Maison Carrée evidence preserves three accounts, including an unknown upper year. Map and timeline exports are independently reproducible from the pinned input. The read-only comparison now checks reviewed fields against Airtable without changing the export. On 14 December the connector returned all ten expected rows and the comparison matched the pinned release. Node 22.16.0 passed type checking, lint, 20 tests and the production build. These checks do not prove GitHub secret access.
+The [pilot](architecture-pilot.md) now tracks the three current Features records and seven dated claims. Amiens uses its shared UUID. Cologne retains the documented hiatus and the 1473 summary applies to the west front. The Maison Carrée evidence preserves three accounts, including an unknown upper year. Map and timeline exports are independently reproducible from the pinned input. The read-only comparison now checks reviewed fields against Airtable without changing the export. On 14 December the connector returned all ten expected rows and the comparison matched the pinned release. Node 22.16.0 passed type checking, lint, 20 tests and the production build. These checks do not prove GitHub secret access.
 
 Type checking, lint, 17 tests, the root build and the Pages build passed on Node 22.16.0. Chromium checks covered both Amiens entries, the source link and return to the same ruler at 320, 390 and 1200 px. Touch was emulated.
 
@@ -61,6 +61,10 @@ The site prototype's Chartres symbol and a flat-towered Amiens variant identify 
 
 Type checking, lint, 13 tests and both static builds passed. Chromium checks at 320, 390 and 1200 px covered symbol loading, stable interval positions when toggling emphasis, both building cards, return to the same range, and the synthetic demo. Desktop hover and emulated touch were checked. Physical iOS testing remains open.
 
-## Next task — Compare architecture and art on the same ruler
+## Summary comparison · 18 December 2026
 
-Reconcile the existing Chartres west rose integration PR with the illustrated overview. Verify that each layer retains its own date semantics and opens the correct object.
+All 33 linked Features now have an independent fingerprint for the start and end strings, short title and description. The 69 timeline rows retain their existing digest. Replaying the prior and current Airtable reads returned four changed summaries and then zero, with no timeline differences. Type checking, lint, 31 tests and the production build passed locally on Node 24.24.0. The comparison detects edits but cannot establish historical correctness. No reader release changed.
+
+## Next task — Review the next Gothic cohort
+
+Check Saint-Denis and Reims against existing object IDs and first-party sources. Separate dated sections, consecrations and later rebuilding before proposing an inventory change.
