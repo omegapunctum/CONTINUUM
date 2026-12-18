@@ -17,6 +17,10 @@ Open the address printed by Vite. You can also open `/atlas` directly and follow
 
 ## Read the timeline
 
+Hover over a symbol or focus it with Tab to preview its name, date, role and available classification. Click the symbol, press Enter or Space, or use the details button. Touch pins the preview first. Close the card with the close button, Escape or Back after opening it from the atlas. The selection remains visible and can be cleared separately.
+
+Choose Gothic to emphasize its family. Its three branches share a fixed row, with a selector on narrow screens. A branch reduces the other known family to a point. Zooming out to the full extent turns all eight objects into selectable points. The key beside each local axis explains only the marks in that view.
+
 Over the atlas, scroll or drag horizontally through time. Use Ctrl/Command + wheel to zoom around the pointer. On touchscreens, swipe to pan and pinch to zoom. The four buttons under the ruler also work with a keyboard. Closing a building card returns to the current atlas range.
 
 The default atlas compares the main structural campaigns on one ruler. The earliest is the east end of Canterbury Cathedral (1175–1184). King’s College Chapel starts in 1446. Cologne’s medieval campaign extends to around 1520. Its later completion remains on the object axis. Select a building to inspect its own records, including the fire at Chartres or the roof frame at Amiens. The card links each record to its published source. Both views share the same records and dating. The Chartres card reads six claims from a pinned ARTEMIS snapshot. The fire and consecration retain day precision. Select the paired strokes at the north spire to compare both sourced periods. A labeled break folds the gap between displayed records.

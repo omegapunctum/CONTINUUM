@@ -5,6 +5,11 @@ export type { Language } from './domain/time';
 export const LanguageContext = createContext<Language>('en');
 
 const messages: Record<string, [string, string]> = {
+  'Романика': ['Romanesque', 'Románico'],
+  'Стиль не указан': ['Style unspecified', 'Estilo sin especificar'],
+  'Закрыть просмотр': ['Close preview', 'Cerrar vista previa'],
+  'Условные обозначения': ['Timeline key', 'Leyenda'],
+  'Изменение здания': ['Alteration', 'Modificación del edificio'],
   'Kölner Dombauhütte · с. 1': ['Kölner Dombauhütte · p. 1', 'Kölner Dombauhütte · pág. 1'],
   'Сравнение версий': ['Compare versions', 'Comparar versiones'],
   'Сейчас': ['Current', 'Actual'],

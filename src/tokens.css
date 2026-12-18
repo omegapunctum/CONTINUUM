@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --canvas: #000;
+  --surface: #141414;
+  --raised: #1d1d1d;
+  --rule: #303030;
+  --control: #777;
+  --primary: #f0f0f0;
+  --quiet: #b3b3b3;
+  --muted: #909090;
+  --focus: #d7e2ec;
+  --gold: #cfb99b;
+  --phase: var(--quiet);
+  --change: #adc5d4;
+  --pause: var(--muted);
+  --event: var(--primary);
+  --uncertainty: var(--muted);
+  --fast: 120ms;
+  --normal: 200ms;
+  --panel: 260ms;
+  --ease: cubic-bezier(.2,0,0,1);
+  --target: 44px;
+  --gap: 16px;
+  --radius: 8px;
+  --ui: Inter, system-ui, sans-serif;
+  background: var(--canvas);
+  color: var(--primary);
+  font: 100%/1.5 var(--ui);
+  font-variant-numeric: tabular-nums;
+}

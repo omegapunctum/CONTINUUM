@@ -19,7 +19,7 @@ export const canterbury: Building = {
       dating: { kind: 'event', when: { year: 1174, precision: 'exact' } },
       source: { url: 'https://learning.canterbury-cathedral.org/how-did-they-build-that/building-the-cathedral/',
         locator: 'Canterbury Cathedral · 1174', originalDate: '1174' } },
-    { id: 'recJrQLh2ovbajINe', label: 'Перестройка нефа', dating: period(1378, 1410),
+    { id: 'recJrQLh2ovbajINe', label: 'Перестройка нефа', role: 'remodelling', dating: period(1378, 1410),
       source: { url: register, locator: 'Kent · DKE11095 · Nave', originalDate: '1378–1410' } },
     { id: towerClaim + '-archive', evidenceGroup: towerClaim, label: 'Начало работ над башней Белл-Гарри',
       dating: { kind: 'window', earliest: 1491, latest: 1492 },

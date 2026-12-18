@@ -1,7 +1,12 @@
 import type { TimelineEntry } from './records.ts';
 
+export function isAlteration(entry: TimelineEntry) {
+  return entry.claimId === 'gothic-rebuild' || entry.role === 'remodelling';
+}
+
 export const keyLabels = {
   period: 'Период работ',
+  change: 'Изменение здания',
   event: 'Событие',
   circa: 'Примерная дата события',
   by: 'Завершено к указанному году',
@@ -23,9 +28,10 @@ export type SymbolKind = keyof typeof keyLabels;
 
 export function timelineKey(entries: readonly TimelineEntry[], folded: boolean, linkedArt: boolean, showYear = false) {
   const keys = new Set<SymbolKind>();
-  for (const { dating, otherAccounts, role } of entries) {
+  for (const entry of entries) {
+    const { dating, otherAccounts, role } = entry;
     if (dating.kind === 'period') {
-      keys.add(role === 'construction_hiatus' ? 'hiatus' : role === 'slowdown' ? 'slow' : 'period');
+      keys.add(isAlteration(entry) ? 'change' : role === 'construction_hiatus' ? 'hiatus' : role === 'slowdown' ? 'slow' : 'period');
       if (dating.end.precision === 'by') keys.add('by');
       if (dating.start.precision === 'circa') keys.add('start');
       if (dating.end.precision === 'circa') keys.add('end');

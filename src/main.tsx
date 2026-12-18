@@ -28,7 +28,7 @@ function Reader({ change }: { change: (language: Language) => void }) {
   }, [title, language]);
   return <>
     <header className={isAtlas ? undefined : 'welcome-header'}>
-      <a className="brand" href={home + suffix} aria-label={'CONTINUUM · ' + t('На главную')}>CONTINUUM</a>
+      {isAtlas && <a className="brand" href={home + suffix} aria-label={'CONTINUUM · ' + t('На главную')}>CONTINUUM</a>}
       <select aria-label={t('Язык')} value={language} onChange={event => change(event.target.value as Language)}>
         <option value="en" lang="en">English</option>
         <option value="ru" lang="ru">Русский</option>
@@ -37,6 +37,13 @@ function Reader({ change }: { change: (language: Language) => void }) {
     </header>
     {isAtlas ? <Atlas demo={path === 'atlas/demo'} /> : <main className="welcome">
       {path === '' ? <div>
+        <svg className="time-field" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 17 }, (_, i) => {
+            const y = 48 + i * 9;
+            const bend = 80 - i * 9;
+            return <path key={i} d={`M -100 ${y} Q 70 ${y - bend} 240 ${y} T 580 ${y} T 920 ${y} T 1260 ${y} T 1600 ${y}`} />;
+          })}
+        </svg>
         <h1>CONTINUUM</h1>
         <p>{t('Исследуйте мир на общей шкале времени.')}</p>
         <a className="enter" href={home + 'atlas/' + suffix}>{t('Войти в атлас')}</a>

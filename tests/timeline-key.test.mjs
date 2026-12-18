@@ -8,7 +8,7 @@ import { timelineKey } from '../src/atlas/timelineKey.ts';
 test('Chartres explains the folded gap, alternate starts, approximate dates and linked artwork once', () => {
   const { entries } = chartresWithWestRose;
   const keys = timelineKey(entries, localRanges(entries).length > 1, true);
-  assert.deepEqual(keys, ['period', 'event', 'circa', 'end', 'disputed', 'gap', 'connector', 'selected']);
+  assert.deepEqual(keys, ['period', 'change', 'event', 'circa', 'end', 'disputed', 'gap', 'connector', 'selected']);
   assert.deepEqual(timelineKey([...entries].reverse(), true, true), keys);
 });
 

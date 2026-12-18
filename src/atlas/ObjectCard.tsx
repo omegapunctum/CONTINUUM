@@ -1,9 +1,10 @@
 import { useLanguage } from '../language';
-import { Fragment, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { describeDating } from '../domain/dating';
 import { localRanges } from './localRanges';
 import { formatYear } from '../domain/time';
 import { entryDate, type Building, type Artwork, type TimelineEntry } from './records';
+import { isAlteration } from './timelineKey';
 import { TimelineKey } from './TimelineKey';
 import { art } from './artView';
 import { parseYear, readYear, yearStops } from './yearReading';
@@ -17,10 +18,10 @@ function canExplore(object: Building) {
   return !('medium' in object) && object.entries.length > 1 && !!object.entries[0].source;
 }
 
-export function ObjectCard({ object, related, initialEntry, opener, styleOf, preview }: {
+export function ObjectCard({ object, related, initialEntry, onDismiss, styleOf, preview }: {
   preview?: Building['entries'];
   styleOf: (object: Building | Artwork, entry?: TimelineEntry) => Style;
-  opener: RefObject<HTMLButtonElement | null>;
+  onDismiss: () => void;
   object: Building | Artwork; related?: Building | Artwork; initialEntry: TimelineEntry;
 }) {
   const { language, t } = useLanguage();
@@ -47,6 +48,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
   const isArtwork = 'medium' in current;
   const next = current === object ? related : object;
   const artEntries = !isArtwork && next && 'medium' in next ? next.entries : undefined;
+  const [hint, setHint] = useState<TimelineEntry>();
   const titleId = useId();
   const detailsId = useId();
   const ranges = localRanges(axis);
@@ -89,39 +91,16 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
   }
 
   useLayoutEffect(() => {
-    if (initialYear !== undefined && !dialog.current?.open) {
-      opener.current?.focus({ preventScroll: true });
-      dialog.current?.showModal();
-    }
-  }, [initialYear, opener]);
+    if (initialYear === undefined && supportsYears) updateLink(object, year, initialEntry);
+    dialog.current?.showModal();
+  }, []);
 
   useLayoutEffect(() => {
-    if (dialog.current?.open) heading.current?.focus({ preventScroll: true });
+    heading.current?.focus({ preventScroll: true });
   }, [current]);
 
-  function open() {
-    setCurrent(object);
-    const value = describeDating(initialEntry.dating).first;
-    setSelection({ year: value, preferred: initialEntry });
-    if (supportsYears) updateLink(object, value, initialEntry);
-    // Let the native dialog restore focus synchronously, including on a second tap.
-    opener.current?.focus({ preventScroll: true });
-    dialog.current?.showModal();
-  }
-
-  return <>
-    <button className="card-opener" type="button" aria-haspopup="dialog" ref={opener} onClick={open}>
-      {t('medium' in object ? 'О произведении' : 'О здании')} <span aria-hidden="true">↗</span>
-    </button>
-    <dialog className="object-card" ref={dialog} aria-labelledby={titleId} onClose={() => {
-      updateLink(object);
-      if (mode) {
-        setMode(null);
-        const url = new URL(location.href);
-        url.searchParams.delete('review');
-        history.replaceState(history.state, '', url);
-      }
-    }}>
+  return (
+    <dialog className="object-card" ref={dialog} aria-labelledby={titleId} onClose={onDismiss}>
       <div className="card-heading">
         <h2 id={titleId} ref={heading} tabIndex={-1}>{t(current.label)}</h2>
         <button type="button" className="close-card" aria-label={t('Закрыть карточку')}
@@ -142,6 +121,10 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
         updateLink(current, value);
       }} />}
       {!singleYear && <div className="object-axis" role="group" aria-label={t(isArtwork ? 'Хронология произведения' : 'Хронология здания')}>
+        {hint && entries.includes(hint) && <div className="local-hint" aria-hidden="true">
+          <strong>{entryDate(hint, language)}</strong> · {t(markLabel(hint))}
+          <div>{t(hint.label)}</div>
+        </div>}
         <div className={['local-ranges', (ranges.length > 1 || (explore && axis.some(e => e.dating.kind === 'event'))) && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break" data-in-gap={year > ranges[index - 1][1] && year < from}
@@ -157,7 +140,7 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
                 <TimelineMark key={entry.id} item={entry}
                   range={[from, to]}
                   selected={active?.id === entry.id} detailsId={detailsId}
-                  compact artRow={artEntries?.includes(entry)} onSelect={() => select(entry)} />)}
+                  compact artRow={artEntries?.includes(entry)} onHint={setHint} onSelect={() => { setHint(undefined); select(entry); }} />)}
             </div>
           </Fragment>)}
         </div>
@@ -166,12 +149,14 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
           <span>{axisYear(last)}</span>
         </div>
       </div>}
+      {!singleYear && <TimelineKey key={current.id} active={active} showYear={explore} entries={entries}
+        folded={ranges.length > 1} linkedArt={Boolean(artEntries)} />}
       <div className="object-detail" id={detailsId} aria-live="polite" aria-atomic="true">
         {active ? <>
-        {active.role !== 'construction_hiatus' && <p>{t(explore && active.dating.kind === 'period' && active.role !== 'slowdown'
+        {active.role !== 'construction_hiatus' && <p>{t(explore && !isAlteration(active) && active.dating.kind === 'period' && active.role !== 'slowdown'
           ? 'Период на шкале' : markLabel(active))}</p>}
         <h3>{t(active.label)}</h3>
-        {accounts.length > 1 ? <p>{t('Источники расходятся в годе начала работ.')}</p>
+        {accounts.length > 1 ? <p>≠ {t('Источники расходятся в годе начала работ.')}</p>
           : (!explore || entryDate(active, language) !== String(year)) && <p>{entryDate(active, language)}</p>}
         {active.role === 'attested_in_use' && <p className="reading-note">{t('Запись не устанавливает дату завершения собора.')}</p>}
         </> : <>
@@ -187,8 +172,6 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
         </a>
       </div>)}
       {explore && <YearContext reading={reading} onSelect={select} />}
-      {!singleYear && <TimelineKey key={current.id} active={active} showYear={explore} entries={entries}
-        folded={ranges.length > 1} linkedArt={Boolean(artEntries)} />}
       {next && <button className="related-object" type="button" onClick={() => {
         // The artwork and its host share the installation entry.
         const shared = next.entries.find(entry => current.entries.includes(entry));
@@ -196,5 +179,5 @@ export function ObjectCard({ object, related, initialEntry, opener, styleOf, pre
         setCurrent(next);
       }}>{t(isArtwork ? 'К собору' : 'К витражу')} · {t(next.label)}</button>}
     </dialog>
-  </>;
+  );
 }

@@ -45,12 +45,6 @@ On Node 22.16.0, type checking, lint, 13 tests and both builds passed. Chromium 
 
 The root build now includes static entries for the welcome page, atlas and demo. The GitHub Pages build uses the same generator with the repository base path.
 
-## Gothic overview
-
-The site prototype's Chartres symbol and a flat-towered Amiens variant identify the two campaigns. Both are schematic building identifiers. The line beneath each symbol retains the visible work interval. The centered Gothic heading toggles emphasis for this shared style. Hover and keyboard focus reveal the caption. Selection opens the existing reader flow on touch and desktop.
-
-Type checking, lint, 13 tests and both static builds passed. Chromium checks at 320, 390 and 1200 px covered symbol loading, stable interval positions when toggling emphasis, both building cards, return to the same range, and the synthetic demo. Desktop hover and emulated touch were checked. Physical iOS testing remains open.
-
 ## Chartres west rose review
 
 PR #11 integrates the artwork with the Gothic overview from #14. Both cathedrals and the rose share one ruler. The approximate installation is one sourced event shared with Chartres, alongside its six imported claims. The rose card shows a single qualified date. Following the link to the cathedral selects the same installation on its folded chronology.
@@ -105,6 +99,32 @@ In the proposed version the 1218 Amiens fire affects the previous cathedral. The
 
 Local Node 24.24.0 type checking, lint, 34 tests, root, Pages and preview builds passed. Chromium checked all 69 entry IDs and source targets at desktop width, plus filters, search, shared links, both versions and the two timeline readings at 320, 390 and 1200 px. A temporary local combination of the preview and the inventory scripts from #12 passed 52 tests and all three builds. Physical iOS and historical verification of the full inventory remain open.
 
-## Next task — Validate scope changes with the next Gothic cohort
+## Design system v0.3 · 18 December 2026
 
-Prepare the source review for Saint-Denis and Reims. Check which dated campaigns a card can summarize without implying continuous construction, then compare the evidence with the existing Gothic set. Promotion of the two staged events remains a separate decision.
+Compared the 623eb2a reader at 1440 and 390 CSS pixels with the interaction requirements. The old caption sat at the center of the whole row. Opening a card required an extra selection and the family selector shifted the tracks vertically. The preview now follows the anchor, supports mouse, focus and touch, and docks below the canvas on phones with enough space. The native dialog restores the selection after Back, Escape or closing. The intro uses a finite wave transition and supports reduced motion.
+
+The preview uses the same [69-row editorial inventory](https://github.com/omegapunctum/CONTINUUM/actions/runs/50344233065) as cbe4261 in #12. All 33 subjects are available to editors. The illustrated reader retains the five buildings and three artworks. No release packet or Airtable changes.
+
+| Check | Evidence |
+| --- | --- |
+| INT-01, INT-03 | Chromium exercised pointer transfer into the preview, a one-click desktop open, touch preview and explicit open, keyboard and focus return. |
+| INT-05, INT-06 | The same eight marks retain their positions under family and branch focus. The manuscript becomes a selectable dot. The neutral fresco remains visible. Strict exclusion filters are outside this slice. |
+| INT-08, INT-09 | The Chartres fire center and rebuilding start align within one pixel. The key distinguishes alterations from construction. Canterbury shows a hatched start window. Separate claims retain their sources. |
+| INT-11, INT-12 | Checked 320, 390, 768, 1024 and 1440 px, 844 × 390 landscape, plus a 640 px view at 200% root text size. On a 320 × 568 view all art marks fit above the ruler. Muted text on the raised surface measures 5.28 to 1. This is a token check, not an exhaustive audit. |
+| INT-13 | Node 22.16.0 passed type checking, lint, 36 tests, root, Pages and preview builds. A temporary combination with #12 passed 54 tests and all three builds. Touch was emulated. Physical iOS, full browser zoom, and usability with readers remain unverified. |
+
+Promotion of the two staged events remains a separate decision.
+
+## Gothic overview
+
+The site prototype's Chartres symbol and a flat-towered Amiens variant identify the two campaigns. Both are schematic building identifiers. The line beneath each symbol retains the visible work interval. The centered Gothic heading toggles emphasis for this shared style. Hover and keyboard focus reveal the caption. Selection opens the existing reader flow on touch and desktop.
+
+Type checking, lint, 13 tests and both static builds passed. Chromium checks at 320, 390 and 1200 px covered symbol loading, stable interval positions when toggling emphasis, both building cards, return to the same range, and the synthetic demo. Desktop hover and emulated touch were checked. Physical iOS testing remains open.
+
+## Summary comparison · 18 December 2026
+
+All 33 linked Features now have an independent fingerprint for the start and end strings, short title and description. The 69 timeline rows retain their existing digest. Replaying the prior and current Airtable reads returned four changed summaries and then zero, with no timeline differences. Type checking, lint, 31 tests and the production build passed locally on Node 24.24.0. The comparison detects edits but cannot establish historical correctness. No reader release changed.
+
+## Next task — Review the next Gothic cohort
+
+Check Saint-Denis and Reims against existing object IDs and first-party sources. Separate dated sections, consecrations and later rebuilding before proposing an inventory change.

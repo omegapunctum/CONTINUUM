@@ -1,5 +1,5 @@
 import { useLanguage } from '../language';
-import { useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { formatYear, yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
 import { cologne } from './cologne';
@@ -12,6 +12,8 @@ import chapelSymbol from './symbols/kings.svg';
 import { amiens } from './amiens';
 import { chartresWithWestRose, westRose } from './westRose';
 import { withEvents } from './proposal';
+import { EntityPreview } from './EntityPreview';
+import { usePreview } from './usePreview';
 import { ObjectCard } from './ObjectCard';
 import { TimelineMark, kindLabels } from './TimelineMark';
 import { examples, gallery } from './example';
@@ -70,9 +72,15 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
     const match = overview.find(row => row.object.id === id);
     return match && overviewEntry(match.object);
   });
-  const opener = useRef<HTMLButtonElement>(null);
+  const [detail, setDetail] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return !demo && !!active && (params.has('year') || params.get('detail') === '1');
+  });
+  const pointer = useRef('');
+  const preview = usePreview();
   const [focus, setFocus] = useState(() => demo ? null : parseFocus(new URLSearchParams(location.search).get('style')));
   function changeStyle(value: Focus) {
+    preview.hide();
     setFocus(value);
     const url = new URL(location.href);
     if (value) url.searchParams.set('style', value);
@@ -85,31 +93,99 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
   const related = object === westRose ? chartresWithWestRose
     : object?.id === westRose.hostId ? westRose : undefined;
   const { plot, width, range, step } = useAtlasNavigation(initialRange, bounds);
-  const ticks = rulerYears(range, width);
+  const picked = preview.peek ?? active;
+  const shown = overview.find(row => overviewEntry(row.object) === picked)?.object;
+
+  function select(subject: typeof overview[number]['object'], expand: boolean) {
+    preview.hide();
+    setActive(overviewEntry(subject));
+    const url = new URL(location.href);
+    url.searchParams.set('object', subject.id);
+    for (const key of ['year','entry','review','detail']) url.searchParams.delete(key);
+    history.replaceState(null, '', url);
+    if (expand) {
+      url.searchParams.set('detail','1');
+      history.pushState({ card: true }, '', url);
+      setDetail(true);
+    }
+  }
+
+  function restore() {
+    const anchor = plot.current?.querySelector<HTMLButtonElement>('.illustrated[aria-pressed=true]');
+    anchor?.focus({ preventScroll:true });
+    preview.hide();
+  }
+
+  const previousDetail = useRef(detail);
+  useLayoutEffect(() => {
+    // The modal keeps the background inert until React has removed it.
+    if (previousDetail.current && !detail) restore();
+    previousDetail.current = detail;
+  }, [detail]);
+
+  function dismiss() {
+    if (preview.peek && preview.peek !== active) { preview.hide(); return; }
+    restore();
+    setActive(undefined);
+    const url = new URL(location.href);
+    url.searchParams.delete('object');
+    history.replaceState(null, '', url);
+  }
+
+  useEffect(() => {
+    function back() {
+      const params = new URLSearchParams(location.search);
+      const expanded = params.get('detail') === '1' || params.has('year');
+      setDetail(expanded);
+      if (expanded) {
+        const subject = overview.find(row => row.object.id === params.get('object'));
+        if (subject) setActive(overviewEntry(subject.object));
+      }
+      setFocus(parseFocus(params.get('style')));
+    }
+    function key(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !demo && !detail && picked) dismiss();
+    }
+    window.addEventListener('popstate', back);
+    window.addEventListener('keydown', key);
+    return () => {
+      window.removeEventListener('popstate', back);
+      window.removeEventListener('keydown', key);
+    };
+  });
+
+  function closeCard() {
+    if (!demo && history.state?.card) history.back();
+    else {
+      const url = new URL(location.href);
+      for (const key of ['year','entry','review','detail']) url.searchParams.delete(key);
+      if (object && !demo) url.searchParams.set('object', object.id);
+      history.replaceState(null, '', url);
+      setDetail(false);
+    }
+  }
+  const ticks = rulerYears(range, width, demo || width > 640 ? 96 : 56);
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const span = range[1] - range[0];
 
+  const zoomedOut = span >= bounds[1] - bounds[0] - .01;
   const placement = campaignRows(architecture.map(row => overviewEntry(row.object).dating), range, width);
   function renderObject({ object: subject, symbol }: typeof overview[number], slot?: number) {
     const item = overviewEntry(subject);
     const tone = emphasis(overviewStyle(subject), focus);
-    function select() {
-      if (active === item) {
-        opener.current?.click();
-        return;
-      }
-      setActive(item);
-      const url = new URL(location.href);
-      url.searchParams.set('object', subject.id);
-      url.searchParams.delete('year');
-      url.searchParams.delete('entry');
-      url.searchParams.delete('review');
-      history.replaceState(history.state, '', url);
-    }
-    return <div key={subject.id} className="track" style={slot === undefined ? undefined : { gridRow: 3 + slot }} data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone}>
-      <TimelineMark symbol={symbol} label={t(subject.label)} range={range} detailsId="selection"
-        item={item} selected={active === item} onSelect={select} />
-      <span className="campaign-caption" aria-hidden="true">{t(subject.label)} · {entryDate(item, language)}</span>
+    const reduced = tone === 'dot' || zoomedOut;
+    return <div key={subject.id} className="track" data-subject={subject.id}
+      style={slot === undefined ? undefined : { gridRow: 3 + slot }}
+      data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone} data-reduced={reduced}
+      onPointerEnter={e => { if (e.pointerType === 'mouse' && !e.buttons) preview.enter(item); }}
+      onPointerDown={e => { pointer.current = e.pointerType; preview.hide(); }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') preview.leave(); }}
+      onFocus={e => { if (e.target.matches(':focus-visible')) preview.focus(item); }}
+      onBlur={preview.leave}>
+      <TimelineMark symbol={symbol} label={t(subject.label)} range={range} detailsId={picked === item ? "selection" : undefined}
+        item={item} selected={active === item} onSelect={event => {
+          select(subject, event.detail === 0 || pointer.current === 'mouse');
+        }} />
     </div>;
   }
 
@@ -119,7 +195,8 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
       <section className={demo ? 'sheet' : 'sheet gothic-sheet'} data-style-focus={!!focus} aria-label={t('Хронология')}>
         {!demo && <StyleHeading focus={focus} onChange={changeStyle} />}
         {demo && <div className="context">{t('Ансамбль галереи')}</div>}
-        <div className="tracks" ref={plot}>
+        <div className="tracks" ref={plot} onWheelCapture={preview.hide}
+          onPointerDownCapture={preview.hide}>
           {ticks.map(year => <i aria-hidden="true" key={year} className="guide" style={{left: percent(year) + '%'}} />)}
           {demo ? examples.map(item => <div className="track" key={item.id}>
             <TimelineMark range={range} detailsId="selection" item={item}
@@ -140,23 +217,23 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
           </div>
         </div>
         <div className="navigation" role="group" aria-label={t('Навигация по времени')}>
-          <button type="button" aria-label={t('К более ранним годам')} disabled={range[0] <= bounds[0]} onClick={() => step(1, -.25)}>←</button>
-          <button type="button" aria-label={t('К более поздним годам')} disabled={range[1] >= bounds[1]} onClick={() => step(1, .25)}>→</button>
-          <button type="button" aria-label={t('Отдалить шкалу')} disabled={span >= bounds[1] - bounds[0]} onClick={() => step(1.5)}>−</button>
-          <button type="button" aria-label={t('Приблизить шкалу')} disabled={span <= 2} onClick={() => step(1 / 1.5)}>+</button>
+          <button type="button" aria-label={t('К более ранним годам')} disabled={range[0] <= bounds[0]} onClick={() => { preview.hide(); step(1, -.25); }}>←</button>
+          <button type="button" aria-label={t('К более поздним годам')} disabled={range[1] >= bounds[1]} onClick={() => { preview.hide(); step(1, .25); }}>→</button>
+          <button type="button" aria-label={t('Отдалить шкалу')} disabled={span >= bounds[1] - bounds[0]} onClick={() => { preview.hide(); step(1.5); }}>−</button>
+          <button type="button" aria-label={t('Приблизить шкалу')} disabled={span <= 2} onClick={() => { preview.hide(); step(1 / 1.5); }}>+</button>
         </div>
       </section>
-      <div className={demo ? undefined : "overview-detail"}>
-        <div id="selection" hidden={!active} aria-live="polite" aria-atomic="true">
-          {active && <>
-            <span>{t(demo ? kindLabels[active.dating.kind] : active.label)}</span>
-            <h2>{t(demo ? active.label : object?.label ?? '')}</h2>
-            <p>{entryDate(active, language)}</p>
-          </>}
-        </div>
-        {active && object &&
-          <ObjectCard key={object.id} object={object} preview={previews.get(object.id)}
-            related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} opener={opener} />}
-      </div>
+      {demo && <div id="selection" aria-live="polite">
+        {active && <><span>{t(kindLabels[active.dating.kind])}</span>
+          <h2>{t(active.label)}</h2><p>{entryDate(active, language)}</p></>}
+        {object && <button className="card-opener" type="button" onClick={() => setDetail(true)}>{t('О здании')}</button>}
+      </div>}
+      {!demo && !detail && shown && picked &&
+        <EntityPreview key={shown.id} object={shown} entry={picked} style={overviewStyle(shown)}
+          pinned={picked === active} hold={preview.hold} leave={preview.leave}
+          open={() => select(shown,true)} dismiss={dismiss} />}
+      {detail && active && object &&
+        <ObjectCard key={object.id} object={object} preview={previews.get(object.id)} onDismiss={closeCard}
+          related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} />}
     </main>;
 }
