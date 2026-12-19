@@ -476,3 +476,83 @@ header select { font: inherit; font-size: .9rem; color: var(--quiet); background
   .art-lane .object-symbol { width: 38px; bottom: 14px; }
   .gothic-sheet .illustrated:is(:focus-visible,[aria-pressed=true])::after { width: 50px; }
 }
+
+/* The header follows the viewport. Only an explicit press sets emphasis. */
+.atlas .style-heading { position:relative; height:68px; overflow:clip; }
+.style-heading .family {
+  position:absolute; margin:0; top:10px; height:48px; padding:0;
+  white-space:nowrap; font-size:clamp(16px,3vw,30px); color:var(--primary);
+}
+.style-heading .family:is(:hover,:focus-visible,[aria-pressed=true]) { opacity:1!important; color:var(--gold); }
+.style-heading .family[aria-pressed=true]::after { inset-inline:32%; }
+.style-branches .reset-style { display:inline-flex; align-items:center; color:var(--gold); }
+.style-branches select { min-width:0; }
+@media (max-width:760px) {
+  .atlas .style-heading { height:54px; }
+  .style-heading .family { top:3px; font-size:clamp(13px,3.8vw,22px); }
+  .style-branches { gap:4px; }
+  .style-branches :is(button,select) { font-size:.8rem; }
+}
+.no-records { padding-block:24px; color:var(--quiet); text-align:center; }
+.house-lane .use-label { padding-top:8px; }
+.art-lane:not(:has(.track)) { display:none; }
+.architecture-lane:not(:has(.track)) .use-label { display:none; }
+.gothic-sheet .track { height:clamp(74px,10.5dvh,108px); }
+.gothic-sheet .track .illustrated { height:min(82px,100%); top:50%; translate:0 -50%; }
+.gothic-sheet .track .illustrated .object-symbol { max-height:80%; object-fit:contain; }
+.gothic-sheet[data-level=points] .track { height:48px; }
+.gothic-sheet[data-level=points] .track .illustrated { height:44px; }
+.gothic-sheet[data-level=points] .track .illustrated .ink { width:7px; height:7px; left:calc(50% - 3.5px); bottom:calc(50% - 3.5px); }
+.gothic-sheet[data-level=points] .art-lane .track .ink { border:1.5px solid var(--gold); background:var(--canvas); }
+.gothic-sheet[data-level=phases] .track { height:80px; }
+.gothic-sheet[data-level=phases] .object-symbol { display:none; }
+.gothic-sheet[data-level=phases] .track .illustrated { height:76px; }
+.gothic-sheet[data-level=phases] .track[data-reduced=false] .illustrated::after {
+  width:var(--caption-width); height:68px; left:calc(50% + var(--label-shift)); top:50%;
+}
+.gothic-sheet[data-level=phases] .track[data-reduced=false] .illustrated.period .ink { height:4px; }
+.phase-caption {
+  font-size:.8125rem; position:absolute; text-align:center; top:6px; color:var(--quiet);
+  line-height:1.4; pointer-events:none; translate:-50% 0;
+}
+.phase-caption > * { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.phase-caption strong { color:var(--gold); font-weight:500; }
+.phase-caption span:first-child { color:var(--primary); }
+.track .illustrated:is(:hover,:focus-visible) + .phase-caption span { color:var(--gold); }
+.gothic-sheet .art-lane .track .ink { bottom:6px; }
+.gothic-sheet .art-lane .track[data-reduced=true] .ink { bottom:calc(50% - 3px); }
+:is(.object-rail,.timeline-key,.track[data-reduced=false]) .mark.extent.period .ink { height:7px; border:solid currentColor; border-width:1px 1px 0; background:none; }
+.with-extent.folded .mark.extent { top:-24px; }
+.with-extent.folded .mark.extent .ink { top:16px; }
+.with-extent.folded .mark.extent::after { bottom:14px; }
+.object-axis:has(.with-extent) { padding-top:24px; }
+.with-extent.folded .mark.extent[aria-pressed=true]::before { inset:8px -3px 14px; }
+.with-art.folded .object-rail { min-width:52px; }
+.local-ranges .axis-break { z-index:1; pointer-events:none; }
+.object-card .object-rail .mark { overflow:visible; }
+@media (max-width:700px) {
+  .gothic-sheet[data-level=symbols] .track { height:64px; }
+  .gothic-sheet[data-level=symbols] .object-symbol { width:50px; }
+  .gothic-sheet[data-level=symbols] .art-lane .object-symbol { width:42px; }
+  .gothic-sheet .track .illustrated:is(:focus-visible,[aria-pressed=true])::after { max-height:56px; }
+}
+@media (max-height:690px) {
+  .gothic-sheet[data-level=symbols] .track { height:48px; }
+  .gothic-sheet[data-level=symbols] .object-symbol { width:43px; }
+  .gothic-sheet[data-level=symbols] .art-lane .object-symbol { width:36px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .family { transition:color var(--fast); }
+  .phase-caption { animation:appear var(--fast) var(--ease); }
+}
+
+/* Maintain a usable drag surface when there are few visible campaigns. */
+.gothic-sheet .tracks { display:flex; flex-direction:column; min-height:clamp(260px,54dvh,650px); }
+.gothic-sheet .ruler { margin-top:auto; }
+.gothic-sheet .track[data-muted=true] .mark:not(:hover,:focus-visible,[aria-pressed=true]) + .phase-caption { opacity:.58; }
+.gothic-sheet .track[data-reduced=true] .illustrated .ink { top:auto; border:0; transform:none; mask:none; }
+.gothic-sheet[data-level=points] .art-lane .track[data-reduced=true] .illustrated .ink { border:1.5px solid var(--gold); }
+.gothic-sheet .track[data-reduced=true] .illustrated::after { width:var(--target); height:var(--target); border-radius:50%; }
+.gothic-sheet[data-level=phases] .track[data-reduced=false] .illustrated::after { max-height:none; }
+.gothic-sheet[data-level=phases] .track[data-reduced=false] .illustrated:is(:focus-visible,[aria-pressed=true])::after { height:76px; }
+.axis-break small { background:var(--surface); padding-inline:2px; }

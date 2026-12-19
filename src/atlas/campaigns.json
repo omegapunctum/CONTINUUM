@@ -1,0 +1,230 @@
+[
+  {
+    "id": "2163fb66-8f2b-499b-a3dd-39f9ab46a46a",
+    "name": "Даремский собор",
+    "entries": [
+      {
+        "id": "recXTMGyY73LmQeYF",
+        "kind": "period",
+        "start": 1093,
+        "end": 1130,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство основного корпуса",
+        "part": "Нормандский корпус",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1161023"
+      },
+      {
+        "id": "recTHRSbCE10cFrIG",
+        "kind": "period",
+        "start": 1242,
+        "end": 1280,
+        "from": "Точно",
+        "to": "Около",
+        "label": "Расширение собора на восток",
+        "part": "Капелла Девяти алтарей",
+        "url": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapel-of-the-nine-altars"
+      },
+      {
+        "id": "recB1rR3mPQeWyY7l",
+        "kind": "period",
+        "start": 1464,
+        "end": 1488,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Надстройка верхнего яруса башни",
+        "part": "Верхний ярус башни",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1161023"
+      }
+    ]
+  },
+  {
+    "id": "7b905aa3-cb1f-4d49-ad3e-f3873fb871f4",
+    "name": "Базилика Сен-Дени",
+    "entries": [
+      {
+        "id": "recUaUCpZ6bKaE3yC",
+        "kind": "period",
+        "start": 1130,
+        "end": 1140,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка западного фасада",
+        "part": "Западный фасад",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "id": "recQYy42MUtfTEO4K",
+        "kind": "period",
+        "start": 1140,
+        "end": 1144,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство восточной части",
+        "part": "Хор и обход хора",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "id": "rec3dat05LtX8oD6i",
+        "kind": "event",
+        "start": 1144,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение восточной части",
+        "part": "Хор",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "id": "rec2JOAMXcvCJrERd",
+        "kind": "period",
+        "start": 1231,
+        "end": 1281,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка нефа, трансепта и верхней части хора",
+        "part": "Неф, трансепт и хор",
+        "url": "https://www.saint-denis-basilique.fr/var/cmn_inter/storage/original/application/a0be8fbf642dca72ca76b5ea9ec185e2.pdf#page=7"
+      },
+      {
+        "id": "recY3oSrJfpvTsSM6",
+        "kind": "event",
+        "start": 1281,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение базилики",
+        "part": "Базилика после перестройки XIII века",
+        "url": "https://www.saint-denis-basilique.fr/var/cmn_inter/storage/original/application/a0be8fbf642dca72ca76b5ea9ec185e2.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "8a68e7c4-bd4c-44c8-8b7d-ba41b24ca570",
+    "name": "Купол Брунеллески (собор Санта-Мария-дель-Фьоре)",
+    "entries": [
+      {
+        "id": "recLTQVYLA0LlNcyP",
+        "kind": "period",
+        "start": 1420,
+        "end": 1436,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство части здания",
+        "part": "Купол Санта-Мария-дель-Фьоре",
+        "url": "https://duomo.firenze.it/en/discover/dome"
+      },
+      {
+        "id": "recBE8Zst4RdnUX9C",
+        "kind": "event",
+        "start": 1461,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение фонаря",
+        "part": "Фонарь купола",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/4459/una-lanterna-per-la-cupola-del-duomo-di-firenze"
+      },
+      {
+        "id": "reckCsQ1wDAW0zNCW",
+        "kind": "event",
+        "start": 1471,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Установка позолоченного шара Верроккьо",
+        "part": "Завершение фонаря",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      },
+      {
+        "id": "recXsspk3TkEWuamg",
+        "kind": "event",
+        "start": 1601,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Падение шара после удара молнии",
+        "part": "Шар на фонаре",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      },
+      {
+        "id": "recA1kxvpFWA5xFxv",
+        "kind": "event",
+        "start": 1602,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Возвращение воссозданного шара",
+        "part": "Шар на фонаре",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      }
+    ]
+  },
+  {
+    "id": "92ba97a4-ac18-4e17-a5c8-34c5b81bfcb8",
+    "name": "Вилла Альмерико-Капра «Ла Ротонда»",
+    "entries": [
+      {
+        "id": "recTnokByjmCXGOw5",
+        "kind": "period",
+        "start": 1567,
+        "end": 1605,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство виллы",
+        "part": "Вилла Альмерико-Капра",
+        "url": "https://mediateca.palladiomuseum.org/palladio/opera.php?id=41"
+      }
+    ]
+  },
+  {
+    "id": "b1c2d3e4-1506-4b9a-8c7d-6e5f4a3b2c1d",
+    "name": "Собор в Сантьяго-де-Компостела",
+    "entries": [
+      {
+        "id": "recGtdK01R2xntQTg",
+        "kind": "period",
+        "start": 1075,
+        "end": 1211,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От начала строительства до освящения",
+        "part": "Романская базилика",
+        "url": "https://catedraldesantiago.es/en/cathedral/"
+      },
+      {
+        "id": "rec5E8FLf5XvOD2fJ",
+        "kind": "period",
+        "start": 1168,
+        "end": 1211,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Завершение романской базилики по проекту мастера Матео",
+        "part": "Западная часть и хор",
+        "url": "https://catedraldesantiago.es/en/portico-de-la-gloria/"
+      },
+      {
+        "id": "recprPcxq0m5WDK7f",
+        "kind": "event",
+        "start": 1188,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Установка перемычек Портика Славы",
+        "part": "Портик Славы",
+        "url": "https://catedraldesantiago.es/en/portico-de-la-gloria/"
+      },
+      {
+        "id": "recsyPMgKD41WLynQ",
+        "kind": "event",
+        "start": 1211,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение романской базилики",
+        "part": "Базилика",
+        "url": "https://catedraldesantiago.es/en/cathedral/"
+      }
+    ]
+  }
+]

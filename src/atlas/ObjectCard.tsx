@@ -8,7 +8,7 @@ import { isAlteration } from './timelineKey';
 import { TimelineKey } from './TimelineKey';
 import { art } from './artView';
 import { parseYear, readYear, yearStops } from './yearReading';
-import { branches, type Style } from './styleFocus';
+import { parent, styleName, isBranch, type Style } from './styleFocus';
 import { reviewMode, type ReviewMode } from './proposal';
 import { YearPicker } from './YearPicker';
 import { YearContext } from './YearContext';
@@ -55,6 +55,20 @@ export function ObjectCard({ object, related, initialEntry, onDismiss, styleOf, 
   const first = ranges[0][0];
   const last = ranges[ranges.length - 1][1];
   const singleYear = first === last;
+  const hasExtent = entries.some(e => e.role === 'extent');
+  // Adjacent years in a compressed segment need separate hit areas.
+  const stacked = new Set<TimelineEntry>();
+  for (const [from,to] of ranges) {
+    const events = entries.filter(e => e.dating.kind === 'event' && !artEntries?.includes(e) &&
+      e.dating.when.year >= from && e.dating.when.year <= to)
+      .sort((a,b) => describeDating(a.dating).first - describeDating(b.dating).first);
+    let previous = -Infinity;
+    for (const entry of events) {
+      const currentYear = describeDating(entry.dating).first;
+      if ((currentYear-previous) / (to-from) < .24) stacked.add(entry);
+      else previous = currentYear;
+    }
+  }
   const axisYear = (year: number) => first >= 1000 ? String(year) : formatYear(year, language);
   const accounts = active ? [active, ...(active.otherAccounts ?? [])] : [];
 
@@ -110,8 +124,8 @@ export function ObjectCard({ object, related, initialEntry, onDismiss, styleOf, 
         <button type="button" aria-pressed={mode === 'current'} onClick={() => compare('current')}>{t('Сейчас')}</button>
         <button type="button" aria-pressed={mode === 'proposed'} onClick={() => compare('proposed')}>{t('Предложение')} <span>+{(preview?.length ?? 0) - object.entries.length}</span></button>
       </div>}
-      {!mode && style && style !== 'gothic' && style !== 'romanesque' &&
-        <p className="campaign-style">{t('Готика')} › {t(branches[style])}</p>}
+      {!mode && style &&
+        <p className="campaign-style">{t(styleName(parent(style)))}{isBranch(style) && ' › '+t(styleName(style))}</p>}
       {isArtwork && <div className="artwork-detail">
         <img src={art.find(row => row.object.id === current.id)?.symbol} alt="" />
         <p>{t(current.medium)}</p>
@@ -125,7 +139,7 @@ export function ObjectCard({ object, related, initialEntry, onDismiss, styleOf, 
           <strong>{entryDate(hint, language)}</strong> · {t(markLabel(hint))}
           <div>{t(hint.label)}</div>
         </div>}
-        <div className={['local-ranges', (ranges.length > 1 || (explore && axis.some(e => e.dating.kind === 'event'))) && 'folded', artEntries && 'with-art'].filter(Boolean).join(' ')}>
+        <div className={['local-ranges', (ranges.length > 1 || (explore && axis.some(e => e.dating.kind === 'event'))) && 'folded', (artEntries || stacked.size > 0) && 'with-art', hasExtent && 'with-extent'].filter(Boolean).join(' ')}>
           {ranges.map(([from, to], index) => <Fragment key={from}>
             {index > 0 && <span className="axis-break" data-in-gap={year > ranges[index - 1][1] && year < from}
               role="img" aria-label={t('Промежуток между показанными записями') + ' · ' + ranges[index - 1][1] + '–' + from}
@@ -133,14 +147,14 @@ export function ObjectCard({ object, related, initialEntry, onDismiss, styleOf, 
               <span aria-hidden="true">//</span>
               <small>{axisYear(ranges[index - 1][1])}–{axisYear(from)}</small>
             </span>}
-            <div className="object-rail" style={{ flexGrow: Math.max(1, to - from) }}>
+            <div className="object-rail" style={{ flexGrow: Math.max(1, to - from), minWidth: ranges.length === 2 ? '36%' : 0 }}>
               {explore && year >= from && year <= to && <span className="year-cursor" aria-hidden="true"
                 style={{ left: (year - from) / (to - from) * 100 + '%' }} />}
               {entries.map(entry =>
                 <TimelineMark key={entry.id} item={entry}
                   range={[from, to]}
                   selected={active?.id === entry.id} detailsId={detailsId}
-                  compact artRow={artEntries?.includes(entry)} onHint={setHint} onSelect={() => { setHint(undefined); select(entry); }} />)}
+                  compact artRow={artEntries?.includes(entry) || stacked.has(entry)} onHint={setHint} onSelect={() => { setHint(undefined); select(entry); }} />)}
             </div>
           </Fragment>)}
         </div>
@@ -150,10 +164,10 @@ export function ObjectCard({ object, related, initialEntry, onDismiss, styleOf, 
         </div>
       </div>}
       {!singleYear && <TimelineKey key={current.id} active={active} showYear={explore} entries={entries}
-        folded={ranges.length > 1} linkedArt={Boolean(artEntries)} />}
+        folded={ranges.length > 1} linkedArt={Boolean(artEntries)} separated={stacked.size > 0} />}
       <div className="object-detail" id={detailsId} aria-live="polite" aria-atomic="true">
         {active ? <>
-        {active.role !== 'construction_hiatus' && <p>{t(explore && !isAlteration(active) && active.dating.kind === 'period' && active.role !== 'slowdown'
+        {active.role !== 'construction_hiatus' && <p>{t(explore && !isAlteration(active) && active.dating.kind === 'period' && active.role !== 'slowdown' && active.role !== 'extent'
           ? 'Период на шкале' : markLabel(active))}</p>}
         <h3>{t(active.label)}</h3>
         {accounts.length > 1 ? <p>≠ {t('Источники расходятся в годе начала работ.')}</p>

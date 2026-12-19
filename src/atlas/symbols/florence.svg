@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 90">
+<defs>
+<pattern id="stone" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="#ae9b80"/><path d="M0 3h12M0 6h12M4 0v3m6 0v3" stroke="#564f44" opacity=".56" stroke-width=".65"/></pattern>
+<pattern id="roof" width="5" height="7" patternUnits="userSpaceOnUse"><rect width="5" height="7" fill="#736e64"/><path d="M0 7l5-7" stroke="#bbaa91" stroke-width=".65"/></pattern>
+<path id="arch" fill="#312e29" d="M0 0v-10a3 3 0 0 1 6 0V0Z"/>
+<path id="lancet" fill="#302d28" d="M0 0v-13l3-6 3 6V0Z"/>
+<g id="rose"><circle r="8" fill="#363839"/><path d="M0-8V8M-8 0H8M-6-6 6 6M-6 6 6-6" stroke-width=".65"/><circle r="2" fill="#bc9a65"/></g>
+</defs>
+<g stroke="#e5d2b4" stroke-width="1" stroke-linejoin="round" fill="url(#stone)">
+<rect x="8" y="70" width="98" height="12"/>
+<rect x="22" y="51" width="70" height="25"/>
+<path fill="url(#roof)" d="M19 54 Q25 26 53 15H61Q89 26 95 54Z"/>
+<path d="M20 53Q25 27 53 15H61Q89 27 94 53Z" fill="#95674c" fill-opacity=".72"/>
+<path d="M55 15Q37 30 36 53M57 15V53M59 15Q77 30 78 53" fill="none" stroke-width="2"/>
+<path d="M52 15V9L57 4 62 9V15ZM20 54H94V58H20Z"/><circle cx="57" cy="3" r="1.7" fill="#e1ba7a"/>
+<circle cx="31" cy="65" r="4" fill="#363839"/><circle cx="48" cy="65" r="4" fill="#363839"/><circle cx="66" cy="65" r="4" fill="#363839"/><circle cx="83" cy="65" r="4" fill="#363839"/><rect x="34" y="71" width="46" height="11"/>
+<path fill="url(#roof)" d="M28 73 57 69 86 73Z"/>
+<use href="#arch" x="44" y="84"/><use href="#arch" x="54" y="84"/><use href="#arch" x="64" y="84"/>
+
+<path d="M4 83H110" stroke-width="1.6"/></g></svg>

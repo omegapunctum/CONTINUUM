@@ -49,7 +49,7 @@ The root build now includes static entries for the welcome page, atlas and demo.
 
 PR #11 integrates the artwork with the Gothic overview from #14. Both cathedrals and the rose share one ruler. The approximate installation is one sourced event shared with Chartres, alongside its six imported claims. The rose card shows a single qualified date. Following the link to the cathedral selects the same installation on its folded chronology.
 
-Use `/atlas/?object=chartres-west-rose` to preselect the work. Select its symbol again or use the details button to inspect the card. The link preserves the overview selection only. Panning and zooming stay local to the session.
+Use `/atlas/?object=chartres-west-rose` to preselect the work. Select its symbol again or use the details button to inspect the card. The current reader also preserves the visible range in the URL.
 
 Node 22.16.0 checks cover types, lint, 14 tests and both static builds. Chromium checks cover both silhouettes, style focus, direct entry, dismissal, both spire sources, the synthetic route and independent hit targets for 1215 and 1221 at 320, 390 and 1200 px. Physical iOS testing remains open.
 
@@ -115,6 +115,18 @@ The preview uses the same [69-row editorial inventory](https://github.com/omegap
 
 Promotion of the two staged events remains a separate decision.
 
+## Illustrated reader before zoom changes
+
+[New buildings](https://op-continuum-pr-11.onrender.com/review/?filter=new) and [expanded buildings](https://op-continuum-pr-11.onrender.com/review/?filter=expanded) have their own links, source notes and scope labels. Pair the pilot and Airtable rails only when the pilot has records. The review build passed 36 tests, type checking, lint, root and Pages builds. Local Chromium checked all 108 entries and their source targets at desktop width, all nine revised cards at 320, 390 and 1200 px, saved selection, both staged comparisons and scope notes. Physical iOS remains untested.
+
+## Semantic zoom and style context · 19 December 2026
+
+The [wide overview](https://op-continuum-pr-11.onrender.com/atlas/?view=1000-1650) contains ten architectural subjects and three artworks. [Gothic detail](https://op-continuum-pr-11.onrender.com/atlas/?view=1190-1235) opens a particular dated record. [Renaissance](https://op-continuum-pr-11.onrender.com/atlas/?era=renaissance) includes the Florence dome and La Rotonda. The style heading follows the viewport while explicit emphasis survives navigation. See [Reading a year](reading-a-year.md) for the scope of each classification.
+
+The reader projects 18 existing records for five additional subjects. A read-only comparison covered all 108 architecture records and 38 linked summaries in the editorial snapshot. Neither staged proposal was promoted. The transition dates are navigation choices. Additional campaigns, including nineteenth-century Cologne, can extend past the bounds of the shared view and remain available on local axes.
+
+The reader passed type checking, lint, 42 tests and root, Pages and review builds. Chromium checked placement, style emphasis, date targeting, zoom and Back at 320, 390, 768 and 1440 px, with emulated touch at the two smaller widths. Physical iOS testing remains open.
+
 ## Gothic overview
 
 The site prototype's Chartres symbol and a flat-towered Amiens variant identify the two campaigns. Both are schematic building identifiers. The line beneath each symbol retains the visible work interval. The centered Gothic heading toggles emphasis for this shared style. Hover and keyboard focus reveal the caption. Selection opens the existing reader flow on touch and desktop.
@@ -129,7 +141,7 @@ All 33 linked Features now have an independent fingerprint for the start and end
 
 The editorial set contains 38 buildings and 108 records. Saint-Denis, Reims, Notre-Dame de Paris, Salisbury and Durham add 25 records. Santiago, St Peter's, the Florence dome and Hagia Sophia add 14 records to their four existing entries. All 69 previous rows are unchanged. The five new UUIDs and the four revised summaries have a separate comparison in #12. There are 15 buildings with one entry. A single record can be sufficient if there is no evidence for another phase.
 
-[New buildings](https://op-continuum-pr-11.onrender.com/review/?filter=new) and [expanded buildings](https://op-continuum-pr-11.onrender.com/review/?filter=expanded) have their own links, source notes and scope labels. Pair the pilot and Airtable rails only when the pilot has records. The review build passed 36 tests, type checking, lint, root and Pages builds. Local Chromium checked all 108 entries and their source targets at desktop width, all nine revised cards at 320, 390 and 1200 px, saved selection, both staged comparisons and scope notes. Physical iOS remains untested.
+The local replay found exactly 39 additions with zero missing precision values. It verified the links to the reviewed sources for each of the nine buildings. Node 24 passed type checking, lint, 32 tests and a root build. The inventory validates structure and detects drift. Human review of source interpretations remains open.
 
 A temporary local combination of both branches passed 55 tests and all three builds. Neither staged event was promoted. The illustrated reader remains unchanged.
 

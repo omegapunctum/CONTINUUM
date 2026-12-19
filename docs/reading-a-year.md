@@ -41,7 +41,16 @@ Open `/atlas/?object=47080747-1fb1-4dff-aaa7-5d777ef079b2&year=1600`. The pinned
 
 ## Style context
 
-Only the main Gothic campaigns are classified in the reader. These assignments are an editorial navigation aid. A window in a building does not automatically inherit the substyle of the entire building.
+The heading follows the middle of the visible range. Its two smooth transitions use 1130–1194 and 1420–1515 as editorial waypoints. Multiple styles coexist. A campaign receives a label only through an explicit assignment, never from a year, the current heading or a neighboring record.
+
+The 18 records in `src/atlas/campaigns.json` are a checked subset of the architecture inventory. Tests compare all fields and require each of the five subjects to be complete. Refresh the packet from reviewed rows and check its dates, captions and sources together. Browser code has no access to the Airtable token.
+
+- [Santiago](https://catedraldesantiago.es/en/cathedral/) — the bracket from 1075 to 1211 spans several campaigns. It does not assert continuous work. Select 1211 to see the dedication and its two overlapping intervals.
+- [Durham](https://historicengland.org.uk/listing/the-list/list-entry/1161023) — Norman Romanesque for the main body and Early Gothic in England for the [Nine Altars](https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapel-of-the-nine-altars). The upper tower has no assigned style.
+- [Saint-Denis](https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art) — the Gothic overview locates the choir, 1140–1144. The façade and consecrations have separate marks in detail.
+- [Florence](https://duomo.firenze.it/en/discover/dome) and [La Rotonda](https://mediateca.palladiomuseum.org/palladio/opera.php?id=41) — the Renaissance selection covers the dome campaign and the villa. Events involving the lantern and sphere remain distinct.
+
+The earlier Gothic assignments are retained. These assignments are an editorial navigation aid. A window in a building does not automatically inherit the substyle of the entire building.
 
 - Cologne — High Gothic follows the reviewed Airtable substyle on the medieval campaign only.
 - Canterbury — Early Gothic in England is the concept Site’s navigation category for the east-end campaign. It does not apply to the nave, tower or cathedral as a whole.
@@ -49,7 +58,7 @@ Only the main Gothic campaigns are classified in the reader. These assignments a
 - King’s College Chapel — Perpendicular Gothic. See the [description attributed to Historic England](https://www.ecclesiasticallawassociation.org.uk/judgments/roofing/cambridgekingscollegechapel2023eccely1.pdf#page=1), introduction, paragraph 1.
 - The art classifications follow the original Site. The Winchester Bible belongs to the Romanesque family. The rose has a family but no assigned substyle. The fresco cycle has no assignment within this hierarchy.
 
-The three branches are not an exhaustive taxonomy. Other Gothic campaigns stay visible at lower emphasis. A different known family becomes a selectable dot. Changing emphasis does not change temporal coordinates.
+The four substyles cover only the current examples. Other Gothic campaigns stay visible at lower emphasis. A different known family becomes a selectable dot. Changing emphasis does not change temporal coordinates.
 
 ## Compare staged events
 

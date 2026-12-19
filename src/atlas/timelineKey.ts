@@ -6,6 +6,7 @@ export function isAlteration(entry: TimelineEntry) {
 
 export const keyLabels = {
   period: 'Период работ',
+  extent: 'Общий интервал с перерывами',
   change: 'Изменение здания',
   event: 'Событие',
   circa: 'Примерная дата события',
@@ -19,19 +20,19 @@ export const keyLabels = {
   alternatives: 'Варианты датировки события',
   disputed: 'Источники по-разному датируют начало',
   gap: 'Пропуск между записями',
-  connector: 'Привязка произведения к году',
+  connector: 'Привязка отметки к году',
   cursor: 'Выбранный год',
   selected: 'Выбрано на шкале',
 };
 
 export type SymbolKind = keyof typeof keyLabels;
 
-export function timelineKey(entries: readonly TimelineEntry[], folded: boolean, linkedArt: boolean, showYear = false) {
+export function timelineKey(entries: readonly TimelineEntry[], folded: boolean, linkedArt: boolean, showYear = false, separated = false) {
   const keys = new Set<SymbolKind>();
   for (const entry of entries) {
     const { dating, otherAccounts, role } = entry;
     if (dating.kind === 'period') {
-      keys.add(isAlteration(entry) ? 'change' : role === 'construction_hiatus' ? 'hiatus' : role === 'slowdown' ? 'slow' : 'period');
+      keys.add(role === 'extent' ? 'extent' : isAlteration(entry) ? 'change' : role === 'construction_hiatus' ? 'hiatus' : role === 'slowdown' ? 'slow' : 'period');
       if (dating.end.precision === 'by') keys.add('by');
       if (dating.start.precision === 'circa') keys.add('start');
       if (dating.end.precision === 'circa') keys.add('end');
@@ -43,7 +44,7 @@ export function timelineKey(entries: readonly TimelineEntry[], folded: boolean, 
     }
   }
   if (folded) keys.add('gap');
-  if (linkedArt && folded) keys.add('connector');
+  if ((linkedArt && folded) || separated) keys.add('connector');
   if (showYear) keys.add('cursor');
   if (entries.length > 1) keys.add('selected');
   return Object.keys(keyLabels).filter((key): key is SymbolKind => keys.has(key as SymbolKind));

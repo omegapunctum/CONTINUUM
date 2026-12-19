@@ -4,7 +4,7 @@ import { keyLabels, isAlteration, timelineKey, type SymbolKind } from './timelin
 
 const glyphs: Record<SymbolKind, string> = {
   cursor: 'cursor', by: 'period by-end', attested: 'event by-event', slow: 'period slowdown', hiatus: 'period hiatus',
-  period: 'period', change: 'period alteration', start: 'period soft-start', end: 'period soft-end',
+  extent: 'period extent', period: 'period', change: 'period alteration', start: 'period soft-start', end: 'period soft-end',
   event: 'event', circa: 'event circa', window: 'window', alternatives: 'alternatives',
   gap: 'break', connector: 'connector', selected: 'selected', disputed: 'disputed',
 };
@@ -13,7 +13,7 @@ function Sample({ kind, active }: { kind: SymbolKind; active?: TimelineEntry }) 
   const date = active?.dating;
   const symbol = kind === 'selected' && active && date
     ? date.kind === 'event' && date.when.precision === 'circa' ? 'circa'
-    : isAlteration(active) ? 'change' : active.role === 'construction_hiatus' ? 'hiatus'
+    : active.role === 'extent' ? 'extent' : isAlteration(active) ? 'change' : active.role === 'construction_hiatus' ? 'hiatus'
     : active.role === 'slowdown' ? 'slow' : active.role === 'attested_by' ? 'attested'
     : date.kind === 'period' && date.end.precision === 'by' ? 'by'
     : active.otherAccounts?.length ? 'disputed' : date.kind
@@ -25,13 +25,13 @@ function Sample({ kind, active }: { kind: SymbolKind; active?: TimelineEntry }) 
   </span>;
 }
 
-export function TimelineKey({ entries, folded, linkedArt, active, showYear }: {
-  entries: readonly TimelineEntry[]; folded: boolean; linkedArt: boolean; showYear: boolean; active?: TimelineEntry;
+export function TimelineKey({ entries, folded, linkedArt, separated, active, showYear }: {
+  entries: readonly TimelineEntry[]; folded: boolean; linkedArt: boolean; separated?:boolean; showYear: boolean; active?: TimelineEntry;
 }) {
   const { t } = useLanguage();
   return <details className="timeline-key">
     <summary>{t('Условные обозначения')}</summary>
-    <ul>{timelineKey(entries, folded, linkedArt, showYear).filter(k => active || k !== 'selected').map(kind =>
+    <ul>{timelineKey(entries, folded, linkedArt, showYear, separated).filter(k => active || k !== 'selected').map(kind =>
       <li key={kind}><Sample kind={kind} active={active} />{t(keyLabels[kind])}</li>
     )}</ul>
   </details>;

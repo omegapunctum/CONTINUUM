@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLanguage } from '../language';
 import { entryDate, type Artwork, type Building, type TimelineEntry } from './records';
-import { branches, type Style } from './styleFocus';
+import { styleName, type Style } from './styleFocus';
 import { placePreview } from './previewLayout';
 
 export function EntityPreview({ object, entry, style, pinned, open, dismiss, hold, leave }: {
@@ -10,11 +10,12 @@ export function EntityPreview({ object, entry, style, pinned, open, dismiss, hol
 }) {
   const { t, language } = useLanguage();
   const panel = useRef<HTMLDivElement>(null);
-  const classification = !style ? 'Стиль не указан' : style === 'gothic' ? 'Готика'
-    : style === 'romanesque' ? 'Романика' : branches[style];
+  const classification = styleName(style);
   useLayoutEffect(() => {
     const node = panel.current!;
-    const anchor = document.querySelector<HTMLElement>('[data-subject="'+CSS.escape(object.id)+'"] .mark');
+    const host = '[data-subject="'+CSS.escape(object.id)+'"]';
+    const anchor = document.querySelector<HTMLElement>(host+'[data-entry="'+CSS.escape(entry.id)+'"] .mark') ??
+      document.querySelector<HTMLElement>(host+' .mark');
     function place() {
       const box = anchor?.getBoundingClientRect();
       const size = node.getBoundingClientRect();

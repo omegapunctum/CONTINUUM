@@ -1,9 +1,18 @@
 import { useLanguage } from '../language';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { describeDating } from '../domain/dating';
+import { bounds as historicalBounds, startRange, stylePosition, zoomLevel } from './lens';
+import { durham, santiago, saintDenis, florence, rotonda, campaignStyle } from './campaigns';
+import durhamSymbol from './symbols/durham.svg';
+import santiagoSymbol from './symbols/santiago.svg';
+import denisSymbol from './symbols/saint-denis.svg';
+import domeSymbol from './symbols/florence.svg';
+import villaSymbol from './symbols/rotonda.svg';
 import { formatYear, yearToX } from '../domain/time';
 import { entryDate, type TimelineEntry } from './records';
 import { cologne } from './cologne';
 import cologneSymbol from './symbols/cologne.svg';
+import { caption } from './phaseCaption';
 import { campaignRows } from './campaignRows';
 import { canterbury } from './canterbury';
 import canterburySymbol from './symbols/canterbury.svg';
@@ -34,6 +43,11 @@ const architecture = [
   { object: chapel, symbol: chapelSymbol },
   { object: canterbury, symbol: canterburySymbol },
   { object: cologne, symbol: cologneSymbol },
+  { object: santiago, symbol: santiagoSymbol },
+  { object: durham, symbol: durhamSymbol },
+  { object: saintDenis, symbol: denisSymbol },
+  { object: florence, symbol: domeSymbol },
+  { object: rotonda, symbol: villaSymbol },
 ];
 
 const overview = [...architecture, ...art];
@@ -44,7 +58,22 @@ function overviewEntry(subject: typeof overview[number]['object']) {
   return subject === chapel ? chapelOverview : subject.entries[0];
 }
 
+type Row = typeof overview[number];
+function resolveEntry(subject:Row['object'], params:URLSearchParams) {
+  const id = params.get('mark') ?? params.get('entry');
+  return subject.entries.find(item => (item.id === id || item.claimId === id) &&
+    (subject === westRose || !westRose.entries.includes(item))) ?? overviewEntry(subject);
+}
+function saveRange(url:URL, range:YearRange) {
+  url.searchParams.set('view',Math.round(range[0])+'-'+Math.round(range[1]));
+  url.searchParams.delete('era');
+}
+const owner = (entry?: TimelineEntry) => overview.find(row => overviewEntry(row.object) === entry)
+  ?? architecture.find(row => entry && row.object.entries.includes(entry));
+
 function overviewStyle(subject: typeof overview[number]['object'], entry?: TimelineEntry): Style {
+  const scoped = campaignStyle(entry ?? overviewEntry(subject));
+  if (scoped) return scoped;
   if (entry && subject !== chapel && entry !== overviewEntry(subject)) return null;
   if (subject === chartresWithWestRose || subject === amiens || subject === cologne) return 'high';
   if (subject === canterbury) return 'early-english';
@@ -54,27 +83,36 @@ function overviewStyle(subject: typeof overview[number]['object'], entry?: Timel
   return null;
 }
 
-const historical = {
-  initialRange: [1125, 1540] as YearRange, bounds: [1100, 1570] as YearRange,
-};
+const architectureRows = architecture.flatMap(row => {
+  const items = row.object.entries.filter(entry => !westRose.entries.includes(entry));
+  return items.map(item => ({ ...row, item }));
+});
+const overviewRows = architecture.map(row => ({...row, item:overviewEntry(row.object)}));
 const demonstration = {
   initialRange: [-4, 6] as YearRange, bounds: [-8, 10] as YearRange,
 };
 
 export function Atlas({ demo = false }: { demo?: boolean }) {
-  const { initialRange, bounds } = demo ? demonstration : historical;
+  const bounds = demo ? demonstration.bounds : historicalBounds;
   const { language, t } = useLanguage();
   const [active, setActive] = useState<TimelineEntry | undefined>(() => {
     if (demo) return examples[0];
-    const id = new URLSearchParams(location.search).get('object');
+    const params = new URLSearchParams(location.search);
+    const id = params.get('object');
     // Existing links use the reader slug. Editorial imports can replace the object ID.
     if (id === 'amiens-notre-dame') return amiens.entries[0];
     const match = overview.find(row => row.object.id === id);
-    return match && overviewEntry(match.object);
+    return match && resolveEntry(match.object,params);
   });
   const [detail, setDetail] = useState(() => {
     const params = new URLSearchParams(location.search);
     return !demo && !!active && (params.has('year') || params.get('detail') === '1');
+  });
+  const [initialRange] = useState<YearRange>(() => {
+    if (demo) return demonstration.initialRange;
+    const params = new URLSearchParams(location.search);
+    const anchor = active && describeDating(active.dating);
+    return startRange(params, anchor && (anchor.first + anchor.last) / 2);
   });
   const pointer = useRef('');
   const preview = usePreview();
@@ -89,18 +127,21 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
   }
   const object = demo
     ? (active && gallery.entries.includes(active) ? gallery : undefined)
-    : overview.find(row => overviewEntry(row.object) === active)?.object;
+    : owner(active)?.object;
   const related = object === westRose ? chartresWithWestRose
     : object?.id === westRose.hostId ? westRose : undefined;
   const { plot, width, range, step } = useAtlasNavigation(initialRange, bounds);
   const picked = preview.peek ?? active;
-  const shown = overview.find(row => overviewEntry(row.object) === picked)?.object;
+  const shown = owner(picked)?.object;
 
-  function select(subject: typeof overview[number]['object'], expand: boolean) {
+  function select(subject: Row['object'], item: TimelineEntry, expand: boolean) {
     preview.hide();
-    setActive(overviewEntry(subject));
+    setActive(item);
     const url = new URL(location.href);
+    saveRange(url,range);
     url.searchParams.set('object', subject.id);
+    if (item === overviewEntry(subject)) url.searchParams.delete('mark');
+    else url.searchParams.set('mark',item.id);
     for (const key of ['year','entry','review','detail']) url.searchParams.delete(key);
     history.replaceState(null, '', url);
     if (expand) {
@@ -129,6 +170,7 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
     setActive(undefined);
     const url = new URL(location.href);
     url.searchParams.delete('object');
+    url.searchParams.delete('mark');
     history.replaceState(null, '', url);
   }
 
@@ -137,10 +179,8 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
       const params = new URLSearchParams(location.search);
       const expanded = params.get('detail') === '1' || params.has('year');
       setDetail(expanded);
-      if (expanded) {
-        const subject = overview.find(row => row.object.id === params.get('object'));
-        if (subject) setActive(overviewEntry(subject.object));
-      }
+      const subject = overview.find(row => row.object.id === params.get('object'));
+      if (subject) setActive(resolveEntry(subject.object,params));
       setFocus(parseFocus(params.get('style')));
     }
     function key(event: KeyboardEvent) {
@@ -167,33 +207,66 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
   const ticks = rulerYears(range, width, demo || width > 640 ? 96 : 56);
   const percent = (year: number) => yearToX(year, range[0], range[1], 100);
   const span = range[1] - range[0];
+  useEffect(() => {
+    if (demo || detail) return;
+    const timer = window.setTimeout(() => {
+      const url = new URL(location.href);
+      saveRange(url,range);
+      history.replaceState(history.state,'',url);
+    },180);
+    return () => clearTimeout(timer);
+  },[range,demo,detail]);
 
-  const zoomedOut = span >= bounds[1] - bounds[0] - .01;
-  const placement = campaignRows(architecture.map(row => overviewEntry(row.object).dating), range, width);
-  function renderObject({ object: subject, symbol }: typeof overview[number], slot?: number) {
-    const item = overviewEntry(subject);
-    const tone = emphasis(overviewStyle(subject), focus);
-    const reduced = tone === 'dot' || zoomedOut;
-    return <div key={subject.id} className="track" data-subject={subject.id}
-      style={slot === undefined ? undefined : { gridRow: 3 + slot }}
+  const level = zoomLevel(range,width);
+  const close = level === 'phases';
+  const display = close ? architectureRows : overviewRows;
+  const temples = display.filter(row=>row.object!==rotonda);
+  const houses = display.filter(row=>row.object===rotonda);
+  const radius = level === 'points' ? 23 : close ? Math.min(110,width/2) :
+    width < 285 ? 26 : undefined;
+  const placement = campaignRows(temples.map(row => row.item.dating),range,width,radius,level === 'points');
+  const artRows = campaignRows(art.map(row => row.object.entries[0].dating),range,width,radius,level === 'points');
+  const visible = (item:TimelineEntry) => {
+    const {first,last} = describeDating(item.dating);
+    return last >= range[0] && first <= range[1];
+  };
+  const hasHouses = houses.some(row => visible(row.item));
+  function renderObject({ object: subject, symbol }: Row, slot: number, item = overviewEntry(subject)) {
+    const classification = overviewStyle(subject,item);
+    const tone = emphasis(classification, focus);
+    const reduced = tone === 'dot' || level === 'points';
+    const chosen = object === subject && (!close || active === item || (subject === chapel && active === chapelOverview && item === chapel.entries[0]));
+    const {first,last} = describeDating(item.dating);
+    const midpoint = percent((Math.max(first,range[0])+Math.min(last,range[1]))/2);
+    const labelWidth = Math.min(212,width-4);
+    const labelX = Math.max(labelWidth/2, Math.min(width-labelWidth/2,midpoint*width/100));
+    return <div key={subject.id+item.id} className="track" data-subject={subject.id} data-entry={item.id}
+      style={{ gridRow: ('medium' in subject ? 2 : 3) + slot,
+        '--label-shift': (labelX - midpoint*width/100)+'px', '--caption-width':labelWidth+'px' } as CSSProperties}
       data-related={subject === related} data-muted={tone === 'muted'} data-tone={tone} data-reduced={reduced}
-      onPointerEnter={e => { if (e.pointerType === 'mouse' && !e.buttons) preview.enter(item); }}
+      onPointerMove={e => { if (e.pointerType === 'mouse' && !e.buttons) preview.enter(item); }}
       onPointerDown={e => { pointer.current = e.pointerType; preview.hide(); }}
       onPointerLeave={e => { if (e.pointerType === 'mouse') preview.leave(); }}
       onFocus={e => { if (e.target.matches(':focus-visible')) preview.focus(item); }}
       onBlur={preview.leave}>
-      <TimelineMark symbol={symbol} label={t(subject.label)} range={range} detailsId={picked === item ? "selection" : undefined}
-        item={item} selected={active === item} onSelect={event => {
-          select(subject, event.detail === 0 || pointer.current === 'mouse');
+      <TimelineMark symbol={symbol} point={reduced} label={t(subject.label)+(close ? ' · '+t(item.label) : '')} range={range} detailsId={picked === item ? "selection" : undefined}
+        item={item} selected={chosen} onSelect={event => {
+          select(subject, item, event.detail === 0 || pointer.current === 'mouse');
         }} />
+      {close && !reduced && <div className="phase-caption" aria-hidden="true"
+        style={{left:labelX,width:labelWidth}}>
+        <span>{caption(subject.label,language,t)}</span>
+        <strong>{entryDate(item,language)}</strong>
+        <span>{caption(item.label,language,t)}</span>
+      </div>}
     </div>;
   }
 
   return <main className="atlas">
       {demo && <h1>{t('Архитектура')}</h1>}
       {demo && <p className="fixture">{t('Демонстрационная шкала · вымышленные объекты и даты')}</p>}
-      <section className={demo ? 'sheet' : 'sheet gothic-sheet'} data-style-focus={!!focus} aria-label={t('Хронология')}>
-        {!demo && <StyleHeading focus={focus} onChange={changeStyle} />}
+      <section className={demo ? 'sheet' : 'sheet gothic-sheet'} data-level={demo ? undefined : level} data-style-focus={!!focus} aria-label={t('Хронология')}>
+        {!demo && <StyleHeading position={stylePosition(range)} focus={focus} onChange={changeStyle} />}
         {demo && <div className="context">{t('Ансамбль галереи')}</div>}
         <div className="tracks" ref={plot} onWheelCapture={preview.hide}
           onPointerDownCapture={preview.hide}>
@@ -205,11 +278,16 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
             <section className="architecture-lane" aria-labelledby="architecture-heading">
               <h2 id="architecture-heading">{t('Архитектура')}</h2>
               <div className="use-label">{t('Храмы')}</div>
-              {architecture.map((row, i) => renderObject(row, placement.get(i)))}
+              {temples.map((row,i) => placement.has(i) && renderObject(row,placement.get(i)!,row.item))}
             </section>
-            <section className="art-lane" data-stagger={width * 55 / span < 76} aria-labelledby="art-heading">
+            {hasHouses && <section className="architecture-lane house-lane" aria-label={t('Виллы')}>
+              <div className="use-label">{t('Виллы')}</div>
+              {houses.map(row => visible(row.item) && renderObject(row,0,row.item))}
+            </section>}
+            {!placement.size && !hasHouses && !artRows.size && <p className="no-records">{t('В этом интервале нет записей')}</p>}
+            <section className="art-lane" aria-labelledby="art-heading">
               <h2 id="art-heading">{t('Искусство')}</h2>
-              {art.map(row => renderObject(row))}
+              {art.map((row,i) => artRows.has(i) && renderObject(row,artRows.get(i)!))}
             </section>
           </>}
           <div className="ruler" aria-label={t('Годы')}>
@@ -229,11 +307,11 @@ export function Atlas({ demo = false }: { demo?: boolean }) {
         {object && <button className="card-opener" type="button" onClick={() => setDetail(true)}>{t('О здании')}</button>}
       </div>}
       {!demo && !detail && shown && picked &&
-        <EntityPreview key={shown.id} object={shown} entry={picked} style={overviewStyle(shown)}
+        <EntityPreview key={shown.id} object={shown} entry={picked} style={overviewStyle(shown,picked)}
           pinned={picked === active} hold={preview.hold} leave={preview.leave}
-          open={() => select(shown,true)} dismiss={dismiss} />}
+          open={() => select(shown,picked,true)} dismiss={dismiss} />}
       {detail && active && object &&
         <ObjectCard key={object.id} object={object} preview={previews.get(object.id)} onDismiss={closeCard}
-          related={related} styleOf={overviewStyle} initialEntry={object === chapel ? chapel.entries[0] : active} />}
+          related={related} styleOf={overviewStyle} initialEntry={active === chapelOverview ? chapel.entries[0] : active} />}
     </main>;
 }
