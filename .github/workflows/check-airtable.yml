@@ -1,0 +1,48 @@
+name: Check Airtable snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: ['kb-04/architecture-editorial-pilot']
+    paths:
+      - '.github/workflows/check-airtable.yml'
+      - 'scripts/check-airtable.mjs'
+      - 'scripts/check-inventory.mjs'
+      - 'scripts/architecture-inventory.*'
+      - 'scripts/architecture-review.mjs'
+      - 'scripts/architecture-release.mjs'
+      - 'scripts/render-review.mjs'
+      - 'src/atlas/architecture-proposal.json'
+      - 'src/atlas/architecture-pilot.json'
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'omegapunctum/CONTINUUM' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/kb-04/architecture-editorial-pilot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Compare reviewed rows without publishing
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN || secrets.AIRTABLE_PAT || secrets.AIRTABLE_API_TOKEN }}
+          AIRTABLE_BASE: ${{ secrets.AIRTABLE_BASE || secrets.AIRTABLE_BASE_ID }}
+        run: |
+          status=0
+          node scripts/check-inventory.mjs || status=$?
+          node scripts/check-airtable.mjs "$RUNNER_TEMP/architecture-review"
+          exit "$status"
+      - name: Save review without modifying the public snapshot
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-review-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/architecture-review/index.html
+            ${{ runner.temp }}/architecture-review/review.json
+          if-no-files-found: warn
+          retention-days: 7
