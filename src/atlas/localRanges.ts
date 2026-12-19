@@ -8,13 +8,16 @@ export function localRanges(entries: Building['entries']): Range[] {
   const dates = entries.map(entry => describeDating(entry.dating)).sort((a, b) => a.first - b.first);
   const first = dates[0].first;
   const last = Math.max(...dates.map(date => date.last));
+  const ranges: Range[] = [];
+  let start = first;
   let covered = first;
   for (const date of dates) {
     const gap = date.first - covered;
-    if (gap >= 100 && gap > (last - first) / 2 && covered > first && date.first < last) {
-      return [[first, covered], [date.first, last]];
+    if (gap >= 80 && (gap > (last - first) / 2 || last - first > 350) && covered > start && date.first < last && ranges.length < 2) {
+      ranges.push([start,covered]);
+      start = date.first;
     }
     covered = Math.max(covered, date.last);
   }
-  return [[first, last]];
+  return [...ranges,[start,last]];
 }

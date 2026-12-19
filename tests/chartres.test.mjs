@@ -5,6 +5,7 @@ import test from 'node:test';
 import packet from '../src/atlas/chartres-v1.json' with { type: 'json' };
 import { localRanges } from '../src/atlas/localRanges.ts';
 import { chartres, projectChartres } from '../src/atlas/chartres.ts';
+import { chartresWithWestRose, westRose } from '../src/atlas/westRose.ts';
 import { describeDating } from '../src/domain/dating.ts';
 import { entryDate } from '../src/atlas/records.ts';
 
@@ -63,4 +64,28 @@ test('duplicate identities and conflicting interval ends cannot be silently coll
   const changed = structuredClone(packet);
   changed.claims.at(-1).dates[1].end++;
   assert.throws(() => projectChartres(changed), /shared end/);
+});
+
+test('the west rose shares one sourced installation with the cathedral without replacing imported claims', () => {
+  const [installation] = westRose.entries;
+  assert.equal(westRose.hostId, chartres.id);
+  assert.notEqual(westRose.id, chartres.id);
+  assert.deepEqual(installation.dating, { kind: 'event', when: { precision: 'circa', year: 1215 } });
+  assert.equal(entryDate(installation), 'около 1215');
+  assert.equal(installation.source.originalDate, 'vers 1215');
+  assert.equal(installation.source.locator, 'La Rose ouest');
+  assert.equal(chartresWithWestRose.entries.length, chartres.entries.length + 1);
+  assert.ok(chartres.entries.every((entry, index) => entry === chartresWithWestRose.entries[index]));
+  assert.equal(chartresWithWestRose.entries.at(-1), installation);
+  assert.deepEqual(localRanges(chartresWithWestRose.entries), localRanges(chartres.entries));
+});
+
+test('language changes preserve approximate anchors, dated events and periods of art', async () => {
+  const { winchesterBible, scrovegniFrescoes } = await import('../src/atlas/art.ts');
+  assert.equal(entryDate(winchesterBible.entries[0], 'en'), 'c. 1160');
+  assert.equal(entryDate(westRose.entries[0], 'es'), 'hacia 1215');
+  assert.equal(entryDate(scrovegniFrescoes.entries[0], 'ru'), '1303 — 1305');
+  const fire = chartres.entries.find(entry => entry.source.originalDate === '1194-06-10');
+  assert.equal(entryDate(fire, 'en'), '10 June 1194');
+  assert.equal(entryDate(fire, 'es'), '10 de junio de 1194');
 });

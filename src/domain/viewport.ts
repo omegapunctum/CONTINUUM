@@ -18,8 +18,8 @@ export function navigate(range: YearRange, bounds: YearRange, factor: number, an
   return [snapBoundary(start), snapBoundary(start + nextSpan)];
 }
 
-export function rulerYears(range: YearRange, width: number): number[] {
-  const desired = (range[1] - range[0]) / Math.max(1, Math.floor(width / 96));
+export function rulerYears(range: YearRange, width: number, labelSpacing = 96): number[] {
+  const desired = (range[1] - range[0]) / Math.max(1, width / labelSpacing);
   const power = 10 ** Math.floor(Math.log10(Math.max(1, desired)));
   const step = power * ([1, 2, 5, 10].find(multiplier => multiplier * power >= desired) ?? 10);
   const years: number[] = [];
