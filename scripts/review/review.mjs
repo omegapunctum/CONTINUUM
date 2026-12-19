@@ -11,6 +11,8 @@ const element = (tag, text = '', className = '') => {
 const additions = new Set(data.additions.map(a => a.claim.id));
 const reviews = new Map(data.reviews.map(r => [r.subject,r]));
 const prior = new Set(data.baseline.flatMap(s => s.claims.map(c => c.id)));
+// Only two disputed starts have a second representation in the illustrated atlas.
+const illustratedVariants = new Set(['recQAEu2o8yYMjuDE','recX6HfgpFsuVOxAT']);
 const qualified = row => !['Точно','Около','Век','К указанному году'].includes(row.from);
 const normalize = str => str.toLowerCase().replaceAll('ё','е');
 const year = n => n < 0 ? -n + ' до н. э.' : String(n);
@@ -70,7 +72,7 @@ function show(subject, match) {
   const choices = element('div');
   const name = element('h2',subject.name);
   card.replaceChildren(name);
-  if (preview || variant) {
+  if (preview || illustratedVariants.has(variant?.id)) {
     const open = element('a', preview ? 'Сравнить в карточке ↗︎' : 'Варианты в карточке ↗︎', 'open');
     open.href = '../atlas/?lang=ru&object='+subject.id+'&year='+(preview ?? variant).start+(preview ? '&review=proposed' : '');
     card.append(open);

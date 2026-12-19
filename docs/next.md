@@ -145,6 +145,14 @@ The local replay found exactly 39 additions with zero missing precision values. 
 
 A temporary local combination of both branches passed 55 tests and all three builds. Neither staged event was promoted. The illustrated reader remains unchanged.
 
-## Next task — Separate palace campaigns from whole-building dates
+## Catalog A01 and A05 · 19 December 2026
 
-Review the Alhambra, Versailles and the Paris Panthéon together. Verify the scope of each existing record against the building history before adding dated changes or amending a card.
+The second batch brings the editorial inventory to 40 subjects and 128 records. Bourges and the Taj Mahal add six entries. Versailles, the Alhambra and the Paris Panthéon gain 14 entries and three revised summaries. The 108 earlier records are unchanged. The Taj Mahal adds a third source-dependent start. The catalog has 11 more researched candidates. Their draft evidence stays outside the reader.
+
+The local export replay accepted all 40 Features and kept all six comparison cohorts. Classification tags are populated across the set. Eleven warnings remain, including three missing primary images. The shared ARTEMIS pilot currently expects 30 to 40 Features. Adding another active subject would fail its size check. No change was made to that check, the seven-claim reader snapshot or the two staged additions.
+
+Both branch checks passed on Node 24 (32 inventory branch tests and 43 preview branch tests). A combined local check passed 62 tests and root, Pages and review builds. The editorial page passed Chromium checks at 320, 390 and 1200 px, including all 128 source links at desktop width. The tests verify reference targets and layout, not external availability or the preferred historical interpretation.
+
+## Next task — Separate the comparison cohort from catalog growth
+
+Specify a reversible selection of the 40 pilot UUIDs for ARTEMIS. Test the selection against the current export and a synthetic 41st subject before proposing any change to the shared export.

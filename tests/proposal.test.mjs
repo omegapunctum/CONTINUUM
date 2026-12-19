@@ -50,8 +50,8 @@ test('the preview snapshot covers the pilot and both additions exactly once', as
   const { inventoryData } = await import('../scripts/preview-data.mjs');
   const changes = previewData({ CONTINUUM_REVIEW:'1' });
   const { subjects, baseline } = inventoryData(changes);
-  assert.equal(subjects.length,38);
-  assert.equal(new Set(subjects.flatMap(s => s.entries.map(e => e.id))).size,108);
+  assert.equal(subjects.length,40);
+  assert.equal(new Set(subjects.flatMap(s => s.entries.map(e => e.id))).size,128);
   for (const subject of baseline) {
     const expected = [...subject.claims,...changes.filter(a => a.subject_id === subject.id).map(a => a.claim)];
     const rows = subjects.find(s => s.id === subject.id).entries;
@@ -68,7 +68,7 @@ test('the preview snapshot covers the pilot and both additions exactly once', as
 test('editorial summaries retain separate scopes, sources and timeline dates', async () => {
   const { inventoryData, checkReviews } = await import('../scripts/preview-data.mjs');
   const { subjects, reviews } = inventoryData(previewData({ CONTINUUM_REVIEW:'1' }));
-  assert.equal(reviews.length,13);
+  assert.equal(reviews.length,18);
   const pairs = reviews.filter(r=>!r.group).map(r => {
     const entry = subjects.find(o => o.id === r.subject).entries.find(e => e.id === r.entry);
     return [r.start, r.end, entry.start, entry.end, entry.to];
@@ -77,7 +77,7 @@ test('editorial summaries retain separate scopes, sources and timeline dates', a
     [1194,1260,1194,1230,'Около'], [1248,1473,1248,1520,'Около'],
     [118,125,118,125,'Точно'], [72,82,72,82,'Точно'],
   ]);
-  for (const [group, count, entries] of [['new',5,25],['expanded',4,18]]) {
+  for (const [group, count, entries] of [['new',2,6],['expanded',3,17],['previous',9,43]]) {
     const chosen = reviews.filter(r=>r.group === group);
     assert.equal(chosen.length,count);
     assert.equal(chosen.flatMap(r=>subjects.find(s=>s.id === r.subject).entries).length,entries);
@@ -88,4 +88,16 @@ test('editorial summaries retain separate scopes, sources and timeline dates', a
     assert.throws(() => checkReviews([{...a,...patch}],subjects));
   }
   assert.throws(() => checkReviews([a,a],subjects));
+});
+
+test('the catalog review preserves uncertainty, scope and separate completion events', async () => {
+  const { inventoryData } = await import('../scripts/preview-data.mjs');
+  const { subjects } = inventoryData(previewData({ CONTINUUM_REVIEW:'1' }));
+  const rows = name => subjects.find(subject => subject.name === name).entries;
+  const [tomb, garden] = rows('Тадж-Махал');
+  assert.deepEqual([tomb.start,tomb.end,garden.kind,garden.start],[1632,1648,'event',1653]);
+  assert.match(tomb.from,/1631/);
+  const palace = rows('Альгамбра').find(entry => entry.start === 1362);
+  assert.deepEqual([palace.kind,palace.end],['window',1391]);
+  assert.deepEqual(rows('Буржский собор').map(entry => entry.start),[1195,1324,1506,1508]);
 });

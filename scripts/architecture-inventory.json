@@ -563,6 +563,56 @@
     ]
   },
   {
+    "id": "7f9f8eaf-fe89-48dd-ba8c-d42985c494eb",
+    "name": "Буржский собор",
+    "entries": [
+      {
+        "id": "recCvNBNJ5BUmFdaG",
+        "kind": "period",
+        "start": 1195,
+        "end": 1230,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Возведение основных конструкций",
+        "part": "Собор Святого Стефана",
+        "url": "https://whc.unesco.org/document/190948#page=15"
+      },
+      {
+        "id": "recqqFbrqYXbKSGh0",
+        "kind": "event",
+        "start": 1324,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение собора",
+        "part": "Собор Святого Стефана",
+        "url": "https://whc.unesco.org/document/190948#page=15"
+      },
+      {
+        "id": "recN6z13ux4uN2SDD",
+        "kind": "event",
+        "start": 1506,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Обрушение северной башни",
+        "part": "Северная башня",
+        "url": "https://whc.unesco.org/document/190948#page=15"
+      },
+      {
+        "id": "recwP09fIkgi8CIFJ",
+        "kind": "period",
+        "start": 1508,
+        "end": 1542,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Восстановление северной башни",
+        "part": "Северная башня",
+        "url": "https://whc.unesco.org/document/190948#page=15"
+      }
+    ]
+  },
+  {
     "id": "81dce408-f483-4bf3-b1a2-2f4e52864517",
     "name": "Кентерберийский собор",
     "entries": [
@@ -884,6 +934,17 @@
     "name": "Пантеон (Париж)",
     "entries": [
       {
+        "id": "rec6sfxmyvS8qWpe1",
+        "kind": "event",
+        "start": 1764,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Торжественная закладка церкви Святой Женевьевы",
+        "part": "Церковь Святой Женевьевы",
+        "url": "https://www.paris-pantheon.fr/var/cmn_inter/storage/original/application/f3d0175024ca9879253b4d90354c0807.pdf#page=2"
+      },
+      {
         "id": "recY2geRttU1NgVgQ",
         "kind": "period",
         "start": 1785,
@@ -893,6 +954,39 @@
         "label": "Завершение купола Жаном-Батистом Ронделе",
         "part": "Купол церкви Святой Женевьевы",
         "url": "https://www.paris-pantheon.fr/enseignants/ressources-pedagogiques/documents/outil-d-exploitation-chronologie-des-evolutions-du-pantheon-en-regard-de-l-histoire-de-france2"
+      },
+      {
+        "id": "recaJM3tX2I52DJF2",
+        "kind": "event",
+        "start": 1790,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение здания Ронделе",
+        "part": "Церковь Святой Женевьевы",
+        "url": "https://www.paris-pantheon.fr/var/cmn_inter/storage/original/application/f3d0175024ca9879253b4d90354c0807.pdf#page=2"
+      },
+      {
+        "id": "recy3DmgeOKeV2c5I",
+        "kind": "event",
+        "start": 1791,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Преобразование церкви в национальную усыпальницу",
+        "part": "Пантеон",
+        "url": "https://www.paris-pantheon.fr/decouvrir/histoire-du-pantheon"
+      },
+      {
+        "id": "recz1u1IPNSsTIW4g",
+        "kind": "event",
+        "start": 1885,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Окончательное закрепление роли национальной усыпальницы",
+        "part": "Пантеон",
+        "url": "https://www.paris-pantheon.fr/decouvrir/histoire-du-pantheon"
       }
     ]
   },
@@ -1018,6 +1112,28 @@
     "name": "Версальский дворец",
     "entries": [
       {
+        "id": "rec5MMjWsAfhIMTp0",
+        "kind": "period",
+        "start": 1631,
+        "end": 1634,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка охотничьего домика Людовика XIII",
+        "part": "Первый дворец",
+        "url": "https://en.chateauversailles.fr/discover/history"
+      },
+      {
+        "id": "recsuzHelc36pA8mx",
+        "kind": "event",
+        "start": 1661,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Начало преобразований при Людовике XIV",
+        "part": "Дворцовый ансамбль",
+        "url": "https://en.chateauversailles.fr/royal-silks-europe/palace-versailles"
+      },
+      {
         "id": "recofpv9Ums2U5MHI",
         "kind": "period",
         "start": 1678,
@@ -1027,6 +1143,28 @@
         "label": "Строительство части здания",
         "part": "Зеркальная галерея Версальского дворца",
         "url": "https://www.chateauversailles.fr/decouvrir/domaine/chateau/galerie-glaces"
+      },
+      {
+        "id": "rec5RtasVk3yhYCGS",
+        "kind": "event",
+        "start": 1682,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Переезд двора и правительства в Версаль",
+        "part": "Королевская резиденция",
+        "url": "https://en.chateauversailles.fr/royal-silks-europe/palace-versailles"
+      },
+      {
+        "id": "rec9IK9Vhc9wAYPb5",
+        "kind": "period",
+        "start": 1699,
+        "end": 1710,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От представления проекта до завершения капеллы",
+        "part": "Королевская капелла",
+        "url": "https://en.chateauversailles.fr/discover/estate/palace/royal-chapel"
       }
     ]
   },
@@ -1127,6 +1265,34 @@
         "label": "Строительство",
         "part": "Небоскрёб",
         "url": "https://s-media.nyc.gov/agencies/lpc/lp/2587.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "c4f25a2d-d31d-4efc-a9c2-e8cfe272aa23",
+    "name": "Тадж-Махал",
+    "entries": [
+      {
+        "id": "recbcwKvRqQKUc3TL",
+        "kind": "period",
+        "start": 1632,
+        "end": 1648,
+        "from": "1632 по обоснованию ЮНЕСКО, 1631 по краткому описанию",
+        "to": "Точно",
+        "label": "Строительство главного мавзолея",
+        "part": "Мавзолей Мумтаз-Махал",
+        "url": "https://whc.unesco.org/en/list/252/"
+      },
+      {
+        "id": "recdnoLSFwVtJ80Kf",
+        "kind": "event",
+        "start": 1653,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение внешних построек и садов",
+        "part": "Постройки и сады вокруг мавзолея",
+        "url": "https://tajmahal.gov.in/creation-history-of-taj-mahal.aspx"
       }
     ]
   },
@@ -1412,6 +1578,72 @@
         "label": "Начало строительства дворцового города",
         "part": "Насридский дворцовый город",
         "url": "https://www.alhambra-patronato.es/wp-content/uploads/2021/03/plano-alhambra.pdf#page=1"
+      },
+      {
+        "id": "recNTQN9TWS717cuO",
+        "kind": "window",
+        "start": 1362,
+        "end": 1391,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Датировка Львиного дворца по правлению Мухаммада V",
+        "part": "Львиный дворец",
+        "url": "https://www.alhambra-patronato.es/edificios-lugares/patio-de-los-leones"
+      },
+      {
+        "id": "recLXLbvnR4l2aPwI",
+        "kind": "event",
+        "start": 1492,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Сдача Гранады и конец власти Насридов",
+        "part": "Дворцовый город",
+        "url": "https://www.alhambra-patronato.es/wp-content/uploads/2021/06/Guerra-de-Granada_cap1_Principio-del-fin_2.pdf#page=1"
+      },
+      {
+        "id": "receIthisjC9sdTiT",
+        "kind": "period",
+        "start": 1533,
+        "end": 1550,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Работы под руководством Педро Мачуки",
+        "part": "Дворец Карла V",
+        "url": "https://www.alhambra-patronato.es/edificios-lugares/palacio-de-carlos-v"
+      },
+      {
+        "id": "recFIHJ9vs7aEzb26",
+        "kind": "event",
+        "start": 1619,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение верхней колоннады",
+        "part": "Дворец Карла V, круглый двор",
+        "url": "https://www.alhambra-patronato.es/edificios-lugares/palacio-de-carlos-v"
+      },
+      {
+        "id": "recM3n5ln0jZkbYsw",
+        "kind": "event",
+        "start": 1637,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Остановка строительства дворца Карла V",
+        "part": "Дворец Карла V",
+        "url": "https://www.alhambra-patronato.es/edificios-lugares/palacio-de-carlos-v"
+      },
+      {
+        "id": "recO0HSyHAevBUE7y",
+        "kind": "event",
+        "start": 1923,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Начало восстановления дворца Карла V для музея",
+        "part": "Дворец Карла V",
+        "url": "https://www.alhambra-patronato.es/edificios-lugares/palacio-de-carlos-v"
       }
     ]
   }

@@ -27,7 +27,7 @@ export function previewData(env) {
 export function inventoryData(additions) {
   const subjects = JSON.parse(readFileSync(new URL('./architecture-inventory.json',import.meta.url)));
   if (createHash('sha256').update(JSON.stringify(subjects)).digest('hex') !==
-      'bb943f6f2a6313c620ab62802ceb369ccdd777a47e5cb8d40840f825fd4e7902')
+      '93624f2cac391867addacae8792a70f8092d955602d951176a55f3749927461e')
     throw new Error('Recheck the inventory against Airtable');
   const baseline = read('architecture-pilot');
   // Drawing both rails from shared coordinates is safe only while every
@@ -52,7 +52,7 @@ export function checkReviews(reviews, subjects) {
     const owner = subjects.find(s => s.id === review.subject);
     if (!owner?.entries.some(row => row.id === review.entry) || seen.has(review.subject))
       throw new Error('Review target is missing, duplicated or attached to the wrong subject');
-    if (review.group !== undefined && !['new','expanded'].includes(review.group))
+    if (review.group !== undefined && !['new','expanded','previous'].includes(review.group))
       throw new Error('Invalid review group');
     seen.add(review.subject);
     if (![review.start, review.end].every(n => Number.isSafeInteger(n) && n !== 0) ||
