@@ -17,7 +17,7 @@ const rows = host.fields[table].map((id,i)=>({id,fields:{
 
 test('inventory checks the entire linked set and preserves historical BCE notation',()=>{
   const result = compareInventory(snapshot,snapshot);
-  assert.deepEqual([result.subjects,result.records,result.missing,result.qualified],[38,108,0,2]);
+  assert.deepEqual([result.subjects,result.records,result.missing,result.qualified],[40,128,0,3]);
   assert.deepEqual(snapshot.find(s=>s.name==='Парфенон').entries.map(e=>e.start),[-447,-432]);
   assert.deepEqual(inventory(rows,[host]), inventory([...rows].reverse(),[host]));
   const edited = structuredClone(rows);
