@@ -17,7 +17,7 @@ const rows = host.fields[table].map((id,i)=>({id,fields:{
 
 test('inventory checks the entire linked set and preserves historical BCE notation',()=>{
   const result = compareInventory(snapshot,snapshot);
-  assert.deepEqual([result.subjects,result.records,result.missing,result.qualified],[33,69,0,2]);
+  assert.deepEqual([result.subjects,result.records,result.missing,result.qualified],[38,108,0,2]);
   assert.deepEqual(snapshot.find(s=>s.name==='Парфенон').entries.map(e=>e.start),[-447,-432]);
   assert.deepEqual(inventory(rows,[host]), inventory([...rows].reverse(),[host]));
   const edited = structuredClone(rows);
@@ -86,4 +86,16 @@ test('reject invalid or duplicated summary data without logging field values',()
     assert.throws(()=>summaryDigests([{fields:{...host.fields,...patch}}]),/^Error: Invalid summary (dates|text)$/);
   }
   assert.throws(()=>summaryDigests([host,host]),/identity/);
+});
+
+test('campaigns, nested work and later point events keep distinct extents',()=>{
+  const entries = name => snapshot.find(s => s.name === name).entries;
+  const reims = entries('Реймсский собор');
+  assert.deepEqual(reims.filter(e=>e.kind === 'period').map(e=>[e.start,e.end]).sort(),
+    [[1211,1231],[1211,1241]]);
+  assert.equal(reims.find(e=>e.start === 1250).from,'Около');
+  assert.deepEqual(entries('Базилика Сен-Дени').filter(e=>e.kind === 'event').map(e=>e.start),[1144,1281]);
+  assert.equal(entries('Даремский собор').find(e=>e.start === 1242).to,'Около');
+  assert.deepEqual(entries('Собор Святой Софии').filter(e=>e.kind === 'event').map(e=>e.start),[537,558,562]);
+  assert.equal(entries('Собор Святой Софии').some(e=>e.start === 558 && e.end === 562),false);
 });
