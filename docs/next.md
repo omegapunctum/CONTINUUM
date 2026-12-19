@@ -125,6 +125,14 @@ Type checking, lint, 13 tests and both static builds passed. Chromium checks at 
 
 All 33 linked Features now have an independent fingerprint for the start and end strings, short title and description. The 69 timeline rows retain their existing digest. Replaying the prior and current Airtable reads returned four changed summaries and then zero, with no timeline differences. Type checking, lint, 31 tests and the production build passed locally on Node 24.24.0. The comparison detects edits but cannot establish historical correctness. No reader release changed.
 
-## Next task — Review the next Gothic cohort
+## Architecture review · 19 December 2026
 
-Check Saint-Denis and Reims against existing object IDs and first-party sources. Separate dated sections, consecrations and later rebuilding before proposing an inventory change.
+The editorial set contains 38 buildings and 108 records. Saint-Denis, Reims, Notre-Dame de Paris, Salisbury and Durham add 25 records. Santiago, St Peter's, the Florence dome and Hagia Sophia add 14 records to their four existing entries. All 69 previous rows are unchanged. The five new UUIDs and the four revised summaries have a separate comparison in #12. There are 15 buildings with one entry. A single record can be sufficient if there is no evidence for another phase.
+
+[New buildings](https://op-continuum-pr-11.onrender.com/review/?filter=new) and [expanded buildings](https://op-continuum-pr-11.onrender.com/review/?filter=expanded) have their own links, source notes and scope labels. Pair the pilot and Airtable rails only when the pilot has records. The review build passed 36 tests, type checking, lint, root and Pages builds. Local Chromium checked all 108 entries and their source targets at desktop width, all nine revised cards at 320, 390 and 1200 px, saved selection, both staged comparisons and scope notes. Physical iOS remains untested.
+
+A temporary local combination of both branches passed 55 tests and all three builds. Neither staged event was promoted. The illustrated reader remains unchanged.
+
+## Next task — Separate palace campaigns from whole-building dates
+
+Review the Alhambra, Versailles and the Paris Panthéon together. Verify the scope of each existing record against the building history before adding dated changes or amending a card.

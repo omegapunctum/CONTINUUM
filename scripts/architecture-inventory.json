@@ -156,6 +156,45 @@
     ]
   },
   {
+    "id": "2163fb66-8f2b-499b-a3dd-39f9ab46a46a",
+    "name": "Даремский собор",
+    "entries": [
+      {
+        "id": "recXTMGyY73LmQeYF",
+        "kind": "period",
+        "start": 1093,
+        "end": 1130,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство основного корпуса",
+        "part": "Нормандский корпус",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1161023"
+      },
+      {
+        "id": "recTHRSbCE10cFrIG",
+        "kind": "period",
+        "start": 1242,
+        "end": 1280,
+        "from": "Точно",
+        "to": "Около",
+        "label": "Расширение собора на восток",
+        "part": "Капелла Девяти алтарей",
+        "url": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapel-of-the-nine-altars"
+      },
+      {
+        "id": "recB1rR3mPQeWyY7l",
+        "kind": "period",
+        "start": 1464,
+        "end": 1488,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Надстройка верхнего яруса башни",
+        "part": "Верхний ярус башни",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1161023"
+      }
+    ]
+  },
+  {
     "id": "2760f275-b68a-4ff9-bc8e-01fdb12d3652",
     "name": "Центральный автовокзал и паркинг Престона",
     "entries": [
@@ -186,6 +225,50 @@
         "label": "Строительство",
         "part": "Нынешняя базилика",
         "url": "https://www.basilicasanpietro.va/en/faq/when-was-st-peters-basilica-built"
+      },
+      {
+        "id": "recfgb9ti3Ev1HxWy",
+        "kind": "event",
+        "start": 1506,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Закладка новой базилики",
+        "part": "Первый камень",
+        "url": "https://www.basilicasanpietro.va/en/san-pietro/the-basilica"
+      },
+      {
+        "id": "rec7k6Lk2lAU6IbnC",
+        "kind": "period",
+        "start": 1588,
+        "end": 1590,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Возведение купола над барабаном",
+        "part": "Купол",
+        "url": "https://www.basilicasanpietro.va/en/san-pietro/the-dome"
+      },
+      {
+        "id": "recexmgIt0xVi9m41",
+        "kind": "event",
+        "start": 1593,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Установка шара с крестом",
+        "part": "Фонарь купола",
+        "url": "https://www.basilicasanpietro.va/en/san-pietro/the-dome"
+      },
+      {
+        "id": "recsCCKy8sngKO5Do",
+        "kind": "period",
+        "start": 1608,
+        "end": 1612,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство фасада",
+        "part": "Фасад базилики",
+        "url": "https://www.basilicasanpietro.va/en/san-pietro/the-basilica"
       }
     ]
   },
@@ -402,6 +485,67 @@
     ]
   },
   {
+    "id": "7b905aa3-cb1f-4d49-ad3e-f3873fb871f4",
+    "name": "Базилика Сен-Дени",
+    "entries": [
+      {
+        "id": "recUaUCpZ6bKaE3yC",
+        "kind": "period",
+        "start": 1130,
+        "end": 1140,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка западного фасада",
+        "part": "Западный фасад",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "id": "recQYy42MUtfTEO4K",
+        "kind": "period",
+        "start": 1140,
+        "end": 1144,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство восточной части",
+        "part": "Хор и обход хора",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "id": "rec3dat05LtX8oD6i",
+        "kind": "event",
+        "start": 1144,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение восточной части",
+        "part": "Хор",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "id": "rec2JOAMXcvCJrERd",
+        "kind": "period",
+        "start": 1231,
+        "end": 1281,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка нефа, трансепта и верхней части хора",
+        "part": "Неф, трансепт и хор",
+        "url": "https://www.saint-denis-basilique.fr/var/cmn_inter/storage/original/application/a0be8fbf642dca72ca76b5ea9ec185e2.pdf#page=7"
+      },
+      {
+        "id": "recY3oSrJfpvTsSM6",
+        "kind": "event",
+        "start": 1281,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение базилики",
+        "part": "Базилика после перестройки XIII века",
+        "url": "https://www.saint-denis-basilique.fr/var/cmn_inter/storage/original/application/a0be8fbf642dca72ca76b5ea9ec185e2.pdf#page=7"
+      }
+    ]
+  },
+  {
     "id": "7f52d67f-ea2b-4c40-aec0-9aef0597dddb",
     "name": "Бурдж-Халифа",
     "entries": [
@@ -504,6 +648,122 @@
         "label": "Строительство части здания",
         "part": "Купол Санта-Мария-дель-Фьоре",
         "url": "https://duomo.firenze.it/en/discover/dome"
+      },
+      {
+        "id": "recBE8Zst4RdnUX9C",
+        "kind": "event",
+        "start": 1461,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение фонаря",
+        "part": "Фонарь купола",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/4459/una-lanterna-per-la-cupola-del-duomo-di-firenze"
+      },
+      {
+        "id": "reckCsQ1wDAW0zNCW",
+        "kind": "event",
+        "start": 1471,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Установка позолоченного шара Верроккьо",
+        "part": "Завершение фонаря",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      },
+      {
+        "id": "recXsspk3TkEWuamg",
+        "kind": "event",
+        "start": 1601,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Падение шара после удара молнии",
+        "part": "Шар на фонаре",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      },
+      {
+        "id": "recA1kxvpFWA5xFxv",
+        "kind": "event",
+        "start": 1602,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Возвращение воссозданного шара",
+        "part": "Шар на фонаре",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      }
+    ]
+  },
+  {
+    "id": "8d47baf5-2368-4b6d-94d3-bb828ff6fc85",
+    "name": "Реймсский собор",
+    "entries": [
+      {
+        "id": "recfJCeI98Alnslzn",
+        "kind": "event",
+        "start": 1210,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар в прежнем соборе",
+        "part": "Каролингский собор",
+        "url": "https://www.cathedrale-reims.fr/decouvrir/histoire-de-la-cathedrale-de-reims"
+      },
+      {
+        "id": "rec405hvHqoQ0RLf0",
+        "kind": "period",
+        "start": 1211,
+        "end": 1231,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Сооружение обхода хора",
+        "part": "Обход хора",
+        "url": "https://pop.culture.gouv.fr/notice/memoire/V1-034555"
+      },
+      {
+        "id": "recGhiGxuHoyqPHex",
+        "kind": "period",
+        "start": 1211,
+        "end": 1241,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Перестройка собора и расширение хора",
+        "part": "Восточная часть собора",
+        "url": "https://www.cathedrale-reims.fr/content/download/9872219/file/fiche_visite_cathedrale_reims_CMN%20%28VF%29.pdf?version=1#page=3"
+      },
+      {
+        "id": "recdZ9f4DXHUSLPpn",
+        "kind": "event",
+        "start": 1250,
+        "end": null,
+        "from": "Около",
+        "to": null,
+        "label": "Начало удлинения нефа",
+        "part": "Западная часть нефа",
+        "url": "https://www.cathedrale-reims.fr/content/download/9872219/file/fiche_visite_cathedrale_reims_CMN%20%28VF%29.pdf?version=1#page=3"
+      },
+      {
+        "id": "reckii4J1OyjBkuig",
+        "kind": "event",
+        "start": 1481,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар под кровлей",
+        "part": "Чердачное пространство",
+        "url": "https://www.cathedrale-reims.fr/content/download/9872219/file/fiche_visite_cathedrale_reims_CMN%20%28VF%29.pdf?version=1#page=3"
+      },
+      {
+        "id": "recCCPiX37Mzo2sa2",
+        "kind": "event",
+        "start": 1914,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар после артиллерийского обстрела",
+        "part": "Стропильная конструкция и кровля",
+        "url": "https://www.cathedrale-reims.fr/content/download/9872219/file/fiche_visite_cathedrale_reims_CMN%20%28VF%29.pdf?version=1#page=3"
       }
     ]
   },
@@ -565,6 +825,39 @@
         "to": "Точно",
         "label": "Возведение основного корпуса",
         "part": "Основной корпус юстиниановской Святой Софии",
+        "url": "https://www.metmuseum.org/de/essays/hagia-sophia-532-37"
+      },
+      {
+        "id": "rec27bZjIq5UBgRQu",
+        "kind": "event",
+        "start": 537,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Открытие храма Юстиниана",
+        "part": "Здание после перестройки",
+        "url": "https://www.metmuseum.org/de/essays/hagia-sophia-532-37"
+      },
+      {
+        "id": "recC74IuzMIv921rX",
+        "kind": "event",
+        "start": 558,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Обрушение первого купола",
+        "part": "Первоначальный купол",
+        "url": "https://www.metmuseum.org/de/essays/hagia-sophia-532-37"
+      },
+      {
+        "id": "recUtzmAS2wtnJXq1",
+        "kind": "event",
+        "start": 562,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Восстановление купола на большей высоте",
+        "part": "Новый купол",
         "url": "https://www.metmuseum.org/de/essays/hagia-sophia-532-37"
       }
     ]
@@ -645,6 +938,39 @@
         "label": "От начала строительства до освящения",
         "part": "Романская базилика",
         "url": "https://catedraldesantiago.es/en/cathedral/"
+      },
+      {
+        "id": "rec5E8FLf5XvOD2fJ",
+        "kind": "period",
+        "start": 1168,
+        "end": 1211,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Завершение романской базилики по проекту мастера Матео",
+        "part": "Западная часть и хор",
+        "url": "https://catedraldesantiago.es/en/portico-de-la-gloria/"
+      },
+      {
+        "id": "recprPcxq0m5WDK7f",
+        "kind": "event",
+        "start": 1188,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Установка перемычек Портика Славы",
+        "part": "Портик Славы",
+        "url": "https://catedraldesantiago.es/en/portico-de-la-gloria/"
+      },
+      {
+        "id": "recsyPMgKD41WLynQ",
+        "kind": "event",
+        "start": 1211,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение романской базилики",
+        "part": "Базилика",
+        "url": "https://catedraldesantiago.es/en/cathedral/"
       }
     ]
   },
@@ -705,6 +1031,89 @@
     ]
   },
   {
+    "id": "bf3bafda-ed16-4cca-ad20-2318c14d7f4e",
+    "name": "Собор Парижской Богоматери",
+    "entries": [
+      {
+        "id": "recQAQldxZI605jP3",
+        "kind": "period",
+        "start": 1163,
+        "end": 1182,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство хора с двойным обходом",
+        "part": "Хор и два обхода",
+        "url": "https://www.notredamedeparis.fr/en/understand/architecture/"
+      },
+      {
+        "id": "recias1zYOTq2a6F4",
+        "kind": "period",
+        "start": 1182,
+        "end": 1190,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство первых четырёх пролётов нефа",
+        "part": "Неф, боковые нефы и галереи",
+        "url": "https://www.notredamedeparis.fr/en/understand/architecture/"
+      },
+      {
+        "id": "recoU0YAuSBG67gaz",
+        "kind": "period",
+        "start": 1190,
+        "end": 1225,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Завершение нефа и возведение фасада с порталами",
+        "part": "Два последних пролёта и западный фасад",
+        "url": "https://www.notredamedeparis.fr/en/understand/architecture/"
+      },
+      {
+        "id": "recUDB8hN0gESw75V",
+        "kind": "period",
+        "start": 1225,
+        "end": 1250,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Возведение верхней части фасада и башен",
+        "part": "Западный фасад и две башни",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086250"
+      },
+      {
+        "id": "rec2hLfhshtVX0qRP",
+        "kind": "period",
+        "start": 1844,
+        "end": 1865,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "От решения о реставрации до официального завершения работ",
+        "part": "Собор, шпиль и скульптура",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086250"
+      },
+      {
+        "id": "recYNYhrE5u6jyREu",
+        "kind": "event",
+        "start": 2019,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Пожар и утрата шпиля",
+        "part": "Кровля и шпиль",
+        "url": "https://www.notredamedeparis.fr/comprendre/histoire/"
+      },
+      {
+        "id": "recbov9M4Aqhdn4lq",
+        "kind": "event",
+        "start": 2024,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Открытие после пожара",
+        "part": "Собор",
+        "url": "https://www.notredamedeparis.fr/comprendre/histoire/"
+      }
+    ]
+  },
+  {
     "id": "c4acd963-5446-409f-82af-a495ed4a39d4",
     "name": "Крайслер-билдинг",
     "entries": [
@@ -718,6 +1127,56 @@
         "label": "Строительство",
         "part": "Небоскрёб",
         "url": "https://s-media.nyc.gov/agencies/lpc/lp/2587.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": "c7a97556-e871-46b6-b4b5-ae58a0190977",
+    "name": "Солсберийский собор",
+    "entries": [
+      {
+        "id": "recu1P22vE051jfuO",
+        "kind": "event",
+        "start": 1220,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Закладка собора на новом месте",
+        "part": "Собор в долине",
+        "url": "https://www.salisburycathedral.org.uk/discover/history/the-cathedral-that-moved/"
+      },
+      {
+        "id": "rec8Jd0UuW8gfwLUx",
+        "kind": "event",
+        "start": 1225,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Завершение восточной части",
+        "part": "Нынешняя капелла Святой Троицы",
+        "url": "https://www.salisburycathedral.org.uk/discover/history/the-cathedral-that-moved/"
+      },
+      {
+        "id": "recURgJ3eG3fkSN2C",
+        "kind": "event",
+        "start": 1258,
+        "end": null,
+        "from": "Точно",
+        "to": null,
+        "label": "Освящение собора",
+        "part": "Новый собор",
+        "url": "https://www.salisburycathedral.org.uk/discover/history/the-cathedral-that-moved/"
+      },
+      {
+        "id": "rec2giUoP5jEuSe0A",
+        "kind": "period",
+        "start": 1310,
+        "end": 1330,
+        "from": "Точно",
+        "to": "Точно",
+        "label": "Строительство шпиля по хронологии собора",
+        "part": "Шпиль",
+        "url": "https://www.salisburycathedral.org.uk/discover/what-to-see/"
       }
     ]
   },

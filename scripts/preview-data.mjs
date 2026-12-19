@@ -18,7 +18,7 @@ export function previewData(env) {
     if (!subject) throw new Error('Unknown proposed subject');
     subject.claims.push(claim);
   }
-  // https://github.com/omegapunctum/CONTINUUM/actions/runs/50091019414
+  // https://github.com/omegapunctum/CONTINUUM/actions/runs/50440824959
   if (digest(packet) !== 'sha256:bd3a68c99d31ccaa51e2001e6f83946c48bba613a211e3da6bfb4f0151cf1432')
     throw new Error('Review the changed proposal against Airtable first');
   return plan.additions;
@@ -27,7 +27,7 @@ export function previewData(env) {
 export function inventoryData(additions) {
   const subjects = JSON.parse(readFileSync(new URL('./architecture-inventory.json',import.meta.url)));
   if (createHash('sha256').update(JSON.stringify(subjects)).digest('hex') !==
-      'e66e93dd8aa5a67da2313bc6b0f7aa4f72473865cfeb9d7c6c43e0de1b9d5adf')
+      'bb943f6f2a6313c620ab62802ceb369ccdd777a47e5cb8d40840f825fd4e7902')
     throw new Error('Recheck the inventory against Airtable');
   const baseline = read('architecture-pilot');
   // Drawing both rails from shared coordinates is safe only while every
@@ -52,6 +52,8 @@ export function checkReviews(reviews, subjects) {
     const owner = subjects.find(s => s.id === review.subject);
     if (!owner?.entries.some(row => row.id === review.entry) || seen.has(review.subject))
       throw new Error('Review target is missing, duplicated or attached to the wrong subject');
+    if (review.group !== undefined && !['new','expanded'].includes(review.group))
+      throw new Error('Invalid review group');
     seen.add(review.subject);
     if (![review.start, review.end].every(n => Number.isSafeInteger(n) && n !== 0) ||
         review.end < review.start || !review.scope?.trim() || !review.note?.trim() ||

@@ -29,16 +29,13 @@ function timeline(subject, selected) {
   const max = Math.max(...rows.map(e => e.end ?? e.start));
   const time = n => n < 0 ? n + 1 : n;
   const x = n => min === max ? 50 : 100 * (time(n)-time(min))/(time(max)-time(min));
-  for (const [label, entries] of [
-    ['Пробный импорт',rows.filter(e => prior.has(e.id))], ['Airtable',rows],
-  ]) {
+  const compared = rows.filter(e => prior.has(e.id));
+  const rails = [['Airtable',rows]];
+  if (compared.length) rails.unshift(['Пробный импорт',compared]);
+  for (const [label, entries] of rails) {
     const title = element('div','','axis-label');
     title.append(element('strong',label),element('span',min === max ? year(min) : year(min)+' — '+year(max)));
     box.append(title);
-    if (!entries.length) {
-      box.append(element('p','Записей пока нет','empty'));
-      continue;
-    }
     const rail = element('div','','rail');
     rail.setAttribute('aria-hidden','true');
     rail.style.height = rows.length * 15 + 'px';
@@ -121,7 +118,7 @@ function show(subject, match) {
     button.onclick = () => select(row);
     choices.append(button);
   }
-  select(match ?? (filter === 'reviews' ? rows.find(r => r.id === review?.entry) : undefined) ?? preview ?? variant ?? rows[0]);
+  select(match ?? (['reviews','new','expanded'].includes(filter) ? rows.find(r => r.id === review?.entry) : undefined) ?? preview ?? variant ?? rows[0]);
 }
 
 const params = new URL(location.href).searchParams;
@@ -135,9 +132,14 @@ const query = $('#query');
 function render(initial = false) {
   const needle = normalize(query.value.trim());
   const matches = e => normalize([e.label,e.part,dates(e),e.from].join(' ')).includes(needle);
-  const found = subjects.filter(s => (filter === 'all' ||
-    (filter === 'reviews' ? reviews.has(s.id) :
-      s.entries.some(e => filter === 'pending' ? additions.has(e.id) : qualified(e)))) &&
+  function inGroup(subject) {
+    if (filter === 'all') return true;
+    if (filter === 'reviews') return reviews.has(subject.id);
+    if (filter === 'pending') return subject.entries.some(e => additions.has(e.id));
+    if (filter === 'uncertain') return subject.entries.some(qualified);
+    return reviews.get(subject.id)?.group === filter;
+  }
+  const found = subjects.filter(s => inGroup(s) &&
     (normalize(s.name).includes(needle) || s.entries.some(matches) ||
       (reviews.has(s.id) && normalize([reviews.get(s.id).scope, reviews.get(s.id).note,
         reviews.get(s.id).start, reviews.get(s.id).end].join(' ')).includes(needle))));

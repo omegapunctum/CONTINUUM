@@ -74,5 +74,192 @@
         "url": "https://colosseo.it/sito/wp-content/uploads/2020/07/Carta-della-qualita-dei-servizi-Colosseo.pdf"
       }
     ]
+  },
+  {
+    "subject": "7b905aa3-cb1f-4d49-ad3e-f3873fb871f4",
+    "entry": "recUaUCpZ6bKaE3yC",
+    "start": 1130,
+    "end": 1144,
+    "scope": "Западный фасад и восточная часть при аббате Сугерии",
+    "group": "new",
+    "note": "В сводке объединены две кампании Сугерия. В 1144 году освятили восточную часть. Работы 1231–1281 годов затронули неф, трансепт и верхние части хора. Они шли с перерывами.",
+    "refs": [
+      {
+        "label": "Сугерий и хор",
+        "url": "https://www.saint-denis-basilique.fr/en/discover/the-cradle-of-gothic-art"
+      },
+      {
+        "label": "Перестройка XIII века",
+        "url": "https://www.saint-denis-basilique.fr/var/cmn_inter/storage/original/application/a0be8fbf642dca72ca76b5ea9ec185e2.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "subject": "8d47baf5-2368-4b6d-94d3-bb828ff6fc85",
+    "entry": "recGhiGxuHoyqPHex",
+    "start": 1211,
+    "end": 1241,
+    "scope": "От начала готической перестройки до завершения расширения хора",
+    "group": "new",
+    "note": "Пожар 1210 года относится к прежнему собору. Работы над обходом хора входят в более широкую кампанию. К 1241 году завершили расширение хора, а около 1250 года начали удлинять неф.",
+    "refs": [
+      {
+        "label": "Предшествующий собор",
+        "url": "https://www.cathedrale-reims.fr/decouvrir/histoire-de-la-cathedrale-de-reims"
+      },
+      {
+        "label": "Строительные этапы",
+        "url": "https://www.cathedrale-reims.fr/content/download/9872219/file/fiche_visite_cathedrale_reims_CMN%20%28VF%29.pdf?version=1#page=3"
+      },
+      {
+        "label": "Обход хора",
+        "url": "https://pop.culture.gouv.fr/notice/memoire/V1-034555"
+      }
+    ]
+  },
+  {
+    "subject": "bf3bafda-ed16-4cca-ad20-2318c14d7f4e",
+    "entry": "recQAQldxZI605jP3",
+    "start": 1163,
+    "end": 1250,
+    "scope": "Первая кампания от закладки собора до возведения башен",
+    "group": "new",
+    "note": "1250 год завершает первую кампанию. Позднейшие перестройки продолжались. Решение о реставрации приняли в 1844 году. В декабре 2024 года собор вновь открыли для посетителей.",
+    "refs": [
+      {
+        "label": "Реестр памятников",
+        "url": "https://pop.culture.gouv.fr/notice/merimee/PA00086250"
+      },
+      {
+        "label": "Этапы строительства",
+        "url": "https://www.notredamedeparis.fr/en/understand/architecture/"
+      },
+      {
+        "label": "Пожар и открытие",
+        "url": "https://www.notredamedeparis.fr/comprendre/histoire/"
+      }
+    ]
+  },
+  {
+    "subject": "c7a97556-e871-46b6-b4b5-ae58a0190977",
+    "entry": "recu1P22vE051jfuO",
+    "start": 1220,
+    "end": 1258,
+    "scope": "От закладки на новом месте до освящения 1258 года",
+    "group": "new",
+    "note": "Реестр сообщает о закладке 25 апреля, собор указывает 28 апреля 1220 года. На шкале сохранён общий год. В 1258 году состоялось освящение. Для шпиля показана версия собора, 1310–1330 годы. Реестр относит его появление к периоду с 1330 года.",
+    "refs": [
+      {
+        "label": "История собора",
+        "url": "https://www.salisburycathedral.org.uk/discover/history/the-cathedral-that-moved/"
+      },
+      {
+        "label": "Шпиль",
+        "url": "https://www.salisburycathedral.org.uk/discover/what-to-see/"
+      },
+      {
+        "label": "Historic England",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1023581"
+      }
+    ]
+  },
+  {
+    "subject": "2163fb66-8f2b-499b-a3dd-39f9ab46a46a",
+    "entry": "recXTMGyY73LmQeYF",
+    "start": 1093,
+    "end": 1130,
+    "scope": "Строительство основного корпуса по датировке Historic England",
+    "group": "new",
+    "note": "Нормандский неф и раннеготическая капелла Девяти алтарей входят в один собор. История капеллы указывает 1280 год, реестр даёт эту дату приблизительно.",
+    "refs": [
+      {
+        "label": "Historic England",
+        "url": "https://historicengland.org.uk/listing/the-list/list-entry/1161023"
+      },
+      {
+        "label": "Капелла Девяти алтарей",
+        "url": "https://www.durhamcathedral.co.uk/explore/the-cathedral-building-and-grounds/the-chapel-of-the-nine-altars"
+      }
+    ]
+  },
+  {
+    "subject": "393c7d17-d266-4e8b-8412-b96eb427f941",
+    "entry": "rec7k6Lk2lAU6IbnC",
+    "start": 1506,
+    "end": 1626,
+    "scope": "Строительство нынешней базилики Святого Петра",
+    "group": "expanded",
+    "note": "Строительство нынешней базилики охватывает несколько кампаний. Купол возвели над барабаном в 1588–1590 годах, шар с крестом установили в 1593 году. Карло Мадерно строил фасад в 1608–1612 годах.",
+    "refs": [
+      {
+        "label": "Базилика",
+        "url": "https://www.basilicasanpietro.va/en/faq/when-was-st-peters-basilica-built"
+      },
+      {
+        "label": "Купол",
+        "url": "https://www.basilicasanpietro.va/en/san-pietro/the-dome"
+      },
+      {
+        "label": "Закладка и фасад",
+        "url": "https://www.basilicasanpietro.va/en/san-pietro/the-basilica"
+      }
+    ]
+  },
+  {
+    "subject": "b1c2d3e4-1506-4b9a-8c7d-6e5f4a3b2c1d",
+    "entry": "recprPcxq0m5WDK7f",
+    "start": 1075,
+    "end": 1211,
+    "scope": "От начала строительства романского собора до освящения",
+    "group": "expanded",
+    "note": "В 1168 году мастер Матео получил заказ на завершение работ. Надпись 1188 года датирует установку перемычек Портика Славы. В 1211 году освятили базилику.",
+    "refs": [
+      {
+        "label": "История собора",
+        "url": "https://catedraldesantiago.es/en/cathedral/"
+      },
+      {
+        "label": "Портик Славы",
+        "url": "https://catedraldesantiago.es/en/portico-de-la-gloria/"
+      }
+    ]
+  },
+  {
+    "subject": "8a68e7c4-bd4c-44c8-8b7d-ba41b24ca570",
+    "entry": "recBE8Zst4RdnUX9C",
+    "start": 1420,
+    "end": 1436,
+    "scope": "Возведение двух оболочек купола по проекту Брунеллески",
+    "group": "expanded",
+    "note": "Сводка относится только к куполу. Фонарь завершили в 1461 году, а позолоченный шар установили в 1471 году. После удара молнии его воссоздали и вернули на вершину в 1602 году.",
+    "refs": [
+      {
+        "label": "Купол",
+        "url": "https://duomo.firenze.it/en/discover/dome"
+      },
+      {
+        "label": "Фонарь",
+        "url": "https://duomo.firenze.it/it/opera-magazine/post/4459/una-lanterna-per-la-cupola-del-duomo-di-firenze"
+      },
+      {
+        "label": "Шар Верроккьо",
+        "url": "https://duomo.firenze.it/en/opera-magazine/post/9712/verrocchio-s-golden-ball"
+      }
+    ]
+  },
+  {
+    "subject": "a1b2c3d4-1075-4f3e-8c2a-1b3a4f5e6d7c",
+    "entry": "recC74IuzMIv921rX",
+    "start": 532,
+    "end": 537,
+    "scope": "Возведение основного корпуса при императоре Юстиниане",
+    "group": "expanded",
+    "note": "Храм открыли в 537 году. Первый купол обрушился в 558 году. Метрополитен-музей датирует восстановленный купол 562 годом. Продолжительность работ между этими событиями не установлена.",
+    "refs": [
+      {
+        "label": "Метрополитен-музей",
+        "url": "https://www.metmuseum.org/de/essays/hagia-sophia-532-37"
+      }
+    ]
   }
 ]
